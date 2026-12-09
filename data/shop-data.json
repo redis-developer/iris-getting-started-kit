@@ -1,0 +1,3918 @@
+{
+  "shop:product:10000": {
+    "productId": 10000,
+    "name": "Sunfrond Girls Sp Jace Sko White Skirts",
+    "brand": "Sunfrond",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "colors": [
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Summer",
+    "price": 6.49,
+    "rating": 3,
+    "stockQty": 858,
+    "description": ""
+  },
+  "shop:product:10012": {
+    "productId": 10012,
+    "name": "Stridewell Men's Breakli Navy Blue Track Pants",
+    "brand": "Stridewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "colors": [
+      "Navy Blue"
+    ],
+    "usage": "Sports",
+    "season": "Fall",
+    "price": 14.95,
+    "rating": 3.1,
+    "stockQty": 947,
+    "description": "Composition. Blue tracks made of 100% cotton with green stitch detailing on the sides, elastic waist with drawcord, a discreet pocket at the back and two side pockets. Fitting. Comfort. Built with the breathability and zero-distraction Fit athletes demands for focus, the Stridewell running shorts come in a front-to-back color-block design, including hi-vis features for night workouts. These high-performance shorts feature a supportive two-in-one cut built with fabric that rapidly moves sweat away from the body."
+  },
+  "shop:product:10014": {
+    "productId": 10014,
+    "name": "Stridewell Unisex Feather lite Blue Caps",
+    "brand": "Stridewell",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Headwear",
+    "colors": [
+      "Blue",
+      "Black"
+    ],
+    "usage": "Sports",
+    "season": "Fall",
+    "price": 8.95,
+    "rating": 3.5,
+    "stockQty": 914,
+    "description": "Composition. Royal blue featherlight tennis cap made of 100% polyester and recycled content, with small mesh panels on the crown, Stridewell logo embroidered on the front of the crown, Velcro fastener at the back, and engineered with moisture-wicking technology. Fitting. Comfort. Whether you're playing at the French Open, US Open or the local tennis court, you need to look your best on the court. This royal blue Featherlight tennis cap from Stridewell will look perfect on you, when you're cheering for your favorite tennis player, or serving an ace yourself. All you environmentalists will be glad to know that this cap is made with recycled content. Engineered with Stridewell's moisture-wicking technology, it wicks away sweat to keep you dry and comfortable. This smart cap is super light, so you barely know that it's on your head, protecting you from the sun or jazzing up your outfit! Team it with your casual clothes for a sporty look."
+  },
+  "shop:product:10025": {
+    "productId": 10025,
+    "name": "Stridewell Women As Element Ja Pink T-Shirt",
+    "brand": "Stridewell",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Pink"
+    ],
+    "usage": "Sports",
+    "season": "Fall",
+    "price": 29.95,
+    "rating": 3.3,
+    "stockQty": 1018,
+    "description": "Composition. Fuchsia pink high collared t-shirt made of 100% polyester, has a half-length zipper, raglan sleeves with flat-seam design and a reflective loop on centre-back neck to keep media-player cords out of the way. Fitting. Comfort. This cold-weather running shirt is made of soft, suede moisture-wicking fabric that wicks sweat away from the body to the fabric's surface, where it quickly evaporates. The spandex fibre allows it to stretch comfortably for better mobility and a comfortable, athletic fit. The Element Half-Zip features a fitted design that stays out of your way as you run. Ergonomic seams map the natural contours of your body to help reduce friction and chafing while providing great range of motion. A stand-up collar delivers extra warmth and protection when you need it, and mesh underarm vents increase airflow in this high-heat area to help you stay dry and comfortable. Rough on the weather, soft on you, the Stridewell Element Half-Zip women's Running top helps you stay dry, comfortable and distraction-free from the first mile to the last."
+  },
+  "shop:product:10030": {
+    "productId": 10030,
+    "name": "Stridewell Women As See The Win Black T-Shirts",
+    "brand": "Stridewell",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "usage": "Sports",
+    "season": "Fall",
+    "price": 9.95,
+    "rating": 4.3,
+    "stockQty": 1102,
+    "description": "Composition. Black crew-neck t-shirt made of 100% cotton, with interior neck taping, short sleeves and screen-print on the front. Fitting. Slim. With a slim Fit that contours your body, this Stridewell \"See The Win\" t-shirt is conspicuously inspiring. Tackle whatever's ahead of you in this tee, while the fabric keeps you fresh and comfortable all day."
+  },
+  "shop:product:10040": {
+    "productId": 10040,
+    "name": "Stridewell Men White Polo Tshirts",
+    "brand": "Stridewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "White",
+      "Yellow"
+    ],
+    "usage": "Sports",
+    "season": "Fall",
+    "price": 20.95,
+    "rating": 3.9,
+    "stockQty": 737,
+    "description": "White polo neck t-shirt with short sleeves, made of 88% polyester and 12% spandex, has graphic print on the front, mesh panel at the back of the neck, Stridewell logo printed on the left chest, brand tab appliqued at the hem, and engineered with moisture-wicking technology."
+  },
+  "shop:product:10052": {
+    "productId": 10052,
+    "name": "Sprintor Women Trunk Black Shorts",
+    "brand": "Sprintor",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 10.99,
+    "rating": 4.7,
+    "stockQty": 1131,
+    "description": "Composition. Black trunks made of 80% nylon and 20% elastane shell with 100% polyester lining, that has white stripe running down the sides, elasticated waist band with white drawstrings on the inside and brand logo embossed on the left. Fitting. Slim. Comfortable, fitted and sleek - that describes these swimming trunks from Sprintor. Feel at ease with every stroke in this flexible trunks while you know you can dry them in a jiffy after a wonderful swimming session. Model statistics. The model wears trousers, length of 39\". Height-5. 8\", Waist-26\"."
+  },
+  "shop:product:10065": {
+    "productId": 10065,
+    "name": "Sprintor Men Motovia logo tee Yellow Tshirts",
+    "brand": "Sprintor",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Yellow"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 16.99,
+    "rating": 3.7,
+    "stockQty": 1978,
+    "description": "Composition. Yellow round neck t-shirt made of 100% cotton, with Motovia appliqu d on the left chest and Motovia logo in rubber print below the nape of the neck. Fit. Slim. Sport this T-shirt from Sprintor, and all your friends will know a Motorsports fan is in their midst. The Motovia logo looks stylish and the logo on the back ups your cool. This T-shirt looks best with jeans and casual shoes. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10075": {
+    "productId": 10075,
+    "name": "Sprintor Men Motovia heritage logo tee Red Tshirts",
+    "brand": "Sprintor",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Red"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 16.99,
+    "rating": 4.3,
+    "stockQty": 1873,
+    "description": "Composition. Red round neck T-shirt made of 100% cotton, with Motovia appliqu d on the left chest and Motovia logo in rubber print below the nape of the neck. Fit. Slim. Sport this T-shirt from Sprintor, and all your friends will know a Motorsports fan is in their midst. The Motovia logo looks stylish and the logo on the back ups your cool. This T-shirt looks best with jeans and casual shoes. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10079": {
+    "productId": 10079,
+    "name": "Kestrion Unisex Twist Black Sandals",
+    "brand": "Kestrion",
+    "gender": "Unisex",
+    "masterCategory": "Footwear",
+    "subCategory": "Sandal",
+    "colors": [
+      "Black",
+      "Yellow"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 12.99,
+    "rating": 4.7,
+    "stockQty": 711,
+    "description": "If comfort is on your mind, the Kestrion Twist sandals will transport you to heavenly bliss! Stylish, absolutely lightweight and super comfy, they will make you feel like you are walking on a bed of roses all day. Ruggedly crafted for casual wear, team them with jeans or shorts and step out in style. Upper. Leather upper for rugged feel and style. Over-the-foot straps with foam at the bottom for added comfort. Back strap to hold the foot firmly in place. Brand name on front and back. Midsole. Cushioned footbed for all-day comfort. Elevated ridges on footbed for a massage-like feel. Leather lining for soft touch and moisture absorption. Outsole. Rubber outsole provides durable traction on a variety of surfaces. Lugs on the periphery of the outsole for better traction. sandal care. Use a leather brush to dust off the dirt. Use a leather shoe polish to make the shoes shine."
+  },
+  "shop:product:10098": {
+    "productId": 10098,
+    "name": "Quickdial Men Analogue Plastic White Watch",
+    "brand": "Quickdial",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "White",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 5.95,
+    "rating": 4.4,
+    "stockQty": 1328,
+    "description": "Stylish and comfortable, this analog wrist watch from Quickdial& rsquo s basics Collection is designed for those who love their everyday accessories. Case diameter: 35 mm. Case thickness: 7 mm. Dial shape: Round. & bull Metallic case with a fixed bezel for added durability, style and comfort. & bull Plastic strap with perforations for breathability, and a tang clasp for comfort and style. & bull White dial with Arabic numbering, brand name above 6 o& rsquo clock, and brand logo below the 12 o& rsquo clock marking. & bull Quartz movement of time display with carved out hands. & bull Screw to reset time. & bull Solid case back made of stainless steel for enhanced durability. & bull Water resistant up to 50 meters, which helps you wear it when swimming."
+  },
+  "shop:product:10112": {
+    "productId": 10112,
+    "name": "Kestrion Women Premier Arcfly White Sports Shoes",
+    "brand": "Kestrion",
+    "gender": "Women",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "White",
+      "Blue"
+    ],
+    "usage": "Sports",
+    "season": "Fall",
+    "price": 49.99,
+    "rating": 4.5,
+    "stockQty": 1638,
+    "description": "The Kestrion Premier ArcFly combines top performance running line with the patented Arc technology. These lightweight shoes provide a responsive ride for your run. Stylish and comfortable, wear this with performance clothes when going out for jogs, or team it with jeans or shorts and t-shirts for that casual look. Upper. SmoothFit smooth seam upper offers ultimate in comfort with minimal irritation. Open mesh uppers with synthetic overlays for greater breathability. Mesh tongue for greater breathability. Padded collar for greater comfort. Central lacing for snug Fit. Brand name appliqued on the tongue. Synthetic overlay on the heel cup with branding. Midsole. Play Dry lining provides moisture management. Forefoot flex grooves for flexibility and better running performance. Phylon midsole for lightweight comfort. Outsole. Lightweight, low-profile ArcNano sole for a responsive ride. High-abrasion rubber outsole for increased durability. Multi-surface outsole for optimal traction. Carbon rubber heel strike. shoe care. Remove dust and dirt with damp clean cloth."
+  },
+  "shop:product:10131": {
+    "productId": 10131,
+    "name": "Brioza Women Romain Brown Steel Watches",
+    "brand": "Brioza",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Steel",
+      "Brown"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 44.95,
+    "rating": 3.9,
+    "stockQty": 1163,
+    "description": "Taking traditional designs and giving it modern twist is what makes Brioza watches timeless timepieces. This classic Romain analog wrist watch from Brioza is no exception."
+  },
+  "shop:product:10133": {
+    "productId": 10133,
+    "name": "Brioza Women Rough Chic Black Silver Watches",
+    "brand": "Brioza",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Silver",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 57.95,
+    "rating": 3.3,
+    "stockQty": 1999,
+    "description": "Taking traditional designs and giving it modern twist is what makes Brioza watches timeless timepieces. This classic Rough Chic analog wrist watch from Brioza is no exception. Contemporary and trendy, it& rsquo s an affordable timepiece with an exquisite design that highlights your individuality. Case diameter: 22 mm. Case thickness : 11 mm. Dial shape: Rectangle. Polished stainless steel case with a fixed bezel for added durability, style and comfort. Leather strap intertwined with a stainless steel strap and a tang clasp with branding. Durable, scratch-resistant mineral crystal glass. Black dial with zircon crystal indices marking 3, 6, 9 and 12 o& rsquo clock positions and polished hands. Quartz movement of time display. Screw to reset time. Solid case back for enhanced durability."
+  },
+  "shop:product:10134": {
+    "productId": 10134,
+    "name": "Brioza Women Lissomy Glam Black Silver Watches",
+    "brand": "Brioza",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Silver",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 49.95,
+    "rating": 4.3,
+    "stockQty": 1008,
+    "description": "Taking traditional designs and giving it modern twist is what makes Brioza watches timeless timepieces. This classic Lissomy analog wrist watch from Brioza is no exception. Contemporary and trendy, it& rsquo s an affordable timepiece with an exquisite design that highlights your individuality. What& rsquo s even better with the Lissomy is that you get a tool to shorten or lengthen the strap to suit your style. Case diameter: 12 mm. Case thickness: 7 mm. Dial shape: Rectangle. Steel case with a fixed bezel and CZ crystal embellishments for added durability, style and comfort. Steel strap with a butterfly clasp. Durable, scratch-resistant mineral crystal glass. Black dial with silver lines marking 2 to 4 o& rsquo clock and 8 to 10 o& rsquo clock, Roman numbers marking 6 and 12 o& rsquo clock and brand name above 6 o& rsquo clock. Quartz movement of time display. Screw to reset time. Solid case back for enhanced durability."
+  },
+  "shop:product:10142": {
+    "productId": 10142,
+    "name": "Stoneharbor Men Captoe Brown Casual Shoes",
+    "brand": "Stoneharbor",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Brown",
+      "Beige"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 69.99,
+    "rating": 4.9,
+    "stockQty": 1400,
+    "description": "Slip into laidback comfort with these cap Toe Hi shoes. Coming from Stoneharbor's Clearview series, these shoes feature uppers crafted from premium leather with stitch detailing for extra style. Engineered with Triform impact-foam technology, this shoe offers all-day cushioning comfort making it a great buy. Upper. Premium leather upper for a soft plush feel. Stitch detailing for greater style. Lace-ups for a snug Fit. Heel cup for greater structure and stability. Brand logo embedded behind the collar. Midsole. Highly shock-absorbent impact-foam technology infused cushioning protects the heel on impact for all day cushioned comfort. Polyurethane (PU) Midsole Offers durability for long-term wear & shock absorbent-cushioning to help reduce foot fatigue. Outsole. Lightweight, slip-resistant rubber outsole delivers shock absorption thereby reducing foot fatigue. Herringbone pattern provides better traction. Flex grooves provide flexibility in foot movement."
+  },
+  "shop:product:10147": {
+    "productId": 10147,
+    "name": "Stoneharbor Men Ed Plaintoe Black Formal Shoes",
+    "brand": "Stoneharbor",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Formal",
+    "season": "Fall",
+    "price": 69.99,
+    "rating": 4.1,
+    "stockQty": 882,
+    "description": "Slip into laidback comfort with these Plaintoe shoes. Coming from Stoneharbor's signature series, these shoes feature a no-nonsense upper crafted from rich leather with stitch detailing for extra style. Engineered with Triform impact-foam technology, this shoe offers all-day cushioning comfort making it a great buy. Upper. Full-grain leather upper for added strength and durability. Padded tongue and collar to protect from excessive rubbing and prevent blistering. Lace-ups for a snug Fit. Brand name engraved on the tongue. Midsole. Highly shock-absorbent impact-foam technology infused cushioning protects the heel on impact for all day cushioned comfort. Polyurethane (PU) Midsole Offers durability for long-term wear & shock absorbent-cushioning to help reduce foot fatigue. Outsole. Lightweight, slip-resistant rubber outsole delivers shock absorption thereby reducing foot fatigue. Flex grooves provide flexibility in foot movement. Textures on the outsole enhances grip on various surfaces. Shoe care. Use a leather brush to dust off the dirt. Use a leather shoe polish to make the shoes shine."
+  },
+  "shop:product:10156": {
+    "productId": 10156,
+    "name": "Stoneharbor Men Sc Slip On Brown Casual Shoes",
+    "brand": "Stoneharbor",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Brown",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 69.99,
+    "rating": 3.9,
+    "stockQty": 1432,
+    "description": "Slip into laidback comfort with these Vicuna shoes. Coming from Stoneharbor, these shoes feature uppers crafted from nubuck with stitch detailing for extra style. Engineered with Triform impact-foam technology, this shoe offers all-day cushioning comfort making it a great buy. Upper. Nubuck upper with mesh inserts for added strength, durability and breathability. Padded tongue and collar to protect from excessive rubbing and prevent blistering. Elasticated inserts on the sides of the tongue for easy insertion and removal of the feet. Waterproof Hydro-shield lining for greater comfort and a dry feel. Brand logo embedded on the side. Midsole. Highly shock-absorbent impact-foam technology infused cushioning protects the heel on impact for all day cushioned comfort. Polyurethane (PU) Midsole Offers durability for long-term wear & shock absorbent-cushioning to help reduce foot fatigue. Outsole. Rubber outsole delivers shock absorption thereby reducing foot fatigue. Circular lugs and mutli-directional lugs on the periphery of the shoes for superior grip. Flex grooves provide flexibility in foot movement. Shoe care. Use a leather brush to dust off the dirt. Use a leather shoe polish to make the shoes shine."
+  },
+  "shop:product:10160": {
+    "productId": 10160,
+    "name": "Sprintor Men 917 Lo Paint Splatter White Casual Shoes",
+    "brand": "Sprintor",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "White",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 26.99,
+    "rating": 3.2,
+    "stockQty": 1689,
+    "description": "There are three things you can expect from a shoe inspired by a classic 1970s race car. These are: speed grace and style. That's what this 917 series of footwear from Sprintor offers. Upper. Fabric upper with durable PU toe box and side stripe for absolute comfort and durability. PU foxing for durability. Midsole. Lightweight EVA midsole for comfort and impact protection. Outsole. Durable rubber outsole with ergonomic grooves for absolute grip and traction."
+  },
+  "shop:product:10162": {
+    "productId": 10162,
+    "name": "Sprintor Men 917 Lo Paint Splatter White Casual Shoes",
+    "brand": "Sprintor",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "White",
+      "Blue"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 26.99,
+    "rating": 4.5,
+    "stockQty": 742,
+    "description": "There are three things you can expect from a shoe inspired by a classic 1970s race car. These are: speed grace and style. That's what this 917 series of footwear from Sprintor offers. Upper. Fabric upper with durable PU toe box and side stripe for absolute comfort and durability. PU foxing for durability. Midsole. Lightweight EVA midsole for comfort and impact protection. Outsole. Durable rubber outsole with ergonomic grooves for absolute grip and traction."
+  },
+  "shop:product:10173": {
+    "productId": 10173,
+    "name": "Hueborne Men Tango Brown Sandals",
+    "brand": "Hueborne",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Sandal",
+    "colors": [
+      "Brown"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 22.99,
+    "rating": 4.6,
+    "stockQty": 702,
+    "description": "Stylish and uber cool, these leather flip flops from the Hueborne will add an extra bounce to your steps. With a high quality leather upper and a cushioned footbed, they are ideal for all-day wear. If you want to look awesome and feel great, they are your best bet. Team them with jeans or chinos for a perfectly relaxed look. It was never easier to look spectacular, classy and wow!. Upper. Full grain leather straps in thong style for durability and style. Thread detailing for added structure and style. Fabric toe separator for maximum comfort and durability. Elevated structures on the forefoot for an ergonomic Fit. Midsole. EVA midsole for long-term durability and protection of feet against impact. Cushioned footbed for all-day comfort. Fabric lining for increased comfort. Branding on footbed. Outsole. Lightweight, slip-resistant rubber outsole for better shock absorption. Mesh like pattern all over the outsole for better grip on all surfaces. shoe care. Wipe leather surface with dry, clean cloth to remove dust. Use a branded leather conditioner to maintain shine."
+  },
+  "shop:product:10176": {
+    "productId": 10176,
+    "name": "Hueborne Men Cloud 9 Black Casual Shoes",
+    "brand": "Hueborne",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 39.99,
+    "rating": 5,
+    "stockQty": 1009,
+    "description": "Stylish and uber cool, these casual shoes from the Hueborne will add an extra bounce to your steps. When you hang out with the cool gang in these light-weight leather shoes, you will easily become the coolest member of the group! Look stylish and wow in these comfortable shoes all day long. Upper. Full-grain leather upper in a slightly distressed look for added durability and style. Patent leather overlays on the forefoot, midfoot and behind the collar for better structure and style. Metallic embellishments on the midfoot for added attraction. Lace-up system with synthetic laces for a snug, customized Fit. Sofly padded tongue and mildly cushioned collar for in-step comfort and a secure fit. brand logo on tongue. Midsole. EVA midsole for long-term durability and protection of feet against impact. Cushioned footbed for all-day comfort. Fabric lining for increased comfort. Outsole. Lightweight, slip-resistant rubber outsole for better shock absorption. Textured panels for better grip. shoe care. Wipe leather surface with dry, clean cloth to remove dust. Use a branded leather conditioner to maintain shine."
+  },
+  "shop:product:10188": {
+    "productId": 10188,
+    "name": "Bluefold Men   Blue & White Stripe Shirt",
+    "brand": "Bluefold",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Blue",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 13.99,
+    "rating": 4.6,
+    "stockQty": 1924,
+    "description": "Composition. Royal blue full sleeves shirt with white stripes, made of 100% cotton, has a patch pocket on the left chest and full front buttoned placket. Fitting. Regular. Dry in shade. Formal clothes don't have to be boring! Make your weekdays fun by wearing this striped formal shirt from Bluefold. The shirt looks fresh and crisp, and will keep you cool all day long. Team it with well-fitting formal trousers and a pair of leather shoes to take the office by storm, and team it with jeans when you hang out with your friends. One shirt, many uses!. Model statistics. The model wears size 40 in shirts. Height: 6; Shoulders: 18."
+  },
+  "shop:product:10202": {
+    "productId": 10202,
+    "name": "Casalune Women Asjke Green Green Handbags",
+    "brand": "Casalune",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "colors": [
+      "Green"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 13.5,
+    "rating": 4.6,
+    "stockQty": 1079,
+    "description": "If you want to make a style statement effortlessly, this green shoulder bag from Casalune will come in handy. The bag is large enough to accommodate all your essentials, plus it's so attractive that you will get appreciative glances all day long. The versatile bag looks as great with casual outfits as it does with your formal wear. Time to take the office by storm, and be the coolest chick at the mall too!. Made of leather for enhanced durability and style. Two roomy zippered compartments with inner zippered pocket to hold essentials. Small zippered compartment at the front and back for stowing essentials. Contrast thread detailing for added attraction. Adjustable belt on the sides. Two padded short handles for ease of carrying and extra comfort. Metal loops for the handles with stud detailing for added style. Genuine leather badge on the front. Branded zippers and sliders for easy use. Bag care. Use a mild leather cleaner."
+  },
+  "shop:product:10216": {
+    "productId": 10216,
+    "name": "Casalune Women Hths Green Handbags",
+    "brand": "Casalune",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "colors": [
+      "Green"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 10.5,
+    "rating": 3.2,
+    "stockQty": 1899,
+    "description": "If you want to make a style statement effortlessly, this green shoulder bag from Casalune will come in handy. Look trendy and chic as you pair it with your casual outfits when you go to the mall, multiplex or even college. The bag is large enough to accommodate your essentials, plus it's so attractive that you will get appreciative glances all day long. Made of leather for enhanced durability and style. Two roomy zippered compartments with a small zippered pouch in one compartment, and one zippered pouch at the back. Two handles in braided style for ease of carrying, extra comfort and style. Metal loops to hold one handle, and the other handle stitched to the bag for added style and durability. Branded zippers and sliders for easy use and durability. Stitch detailing for absolute style. Bag care. Use a mild leather cleaner."
+  },
+  "shop:product:10217": {
+    "productId": 10217,
+    "name": "Casalune Women Kkhh Pink Handbags",
+    "brand": "Casalune",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "colors": [
+      "Pink"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 14.5,
+    "rating": 4.8,
+    "stockQty": 591,
+    "description": "If you want to make a style statement effortlessly, this Pink shoulder bag from Casalune will come in handy. The bag is large enough to accommodate all your essentials, plus it's so attractive that you will get appreciative glances all day long. The versatile bag looks as great with casual outfits as it does with your formal wear. Time to take the office by storm, and be the coolest chick at the mall too!. Made of leather for enhanced durability and style. Two roomy zippered compartments with inner zippered pocket to hold essentials. Small zippered compartment at the front and back for stowing essentials. Contrast thread detailing for added attraction. Adjustable belt on the sides. Two padded short handles for ease of carrying and extra comfort. Metal loops for the handles with stud detailing for added style. Genuine leather badge on the front. Branded zippers and sliders for easy use. Bag care. Use a mild leather cleaner."
+  },
+  "shop:product:10230": {
+    "productId": 10230,
+    "name": "Casalune Women Claudia Brown Handbags",
+    "brand": "Casalune",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "colors": [
+      "Brown"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 12.5,
+    "rating": 4.5,
+    "stockQty": 575,
+    "description": "If you want to make a style statement effortlessly, this chocolate brown shoulder bag from Casalune will come in handy. The bag is large enough to accomodate all your essentials, plus it's so attractive that you will get apprecaitive glances all day long. The versatile bag looks as great with casual outfits as it does with your formal wear. Time to take the office by storm, and be the coolest chick at the mall too!. Made of leather for enhanced durability and style. Two roomy zippered compartments to accomodate items. Small zippered compartment at the back for stowing essentials. Contrast thread detailing for added attraction. Two short padded handles for ease of carrying and improved comfort. Movable plastic rings at the ends of handle for added attraction. Branded zippers and sliders for easy use. Bag care. Use a mild leather cleaner irt."
+  },
+  "shop:product:10245": {
+    "productId": 10245,
+    "name": "Casalune Women TMK Green Green Handbags",
+    "brand": "Casalune",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "colors": [
+      "Green"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 13.5,
+    "rating": 3.8,
+    "stockQty": 838,
+    "description": "If you want to make a style statement effortlessly, this black shoulder bag from Casalune will come in handy. Look trendy and chic as you pair it with your casual outfits when you go to the mall, multiplex or college. The bag is large enough to accomodate all your essentials, plus it's so attractive that you will get apprecaitive glances all day long. Made of leather for enhanced durability and style. Two roomy zippered compartments with inner zippered pocket and small pouch to hold essentials. Small zippered compartment at the back for stowing essentials. Leather flower appliqued on the front with hanging tassles. Contrast thread detailing for added attraction. Two padded short handles for ease of carrying and extra comfort. Metal loops for the handles with stud detailing for added style. Branded zippers and sliders for easy use. Bag care. Use a mild leather cleaner."
+  },
+  "shop:product:10252": {
+    "productId": 10252,
+    "name": "Casalune Women SLB Bag Brown Handbags",
+    "brand": "Casalune",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "colors": [
+      "Brown"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 12.5,
+    "rating": 4.6,
+    "stockQty": 1855,
+    "description": "bag care. Use a mild leather cleaner."
+  },
+  "shop:product:10259": {
+    "productId": 10259,
+    "name": "Arthur Wells Men Reglur Black Trousers",
+    "brand": "Arthur Wells",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Formal",
+    "season": "Fall",
+    "price": 12.99,
+    "rating": 3.3,
+    "stockQty": 1801,
+    "description": "Composition. Black full length formal trousers with dark blue pin stripes, made of polyester and viscose blend, has a flat front with two pockets on the sides, brand name embroidered beside right pocket on the front, two buttoned welt pockets on the back, and metal zipper and button closure. Fitting. Regular. Dry inside out in shade. Classy trousers are the mark of a gentleman. These black formal trousers from Arthur Wells will go a long way in making you the most sophisticated-looking man at any gathering. Made from the choicest of selected fabrics, they are perfectly fitted for office wear and any other formal occasion when you want to look your best effortlessly. Pair them with a crisp formal shirt and leather shoes to look spectacular. Model statistics. The model wears trousers of length 41\". Height-6\", Waist-32\"."
+  },
+  "shop:product:10271": {
+    "productId": 10271,
+    "name": "Corbray Women Sona Silk Leather Red Heels",
+    "brand": "Corbray",
+    "gender": "Women",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Red"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 17.99,
+    "rating": 4.2,
+    "stockQty": 557,
+    "description": "Take feminine dressing to a new level with these Soma sandals from Corbray. The knotted strap detailing and the wedge heel gives it an added edge. Team it with dainty skirts and tops for a very girly look. Upper. Leather uppers comprised of knotted straps covering forefoot and midfoot for durability and comfort. Red leather for added style. Midsole. Lushly cushioned footbed for absolute comfort. Outsole. Wedge heel for added style with textured design. Textured rubber outsole with paisley engraved design on the forefoot and heel for better grip. shoe care. Use a branded leather polish to keep your shoes shining. Wipe surface with soft, clean cloth or brush to remove dust."
+  },
+  "shop:product:10276": {
+    "productId": 10276,
+    "name": "Corbray Men Leather Black Formal Shoes",
+    "brand": "Corbray",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Formal",
+    "season": "Fall",
+    "price": 44.99,
+    "rating": 4,
+    "stockQty": 1311,
+    "description": "A pair of black formal shoes with central lace-ups. Leather upper. Cushioned footbed. Textured outsole with a stacked heel."
+  },
+  "shop:product:10284": {
+    "productId": 10284,
+    "name": "Corbray Women Leather White Flats",
+    "brand": "Corbray",
+    "gender": "Women",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 14.99,
+    "rating": 3.7,
+    "stockQty": 1333,
+    "description": "Take feminine dressing to a new level with these Surf Twist sandals from Corbray. The flamboyant leather flower gives it an added edge. Team it with dainty skirts and tops for a very girly look. Upper. Leather thong uppers comprised of straps covering forefoot and midfoot for durability and comfort. Leather lining for better comfort. Leather cutout flower for added style. Midsole. Lushly cushioned footbed for absolute comfort. Outsole. Rubber outsole with engraved horizontal stripes on the forefoot and heel for better grip. shoe care. Use a branded leather polish to keep your shoes shining. Wipe surface with soft, clean cloth or brush to remove dust."
+  },
+  "shop:product:10297": {
+    "productId": 10297,
+    "name": "Corbray Men Black Leather Loafers",
+    "brand": "Corbray",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Smart Casual",
+    "season": "Fall",
+    "price": 39.99,
+    "rating": 3.4,
+    "stockQty": 532,
+    "description": "A pair of black loafers. Leather upper with el asticated gussets on either side of the mouth. Complete sheepskin inner lining. EVA midsole. Soft leather footbed with soft tread technology in the heel. Textured rubber outsole."
+  },
+  "shop:product:10303": {
+    "productId": 10303,
+    "name": "Corbray Men Brown Leather Sandals",
+    "brand": "Corbray",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Brown"
+    ],
+    "usage": "Casual",
+    "season": "Summer",
+    "price": 27.99,
+    "rating": 3.7,
+    "stockQty": 672,
+    "description": "Brown sandals. Leather upper, has a forefoot strap with criss-cross detail. Ergonomic grooves on the footbed. Textured EVA outsole with patterned grooves."
+  },
+  "shop:product:10312": {
+    "productId": 10312,
+    "name": "Brioza Women Spark Black White Silver Watches",
+    "brand": "Brioza",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Silver",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 59.95,
+    "rating": 3.8,
+    "stockQty": 788,
+    "description": "Taking traditional designs and giving it modern twist is what makes Brioza watches timeless timepieces. This classic Spark analog wrist watch from Brioza is no exception. Contemporary and trendy, it& rsquo s an affordable timepiece with an exquisite design that highlights your individuality. Case diameter: 40 mm. Case thickness: 9 mm. Dial shape: Round. Polished nickel-free stainless steel case with cut square zircon stones and black crystals, and a fixed bezel for added durability, style and comfort. Leather strap with a buckle clasp. Durable, scratch-resistant mineral crystal glass. White dial with embossed numbering of 6, 9 and 12 o& rsquo clock and decorated with zircon crystals, embossed lines of hour markings and date socket at 3 o& rsquo clock position. Quartz movement of time display. Screw to reset time. Solid case back for enhanced durability."
+  },
+  "shop:product:10313": {
+    "productId": 10313,
+    "name": "Brioza Women Cool Chic White Steel Watches",
+    "brand": "Brioza",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Steel",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 54.95,
+    "rating": 3.1,
+    "stockQty": 848,
+    "description": "Taking traditional designs and giving it modern twist is what makes Brioza watches timeless timepieces. This classic Cool Chic analog wrist watch from Brioza is no exception. Contemporary and trendy, it& rsquo s an affordable timepiece with an exquisite design that highlights your individuality. Case diameter: 24 mm. Case thickness: 5 mm. Dial shape: Round. Metallic case with a fixed bezel for added durability, style and comfort. Leather strap with metallic interlinks and a tang clasp. Silver dial with embellishments marking 3, 6, 9 and 12 0& rsquo clock and brand name above 6 o& rsquo clock marking. Quartz movement of time display. Screw to reset time, alarm and set the timer. Solid case back made of stainless steel for enhanced durability. Water resistant, allowing you to use it even when swimming."
+  },
+  "shop:product:10320": {
+    "productId": 10320,
+    "name": "Casalune Women Mary White Handbags",
+    "brand": "Casalune",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "colors": [
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 13.5,
+    "rating": 3.1,
+    "stockQty": 633,
+    "description": "If you want to make a style statement effortlessly, this Off White coloured shoulder bag from Casalune will come in handy. The bag is large enough to accommodate all your essentials, plus it's so attractive that you will get appreciative glances all day long. The versatile bag looks as great with casual outfits as it does with your formal wear. Time to take the office by storm, and be the coolest chick at the mall too!. Made of leather for enhanced durability and style. Single zippered roomy compartment with an internal zippered compartment that acts as a separator. Two small pouches and a zippered pocket to hold essentials. Small zippered compartment at the back for stowing essentials. Contrast thread detailing for added attraction. Two short handles for ease of carrying. Metal buckles with stud detailing at the back for added style. Branded zippers and sliders for easy use. Bag care. Use a mild leather cleaner."
+  },
+  "shop:product:10326": {
+    "productId": 10326,
+    "name": "Sprintor Men Strom Agitation Gents Black Watches",
+    "brand": "Sprintor",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Black",
+      "Blue"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 54.5,
+    "rating": 3.9,
+    "stockQty": 1328,
+    "description": "This watch from Sprintor comes in a clean sleek design. This active watch is perfect for urban wear and can serve you well on casual outings or a night of clubbing. Case diameter : 35 mm. Case thickness : 10 mm. Dial shape : Square. Plastic case with a fixed bezel for added durability, style and comfort. Woven straps with a buckle clasp for comfort and style. Black dial with brand logo above 6 o& rsquo clock on the strap. Digital dial showing hours, minutes, alarm and light. Quartz movement of time display. Acrylic dial window gives better durability. Buttons on the sides to reset time and features. Solid case back made of stainless steel for enhanced durability. Water resistant."
+  },
+  "shop:product:10339": {
+    "productId": 10339,
+    "name": "Hueborne Women Black Polo T-shirt",
+    "brand": "Hueborne",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 8.99,
+    "rating": 3.3,
+    "stockQty": 1885,
+    "description": "Black t-shirt made of 100% cotton, with short sleeves that have ribbed hems, ribbed and tipped collar, buttoned chest placket, embroidered brand logo and a vented hem."
+  },
+  "shop:product:10345": {
+    "productId": 10345,
+    "name": "Hueborne Men Graphic Printed Black Tshirts",
+    "brand": "Hueborne",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Black",
+      "Brown"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 11.99,
+    "rating": 4.7,
+    "stockQty": 838,
+    "description": "Composition. Black round neck t-shirt made of 100% cotton, with short sleeves and graphic print on the front. Fitting. Comfort. Dry flat in shade. Get the world to realize how terrible it looks when it frowns and spread the cheer in style with this white graphic t-shirt from Hueborne. The short sleeves sit snug on well toned arms, while the fabric keeps you fresh and comfortable all day. Team this tee with jeans and sports shoes for a cool, casual look. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10354": {
+    "productId": 10354,
+    "name": "Hueborne Women Checks Blue Tops",
+    "brand": "Hueborne",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Blue",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 18.99,
+    "rating": 4,
+    "stockQty": 1607,
+    "description": "Composition. Blue and white checked top made of 100% Cotton, with short puffed sleeves that have smocked hems, buttoned chest placket, smocked hem and a collar that extends into a scarf in the front. Fitting. Comfort. Dry flat in shade. Heightened style is what this top from Hueborne exudes. Perfect for those who never compromise on style and comfort, this top exudes feminity in all sense of the term. Team this with slim Fit jeans or knee-length skirts, sandals and long earnings for that cool chic look. Model statistics. The model wears size M in dresses. Height-5. 8', Chest-33''."
+  },
+  "shop:product:10366": {
+    "productId": 10366,
+    "name": "Hueborne Women Solid Black Skirt",
+    "brand": "Hueborne",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 24.99,
+    "rating": 4.7,
+    "stockQty": 1127,
+    "description": "Composition. Black knee-length skirt made of 64% polyester, 34% viscose and 2% spandex, with a comfortable fabric waist, and has a zippered and button closure on the right side. Fitting. Comfort. Dry flat in shade. Don that chic look in this knee-length skirt from Hueborne. Pair this with heeled sandals and a fancy top for casual outings, or team it with a formal shirt to turn it into an office wear. Model statistics. The model wears size M in dresses. Height-5. 8\"; Waist-26\"."
+  },
+  "shop:product:10380": {
+    "productId": 10380,
+    "name": "Hueborne Men Solid Black Shirts",
+    "brand": "Hueborne",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 19.99,
+    "rating": 3.7,
+    "stockQty": 997,
+    "description": "Composition. Black shirt made of 100% cotton, with full arm sleeves and buttoned cuffs, front buttoned placket with a fabric tape detailing, kurta collar and short buttoned shoulder flaps. Fitting. Comfort. Dry flat in shade. Get casual, get comfortable in style with this shirt from Hueborne. The full sleeves are sure to keep the chill away this winter, while you can roll up the sleeves to suit the occasion. Team this with jeans and sports shoes for that cool, casual look. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10392": {
+    "productId": 10392,
+    "name": "Sprintor Women Pure Pliancy 258 White Watches",
+    "brand": "Sprintor",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 59.5,
+    "rating": 4.5,
+    "stockQty": 1380,
+    "description": ""
+  },
+  "shop:product:10399": {
+    "productId": 10399,
+    "name": "Sprintor Men Cardiac 209 Black Watches",
+    "brand": "Sprintor",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 59.5,
+    "rating": 4.5,
+    "stockQty": 1963,
+    "description": "The Sprintor Cardiac Heart Rate Monitor Digital watch comes in a sleek design with a futuristic appearance that makes it perfect when navigating urban terrain. It is packed with features like time, heart rate monitor and lap counter to name a few. The heart rate monitor belt, that comes with this watch, needs to strapped around your chest. Case diameter : 30 mm. Case thickness : 12 mm. Dial shape : Square. Plastic case with a fixed bezel for added durability, style and comfort. Textured PU straps with a buckle clasp for comfort and style. Black digital dial showing alarm-feature, chronograph, heart rate monitor belt, calories burned, dual-time-display, perpetual-calendar, timer, light, etc. Reset buttons. Quartz movement of time display. Acrylic dial window for scratch protection enhancing durability."
+  },
+  "shop:product:10405": {
+    "productId": 10405,
+    "name": "Hueborne Women Top Black Top",
+    "brand": "Hueborne",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 15.99,
+    "rating": 3.4,
+    "stockQty": 1207,
+    "description": "Composition. Black U-neck sleeveless top made of 60% cotton and 40% modal, electropleated from the bust line down to the broad hem and has a cloth-buttoned back neck. Fitting. Comfort. Dry flat in shade. Flaunt your feminity in style with this black top from Hueborne. The electropleats from the bust line to the broad hem and the buttoned back neck together redefine your feminine side with much elan. Pair this with jeans, heeled sandals and long earrings for a chic look. Model statistics. The model wears size M in t-shirts. Height-5. 8', Chest-33\"."
+  },
+  "shop:product:10421": {
+    "productId": 10421,
+    "name": "Hueborne Men Solid Blue Shirts",
+    "brand": "Hueborne",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Blue",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 22.99,
+    "rating": 3.9,
+    "stockQty": 838,
+    "description": "Composition. Light blue shirt made of 100% cotton, with full arm sleeves and buttoned cuffs, white collar, front buttoned placket and embroidered branding on left chest. Fitting. Comfort. Dry flat in shade. Get casual, get comfortable in style with this shirt from Hueborne. The full sleeves are sure to keep the chill away this winter, while you can roll up the sleeves to suit the occasion. Team this with jeans and sports shoes for that cool, casual look. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10423": {
+    "productId": 10423,
+    "name": "Hueborne Men Checks Grey Shirts",
+    "brand": "Hueborne",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Grey",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 26.99,
+    "rating": 4.2,
+    "stockQty": 1164,
+    "description": "Composition. Black, grey and light brown checked shirt with white accents, made of 100% cotton, with full arms and buttoned cuffs, tipped collar, striped inner lining for the collar and cuffs, front buttoned placket and has a pock."
+  },
+  "shop:product:10425": {
+    "productId": 10425,
+    "name": "Hueborne Men Checks Green Shirt",
+    "brand": "Hueborne",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Green",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 26.99,
+    "rating": 4.7,
+    "stockQty": 1131,
+    "description": "Composition. Light blue, green and white checked shirt made of 55% linen and 45% cotton, with a kurta collar, full front buttoned placket, full sleeves with buttoned cuffs, two pockets on the chest with buttoned flaps, buttoned shoulder flaps, purple accents on the inner lining of the placket and collar, and has a curved hem. Fitting. Comfort. Dry flat in shade. Checks that add immense style to your casual look is what Hueborne brings to you. Be the cynosure of all eyes in this stylish shirt, while the fabric keeps you fresh and comfortable all day. The full arm sleeves add a touch of regality to your personality. Pair it with jeans or corduroys and sports shoes for that chilled-out look. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10436": {
+    "productId": 10436,
+    "name": "Loftwing Men Pink Polo Tshirts",
+    "brand": "Loftwing",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Pink",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 8.99,
+    "rating": 3.1,
+    "stockQty": 998,
+    "description": "Fuschia pink and white striped polo neck t-shirt made of 100% cotton, that has a ribbed collar with printed lettering below it, ribbed sleeve hems, tape detailing on the inseam of the collar, buttoned chest placket, embroidered brand name on the left chest, appliqued brand tab on the left hem and vented hems."
+  },
+  "shop:product:10448": {
+    "productId": 10448,
+    "name": "Loftwing Men Grey Polo Tshirts",
+    "brand": "Loftwing",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Grey",
+      "Blue"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 8.99,
+    "rating": 3.4,
+    "stockQty": 1045,
+    "description": "Beige t-shirt made of 100% cotton, with contrast coloured, striped and ribbed collar and sleeve hems, brand badge appliqu d on left chest and sleeve, chest buttoned placket, brand tab on the right sleeve and has a vented hem."
+  },
+  "shop:product:10460": {
+    "productId": 10460,
+    "name": "Loftwing Green Polo Tshirts",
+    "brand": "Loftwing",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Green"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 7.99,
+    "rating": 4.4,
+    "stockQty": 1604,
+    "description": "Dark green pique polo neck t-shirt made of 100% cotton, that has a ribbed collar and sleeve hems, tape detailing on the inseam of the collar, buttoned chest placket, appliqued numbering on the left chest with printed detailing below it and vented hems."
+  },
+  "shop:product:10472": {
+    "productId": 10472,
+    "name": "Loftwing Men HS Purple Tshirts",
+    "brand": "Loftwing",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Purple",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 6.99,
+    "rating": 3.8,
+    "stockQty": 1054,
+    "description": "Composition. Purple round neck t-shirt made of 100% cotton, that has ribbed neckline with green thread detailing on the inseam of the collar, short sleeves, brand tab near the left hem and graphic print on the front. Fitting. Regular. Turn inside out before drying. Upgrade your cool quotient with this purple t-shirt from Loftwing. The lively print adds a dash of urban style while the cotton fabric keeps you fresh all day. Team it with jeans and canvas shoes for a really laidback look. Model statistics. The model wears size M in t-shirts. Height-6'; Shoulders-19\"."
+  },
+  "shop:product:10484": {
+    "productId": 10484,
+    "name": "Loftwing Men FS Purple Shirts",
+    "brand": "Loftwing",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Purple",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 13.99,
+    "rating": 4.1,
+    "stockQty": 889,
+    "description": "Composition. White, grey and purple plaid check shirt made of 100% cotton, that has long sleeves with buttoned placket, two patch pockets on the chest with buttoned flaps, embroidered branding over the left chest pocket and curved hemline. Fitting. Regular. Turn inside out before drying. Don't dry in direct sunlight. Upgrade your cool quotient with this checked shirt from Loftwing. The cotton fabric keeps you fresh all day while you hang out with your friends. The double patch pocket adds a touch of style. Team it with jeans or chinos and slip-on shoes for a laidback look. Model statistics. The model wears size M in t-shirts. Height-6'; Shoulders-19\"."
+  },
+  "shop:product:10487": {
+    "productId": 10487,
+    "name": "Loftwing Men Midrise Blue Jeans",
+    "brand": "Loftwing",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "colors": [
+      "Blue"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 14.99,
+    "rating": 4.5,
+    "stockQty": 1971,
+    "description": "Composition. Dark blue denim trousers made of 1005 cotton, with two front pockets, two large back pockets with stitch detailing, comfortable waist with loops and brand badge on the right at the back, zippered and buttoned closure and reinforced stitch detailing in the crotch and waist. Fitting. Mid-rise, slim Fit. Turn inside out before drying. Don't dry in direct sunlight. Take edgy dressing to the next level in these slim fit jeans from Loftwing. Perfect for casual outings with friends, this denim trouser looks great with grunge tees and leather vests with leather boots. Model statistics. The model wears jeans of length 42\". Height: 6' Waist: 32\"."
+  },
+  "shop:product:10497": {
+    "productId": 10497,
+    "name": "Loftwing Women RN HS White Tshirts",
+    "brand": "Loftwing",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "White",
+      "Red"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 4.99,
+    "rating": 4.9,
+    "stockQty": 1333,
+    "description": "Composition. White round neck t-shirt made of 100% cotton, has short sleeves and graphic print on the front. Fitting. Regular. Remove immediately. Anchor your style statement by slipping into this Loftwing t-shirt. Team it with jeans and sandals and flaunt your fashion mantra in style, while the cotton fabric keeps you fresh and comfortable all day. Model statistics. The model wears size M in t-shirts. Height-5'8\"; Chest-33\"."
+  },
+  "shop:product:10509": {
+    "productId": 10509,
+    "name": "Loftwing Women RN HS White Tshirts",
+    "brand": "Loftwing",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "White",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 4.99,
+    "rating": 3.8,
+    "stockQty": 568,
+    "description": "Composition. White round neck t-shirt made of 100% cotton, with mega sleeves and graphic print on the front. Fitting. Regular. Turn inside out before drying. Don't dry in direct sunlight. Stylish to the hilt, this cotton t-shirt from Loftwing is designed for those who never compromise on comfort and looks. Spread the message of world peace in style in this tee, while the fabric keeps you fresh and comfortable all day. Team this T-shirt with jeans and sports shoes and flaunt your fashion statement in style. Model statistics. The model wears size M in t-shirts. Height-5'8\"; Chest-33\"."
+  },
+  "shop:product:10567": {
+    "productId": 10567,
+    "name": "Sprintor Women Striped Polo Pink Tshirts",
+    "brand": "Sprintor",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Pink",
+      "Blue"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 9.99,
+    "rating": 3.6,
+    "stockQty": 1192,
+    "description": ""
+  },
+  "shop:product:10571": {
+    "productId": 10571,
+    "name": "Sprintor Men Rugby Navy Blue Polo Tshirts",
+    "brand": "Sprintor",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Navy Blue",
+      "Grey"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 15.99,
+    "rating": 3,
+    "stockQty": 922,
+    "description": "Composition. Navy blue and grey striped polo neck t-shirt made of 100% cotton, with short sleeves, cotton tipped collar with a buttoned chest placket, collection print on the back, brand badge on right chest and brand emblem printed on left chest. Fitting. Regular. Flaunt your brand statement in style with this striped t-shirt from Sprintor. The energetic brand emblem on the chest exudes fiery vibes, while the pure cotton fabric keeps you fresh and comfortable all day long. Team this with sportswear when on a fitness drive, and with jeans and sports shoes for a cool, casual look. Model statistics. The model wears size M in t-shirts. Height-6. 1', Shoulders-18\"."
+  },
+  "shop:product:10580": {
+    "productId": 10580,
+    "name": "Brioza Men Athletic Rosegold Copper Watches",
+    "brand": "Brioza",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Copper",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 99.95,
+    "rating": 3.8,
+    "stockQty": 1351,
+    "description": "Taking traditional designs and giving it modern twist is what makes Brioza watches timeless timepieces. This classic Athletic Black analog wrist watch from Brioza is no exception. Contemporary and trendy, it& rsquo s an affordable timepiece with an exquisite design that highlights your individuality. Case diameter: 47 mm. Case thickness: 10 mm. Dial shape: Round. Metallic case with numbering and a fixed bezel for added durability, style and comfort. Leather strap with a tang clasp. Black dial with numbers printed in dark grey and bordered with metallic lines. Quartz movement of time display. Chronograph time display with minute, second and hour-specific time display with a timer?. Screw to reset time, alarm and set the timer. Fluorescence to see time in low light conditions. Solid case back made of stainless steel for enhanced durability. Water resistance up to 100 meters, allowing you to use it even when swimming."
+  },
+  "shop:product:10585": {
+    "productId": 10585,
+    "name": "Trackline Men Rubber strap dial Black Watches",
+    "brand": "Trackline",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 92.5,
+    "rating": 4.9,
+    "stockQty": 1561,
+    "description": "Trackline has been in the watch industry for more than five decades and they have proven themselves as masters in the art of creating high quality timepieces. The new range of Trackline watches are a fresh take on their classic drivers& rsquo and racers& rsquo watch models and perfect for urban wear. Case diameter : 40 mm. Case thickness: 9 mm. Dial shape: Square. Stainless steel case with coating. Textured rubber strap with branding. Tang clasp with brand inscription. Fixed stainless steel bezel for added durability and style. Metallic hands with red tip. Black busy dial with metallic numbers. Three sub dials with stop watches. Automated reading with date. Metallic crown to adjust time/date/day. Water resistant at 100 meters, making it suitable for swimming, white water rafting, non-snorkelling water related work, and fishing."
+  },
+  "shop:product:10596": {
+    "productId": 10596,
+    "name": "Brioza Women Houston Funky Green Green Watch",
+    "brand": "Brioza",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Green"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 39.95,
+    "rating": 5,
+    "stockQty": 517,
+    "description": "Taking traditional designs and giving it modern twist is what makes Brioza watches timeless timepieces. This classic Houston analog wrist watch from Brioza is no exception. Contemporary and trendy, it& rsquo s an affordable timepiece with an exquisite design that highlights your individuality. Case diameter: 22 mm. Case thickness: 9 mm. Dial shape: Rectangle. Plastic case with a fixed bezel and crystal embellishments for added durability, style and comfort. Plastic strap with a fancy clasp. Green dial with brand name running across from 7 to 11 o& rsquo clock marking in silver. Miyota quartz movement of time display. Screw to reset time."
+  },
+  "shop:product:10599": {
+    "productId": 10599,
+    "name": "Stridewell Unisex Tennis White Caps",
+    "brand": "Stridewell",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Headwear",
+    "colors": [
+      "White"
+    ],
+    "usage": "Sports",
+    "season": "Fall",
+    "price": 9.95,
+    "rating": 3.6,
+    "stockQty": 1981,
+    "description": "Composition. White cap made of 58% polyester and 42% cotton fabric with embroidered eyelets on the panels, velcro fastening with embroidered name on the back and embroidered initials on the front. Fitting. Comfort. Get ready to cheer the legendary Marco Vanelli with this Legacy 91 performance cap from Stridewell. With the Vanelli name and initials embroidered on it, this cap oozes tennis spirit. Wear it with your sporting clothes or casual wear when you go out in the sun to keep yourself dry and comfortable."
+  },
+  "shop:product:10612": {
+    "productId": 10612,
+    "name": "Loftwing Men Ydc Maroon Shirts",
+    "brand": "Loftwing",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Maroon",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 10.99,
+    "rating": 3.1,
+    "stockQty": 1970,
+    "description": "Composition. Black and maroon plaid check shirt with grey accents made of 100% cotton, that has short sleeves with rolled cuffs and buttoned flaps, two patch pockets on the chest with buttoned flaps, buttoned flaps on shoulders, embroidered branding over the right chest pocket and curved hemline. Fitting. Regular. Turn inside out before drying. Don't dry in direct sunlight. Upgrade your cool quotient with this checked shirt from Loftwing. The cotton fabric keeps you fresh all day while you hang out with your friends. The double patch pocket adds a touch of style. Team it with jeans or chinos and slip-on shoes for a laidback look. Model statistics. The model wears size M in t-shirts. Height-6'; Shoulders-19\"."
+  },
+  "shop:product:10623": {
+    "productId": 10623,
+    "name": "Ashby Lane Women Glitterati Gold Slippers",
+    "brand": "Ashby Lane",
+    "gender": "Women",
+    "masterCategory": "Footwear",
+    "subCategory": "Flip Flops",
+    "colors": [
+      "Gold"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 12.95,
+    "rating": 4.5,
+    "stockQty": 1531,
+    "description": "Groove to the beat of the 1970's with these sexy sequinned platforms. Dance like there is no tomorrow and feel the lightest of footbeds beneath you. Upper. Sequinned upper stitched to the fabric layer beneath. Upper in the shape of thong straps. Midsole. Soft rubber footbed for all-day comfort. Outsole. Durable rubber outsole for grip on smooth sufaces. shoe care. Wipe surface with soft, clean, damp cloth to remove dust. Store the shoes away from sunlight."
+  },
+  "shop:product:10628": {
+    "productId": 10628,
+    "name": "Ashby Lane Men CL Casual Navy Blue Casual Shoes",
+    "brand": "Ashby Lane",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Navy Blue"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 29.95,
+    "rating": 3.5,
+    "stockQty": 1604,
+    "description": "Round toed blue shoes, mid tops, central lace-ups. Mildly padded inner. Textured sole."
+  },
+  "shop:product:10634": {
+    "productId": 10634,
+    "name": "Ashby Lane Men Black Oxford Wingtip Brogues",
+    "brand": "Ashby Lane",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Formal",
+    "season": "Winter",
+    "price": 34.95,
+    "rating": 3.2,
+    "stockQty": 1311,
+    "description": "A pair of black pointed toe oxford wingtip brogues, has central lace-ups and low-top styling. Comfortable footbed. Textured Outsole"
+  },
+  "shop:product:10640": {
+    "productId": 10640,
+    "name": "Stridewell Men Stridewell Elite Black Casual Shoes",
+    "brand": "Stridewell",
+    "gender": "Men",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Sports",
+    "season": "Fall",
+    "price": 25.95,
+    "rating": 3.9,
+    "stockQty": 766,
+    "description": "Classic and comfortable, the Stridewell Vintage Elite shoe is a fabulous re-creation of its 1977 predecessor. Upper. Mesh upper for absolute lightweight comfort and breathability. Leather overlays for added shoe structure and durability. Well padded tongue and collar for snug, all-day comfort. Lacing system for a snug, customized Fit. Stridewell logos on the sides for midfoot support and style. Midsole. EVA midsole for lightweight comfort and smooth, impact-free ride. Padded tongue for all-day comfort. Outsole. Durable rubber outsole with a classic waffle pattern tread for maximum traction and durability. Shoe care. Wipe surface with dry, clean cloth to remove dust."
+  },
+  "shop:product:10642": {
+    "productId": 10642,
+    "name": "Scribbly Boy D Print Red Tshirts",
+    "brand": "Scribbly",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Red",
+      "Blue"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 4.79,
+    "rating": 4.4,
+    "stockQty": 1380,
+    "description": "Composition. Red sleeveless hooded jacket made of 100% cotton, with applique and graphic print on the front, and fabric tape inseam on the neckline. Fitting. Regular. Perfect for those warm days, this hooded sleeveless jacket from Scribbly is a great gift for your little one. Pull the hood up when your little one is out in the sun or traveling on a bike, or simple let it fall back in style when in the park. Team this with denim pants and sneakers for that cool, casual look."
+  },
+  "shop:product:10658": {
+    "productId": 10658,
+    "name": "Scribbly Girl Little frock White Tops",
+    "brand": "Scribbly",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 4.99,
+    "rating": 4,
+    "stockQty": 632,
+    "description": "Composition. White frock made of 100% Cotton, with tie-up bows at the shoulders, lace styling on the front, pleated panels at the hem and brand badge on the left hem. Fitting. Regular. The cute statement simply zooms high when you dress your little girl in this white frock from Scribbly. Team this with lacy white shoes and make her the fairy that she is."
+  },
+  "shop:product:10675": {
+    "productId": 10675,
+    "name": "Scribbly Girl Princess Black Tops",
+    "brand": "Scribbly",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Black",
+      "Silver"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 2.99,
+    "rating": 5,
+    "stockQty": 1773,
+    "description": "Composition. Black round neck t-shirt made of 100% cotton, with short sleeves and graphic print on the front. Fitting. Regular. dress your little princess in this black t-shirt from Scribbly and let her flaunt her beautiful hair in style with this tee. The short sleeves and graphic print add an element of sweetness, while the cotton fabric keeps her fresh and comfortable all day. Pair this top with a capris and sandals to complete her look."
+  },
+  "shop:product:10691": {
+    "productId": 10691,
+    "name": "Scribbly Boy Little Boy Green Tshirts",
+    "brand": "Scribbly",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Green"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 2.49,
+    "rating": 4.8,
+    "stockQty": 730,
+    "description": "Composition. Green round neck t-shirt made of 100% cotton, with short sleeves, has a ribbed neckline with a fabric tape inseam, stitch detailing on the sleeve and shirt hems, brand collection badge on left waist, and has graphic print on the front. Fitting. Regular. If your little boy is the apple of everyone's eye, then this green t-shirt from the Bright Bud collection of Scribbly definitely belongs in his wardrobe. The graphic print adds an element of sweetness to this tee, while the fabric keeps him fresh and comfortable all day. Team this with shorts and sneakers for that comfy look."
+  },
+  "shop:product:10693": {
+    "productId": 10693,
+    "name": "Scribbly Girl Cute Purple Tops",
+    "brand": "Scribbly",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Purple"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 2.49,
+    "rating": 4.3,
+    "stockQty": 594,
+    "description": "Composition. Purple round neck t-shirt made of 100% cotton, with short puffed sleeves, collection badge on the left waist and graphic print on the front. Fitting. Regular. The cute statement simply zooms high when you dress your little girl in this purple t-shirt from the Bright Bud collection of Scribbly. Dress her in this cute tee and simply fly in the happiness she's filled you with, while the cotton fabric keeps her fresh and comfortable all day. Team this with shorts or capris and sandals for that ultimate baby-girl look."
+  },
+  "shop:product:10708": {
+    "productId": 10708,
+    "name": "Stridewell Men Logo T-shirt Black Tshirts",
+    "brand": "Stridewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 11.95,
+    "rating": 3.6,
+    "stockQty": 1220,
+    "description": "Composition. Black t-shirt made of 100% cotton, with ribbed crew neck, short sleeves, screen print on the front and club crest on upper neck at the back. Fitting. Comfort. Celebrate the spirit of a popular national soccer team in style with this vibrant cotton t-shirt from Stridewell. Team this with jeans and brown suede shoes for unparalleled cool, while the fabric keeps you fresh and comfortable all day long."
+  },
+  "shop:product:10720": {
+    "productId": 10720,
+    "name": "Stridewell Men Ftbll/Socc shorts White Shorts",
+    "brand": "Stridewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "colors": [
+      "White",
+      "Black"
+    ],
+    "usage": "Sports",
+    "season": "Summer",
+    "price": 16.95,
+    "rating": 3.2,
+    "stockQty": 1700,
+    "description": "Composition. White 100% woven polyester shorts engineered with moisture-wicking technology, with a built-in liner, mesh gussets below the crotch area and back waistband, comfortable elasticated waistband, contrast taping along the sides, embroidered club crest, brand logo and club lettering on waistband. Fitting. Comfort. Machine was cold separately. Part of the 2010-11 home kit of a well-known soccer club, these polyester shorts are designed for absolute comfort on the field and off it. The mesh gussets offer ample ventilation in the right places, while the elastic waistband sits snug on the waist."
+  },
+  "shop:product:10732": {
+    "productId": 10732,
+    "name": "Casalune Women Lorra Red Red Handbags",
+    "brand": "Casalune",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "colors": [
+      "Red"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 33.75,
+    "rating": 3,
+    "stockQty": 629,
+    "description": "bag care. Use a mild leather cleaner."
+  },
+  "shop:product:10736": {
+    "productId": 10736,
+    "name": "Casalune Women Mcc Red Red Handbags",
+    "brand": "Casalune",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "colors": [
+      "Red"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 33.75,
+    "rating": 4.1,
+    "stockQty": 1859,
+    "description": "bag care. Use a mild leather cleaner."
+  },
+  "shop:product:10746": {
+    "productId": 10746,
+    "name": "Wonderlark Unisex Kids Princess Heart Purple Flip Flops",
+    "brand": "Wonderlark",
+    "gender": "Unisex",
+    "masterCategory": "Footwear",
+    "subCategory": "Flip Flops",
+    "colors": [
+      "Purple",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 2.29,
+    "rating": 4.5,
+    "stockQty": 677,
+    "description": "Take her to the beach or his friend's birthday party - pair this Wonderlark slippers with a short skirt and a top, or a capris and tee. Upper. Rubber upper for smooth comfort of the feet. Thong straps with toe separator to hold the foot in place, and add comfort and style. Midsole. Soft, cushioned footbed for all-day comfort. doll inspired prints on the footbed. Outsole. TPR outsole with textures all over for grip and traction. shoe care. Wipe surface with soft, clean, damp cloth. Store shoes away from sunlight."
+  },
+  "shop:product:10757": {
+    "productId": 10757,
+    "name": "Wonderlark Unisex Kids Princess Heart Pink Flip Flops",
+    "brand": "Wonderlark",
+    "gender": "Unisex",
+    "masterCategory": "Footwear",
+    "subCategory": "Flip Flops",
+    "colors": [
+      "Pink",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 2.29,
+    "rating": 4.8,
+    "stockQty": 1714,
+    "description": "Take her to the beach or his friend's birthday party - pair this Wonderlark slippers with a short skirt and a top with these rubber slippers from Wonderlark. Upper. Rubber upper for smooth, padded comfort. Thong straps with toe separator to hold the foot in place, and add comfort and style. Midsole. Soft, cushioned footbed for all-day comfort. doll inspired prints on the footbed. Outsole. TPR outsole with textures all over for grip and traction. shoe care. Wipe surface with soft, clean, damp cloth. Store shoes away from sunlight."
+  },
+  "shop:product:10759": {
+    "productId": 10759,
+    "name": "Wonderlark Unisex Kids Little Mouse Pink Flip Flops",
+    "brand": "Wonderlark",
+    "gender": "Unisex",
+    "masterCategory": "Footwear",
+    "subCategory": "Flip Flops",
+    "colors": [
+      "Pink",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 2.29,
+    "rating": 4.5,
+    "stockQty": 1676,
+    "description": "Take your kid to the beach or his friend's birthday party. Pair it with shorts and a t-shirt with these rubber slippers from Wonderlark. Upper. Foam upper for smooth comfort of the feet. Thong straps with toe separator to hold the foot in place, and add comfort and style. Midsole. Soft, cushioned footbed for all-day comfort. doll inspired prints on the footbed. Outsole. TPR outsole with textures all over for grip and traction. shoe care. Wipe surface with soft, clean, damp cloth. Store shoes away from sunlight."
+  },
+  "shop:product:10760": {
+    "productId": 10760,
+    "name": "Wonderlark Unisex Kids Basic Red Flip Flops",
+    "brand": "Wonderlark",
+    "gender": "Unisex",
+    "masterCategory": "Footwear",
+    "subCategory": "Flip Flops",
+    "colors": [
+      "Red",
+      "Blue"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 1.79,
+    "rating": 3.9,
+    "stockQty": 1372,
+    "description": "Take your kid to the beach or his friend's birthday party. Pair it with shorts and a t-shirt with these rubber slippers from Wonderlark. Upper. Foam upper for smooth comfort of the feet. Thong straps with toe separator to hold the foot in place, and add comfort and style. Midsole. Soft, cushioned footbed for all-day comfort. cartoon inspired prints on the footbed. Outsole. TPR outsole with textures all over for grip and traction. shoe care. Wipe surface with soft, clean, damp cloth. Store shoes away from sunlight."
+  },
+  "shop:product:10772": {
+    "productId": 10772,
+    "name": "Wonderlark Kids Navy Blue Casual Shoes",
+    "brand": "Wonderlark",
+    "gender": "Boys",
+    "masterCategory": "Footwear",
+    "subCategory": "Shoes",
+    "colors": [
+      "Navy Blue",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 2.99,
+    "rating": 4.4,
+    "stockQty": 1344,
+    "description": "Cuddle up your little man in these fun and sunny slip-ons from Wonderlark. With a comfortable velcro strap enclosure, this shoe offers absolute comfort and style. Upper. Canvas upper with fibre motifs of Wonderlark logo. Toe guard in rubber to protect the foot from shock. Extra piping around the collar to avoid shoe bites. Midsole. Soft, foamy footbed. Lightweight phylon midsole. Outsole. Multi textured rubber outsole for great grip. Shoe care. Make a paste using 1 tbsp of baking soda, 1 tbsp white vinegar and 1 tbsp hot water. Rub this paste onto the canvas and the sole using a brush."
+  },
+  "shop:product:10774": {
+    "productId": 10774,
+    "name": "Trailmoss Unisex Olive Green Backpack",
+    "brand": "Trailmoss",
+    "gender": "Unisex",
+    "masterCategory": "Accessories",
+    "subCategory": "Bags",
+    "colors": [
+      "Olive"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 10.95,
+    "rating": 3.2,
+    "stockQty": 619,
+    "description": "Olive green and black backpack. One haul loop, adjustable padded shoulder straps. One main zip compartment. Two zip pockets and two slip pockets on the front. Padded back. Disclaimer: Please note that the thread colour in the brand logo may vary from the image shown. Note: The inner lining material/colour may vary from what is shown in the image."
+  },
+  "shop:product:10789": {
+    "productId": 10789,
+    "name": "Ridgewell Men Manitoba Piping Red Shirts",
+    "brand": "Ridgewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Red",
+      "Beige"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 17.95,
+    "rating": 3.9,
+    "stockQty": 691,
+    "description": "Style Note. This shirt from Ridgewell is crafted from soft cotton fabric and has a contemporary cut that offers a flattering silhouette, making it an easy addition to your wardrobe. Team it with crisp chinos and leather shoes or jeans and sneakers paired with classy accessories. Product Description. Multi-coloured checked shirt, has a cutaway collar, full buttoned placket, short sleeves, patch pocket on the left chest, Ridgewell branding appliqu d above the pocket and a curved hemline. Material and Care. 100% cotton. Size and Fit. Regular fit. The model (height 6' and shoulders 18\") is wearing a size M."
+  },
+  "shop:product:10790": {
+    "productId": 10790,
+    "name": "Ridgewell Men Manitoba Piping Blue Shirts",
+    "brand": "Ridgewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Blue",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 17.95,
+    "rating": 4.9,
+    "stockQty": 579,
+    "description": "Composition. Blue and black check shirt with white accents, made of 100% cotton, has a tipped collar with a full front button placket, short sleeves, buttoned flap pockets on either chest with embroidered brand badge on the left pocket and has a curved hemline. Fitting. Comfort. Flaunt your style with this checked shirt from Ridgewell &ndash the brand that has been clothing the world since 1947. The short sleeves accentuate your well-toned arms, while the cotton fabric keeps you fresh and comfortable all day. Team this with jeans and sports shoes for that perfect semi-formal look. Model statistics. The model wears size M in shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10803": {
+    "productId": 10803,
+    "name": "Ridgewell Men Dodge Broad Accent Check White Shirts",
+    "brand": "Ridgewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "White",
+      "Grey"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 13.95,
+    "rating": 4.2,
+    "stockQty": 1037,
+    "description": "Composition. Blue, black and white check shirt made of 100% cotton, has a tipped collar with a full front button placket, short sleeves, buttoned flap pockets on either chest with embroidered branding on the left pocket flap, stitch detailing and has a curved hemline. Fitting. Comfort. Flaunt your style with this checked shirt from Ridgewell the brand that has been clothing the world since 1947. The short sleeves accentuate your well toned arms, while the cotton fabric keeps you fresh and comfortable all day. Team this with jeans and leather shoes for that perfect semi-formal look. Model statistics. The model wears size M in shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10816": {
+    "productId": 10816,
+    "name": "Ridgewell Men Country Eagle Red Shirt",
+    "brand": "Ridgewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Red",
+      "Navy Blue"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 18.95,
+    "rating": 4,
+    "stockQty": 702,
+    "description": "Composition. Red, grey and white check shirt made of 100% cotton, has a tipped collar with a full front button placket, full hand cuff sleeves with mid-sleeve buttoned flap and embroidered branding on left arm, patch pocket on left chest and has a curved hemline. Fitting. Comfort. Wear your brand in style with this checked shirt from Ridgewell the brand that has been clothing the world since 1947. The full arm sleeves allow you to roll it up for a complete casual feel, while the cotton fabric keeps you fresh and comfortable all day. Team this with jeans and leather shoes for that perfect semi-formal look. Model statistics. The model wears size M in shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10828": {
+    "productId": 10828,
+    "name": "Ridgewell Men Navy Blue Polo Tshirts",
+    "brand": "Ridgewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Navy Blue"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 11.95,
+    "rating": 3.7,
+    "stockQty": 985,
+    "description": "Navy blue polo neck t-shirt made of 100% cotton, with a ribbed and tipped collar, buttoned chest placket, short sleeves with ribbed hems and branding on left sleeve, vented hem, stitch detailing on the back neck and shoulder line, and appliqu d embroidered badge on left chest."
+  },
+  "shop:product:10842": {
+    "productId": 10842,
+    "name": "Ridgewell Men Celebrate Polo Grey T-Shirt",
+    "brand": "Ridgewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Grey",
+      "Green"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 11.95,
+    "rating": 4.8,
+    "stockQty": 1805,
+    "description": "Composition. Grey polo neck t-shirt made of 100% cotton, with short sleeves that have ribbed hems, ribbed and tipped collar with buttoned chest placket, stitch detailing on left chest and graphic print on left chest with embroidered lettering stretching across from right chest to left chest. Fitting. Comfort. Celebrate life in style with this grey polo neck t-shirt from Ridgewell, and remember the brand that has been clothing the world since 1947. The short sleeves sit snugly around your well-toned arms, while the cotton fabric keeps you fresh and comfortable all day. Team this with jeans and sports shoes or shorts and sandals for unparalleled cool. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10855": {
+    "productId": 10855,
+    "name": "Ridgewell Men White Polo Tshirts",
+    "brand": "Ridgewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "White",
+      "Blue"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 11.95,
+    "rating": 3.8,
+    "stockQty": 1018,
+    "description": "Blue, black and white striped polo neck t-shirt, made of 100% cotton, has a tipped collar and buttoned chest placket, short sleeves, vented hem and embroidered branding on left chest."
+  },
+  "shop:product:10869": {
+    "productId": 10869,
+    "name": "Ridgewell Men Fly The Wind White T-Shirts",
+    "brand": "Ridgewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "White",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 8.45,
+    "rating": 4.8,
+    "stockQty": 560,
+    "description": "Composition. White round neck t-shirt made of 100% cotton, with short sleeves and has graphic print on the front and on left sleeve. Fitting. Comfort. Flaunt your chilled-out biker attitude in style with this white t-shirt from Ridgewell, the company that has been doling out fabulous jean wear and casual clothes since 1947. The short sleeves sit snug on well-toned arms, while the cotton fabric keeps your fresh and comfortable all day. Team this with jeans and sports shoes or cotton shorts and leather sandals for unparalleled cool. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10874": {
+    "productId": 10874,
+    "name": "Ridgewell Men Ridgewell Station Navy Blue T-Shirts",
+    "brand": "Ridgewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Navy Blue",
+      "Red"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 8.45,
+    "rating": 4,
+    "stockQty": 1884,
+    "description": "Composition. Navy blue round neck t-shirt made of 100% cotton, with short sleeves and graphic print on the front. Fitting. Comfort. Pay tribute to the fab brand Ridgewell that has been clothing the world for ages, and to its home state that helped the company set shop, with this t-shirt. The short sleeves sit snug on well-toned arms, while the cotton fabric keeps your fresh and comfortable all day. Team this with jeans and sports shoes or cotton shorts and leather sandals for unparalleled cool. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10883": {
+    "productId": 10883,
+    "name": "Ridgewell Men American Photo Print Beige T-shirt",
+    "brand": "Ridgewell",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Beige"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 10.95,
+    "rating": 3.5,
+    "stockQty": 1530,
+    "description": "Composition. Beige round neck t-shirt made of 100% cotton, with short sleeves, stitch detailing on the shoulder panels and graphic print on the front. Fitting. Comfort. Flaunt your chilled-out attitude in style with this beige t-shirt from Ridgewell. The water colour paint-styled print on the front exudes retro energy and style. Team this with jeans and sports shoes for unparalleled cool. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:10989": {
+    "productId": 10989,
+    "name": "Pulpink Women Mementos Purple Tshirts",
+    "brand": "Pulpink",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Purple",
+      "Brown"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 4.99,
+    "rating": 5,
+    "stockQty": 1971,
+    "description": "Composition. Purple round neck t-shirt made of 100% cotton, has short sleeves and graphic print on the front. Fitting. Comfort. Turn inside out and dry flat in shade. If you are the travel freak and the one who loves to hoard souvenaires from the world over, this Pulpink t-shirt is a must-have in your wardrobe. The graphic print exudes a fun vibe, while the cotton fabric keeps you fresh and comfortable all day. Team this with jeans and sports shoes or shorts and flip flops for unparalleled cool. Model statistics. The model wears size M in t-shirts. Height: 5'7\", Chest: 33\"."
+  },
+  "shop:product:10996": {
+    "productId": 10996,
+    "name": "Pulpink Men Too Drunk Brown Tshirts",
+    "brand": "Pulpink",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Brown",
+      "Pink"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 4.99,
+    "rating": 5,
+    "stockQty": 1227,
+    "description": "Composition. Chocolate brown round neck t-shirt made of 100% cotton, has short sleeves and graphic print on the front. Fitting. Comfort. Turn inside out and dry flat in shade. Perfect for those weekends at the bar with friends, this Pulpink t-shirt oozes style and exudes a fun vibe. The out-of-focus print on the front is sure to set the weekend mood soaring, while the cotton fabric keeps you fresh and comfortable all day. Team this with jeans and sports shoes or shorts and sandals for unparalleled cool. Model statistics. The model wears size M in t-shirts. Height-5'11\", Shoulders-18\"."
+  },
+  "shop:product:11008": {
+    "productId": 11008,
+    "name": "Pulpink Women Behind Cream Tshirts",
+    "brand": "Pulpink",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Cream",
+      "Blue"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 4.99,
+    "rating": 3.5,
+    "stockQty": 1240,
+    "description": "Composition. Yellow round neck t-shirt made of 100% cotton, has short sleeves and graphic print on the front. Fitting. Comfort. Turn inside out and dry flat in shade. Flaunt your pretty, long legs in style with this Pulpink t-shirt. The graphic print oozes sensuality, while the cotton fabric keeps you fresh and comfortable all day. Team this with a short denim skirt and high-heeled sandals and get behind the wheel in style. Model statistics. The model wears size M in t-shirts. Height: 5'7\", Chest: 33\"."
+  },
+  "shop:product:11019": {
+    "productId": 11019,
+    "name": "Ridgewell Women Check Purple Shirt",
+    "brand": "Ridgewell",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Purple",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 11.95,
+    "rating": 3.2,
+    "stockQty": 1813,
+    "description": "Composition. Purple and white checked shirt made of 100% cotton, with three-fourth cuff sleeves, has a split neckline with a tipped collar and full front button placket, two flap chest pockets on the chest and two pockets on the waist, and a curved hemline. Fitting. Comfort. Perfect on style and great in comfort, this checked shirt from Ridgewell makes for a great casual wear. The long sleeves create a feel of casual comfort, while the fabric keeps you fresh and comfortable all day. Team this with slim Fit jeans and sandals and ooze style. Model statistics. The model wears size M in shirts. Height-5. 7\", Chest-33\", Waist-26\"."
+  },
+  "shop:product:11021": {
+    "productId": 11021,
+    "name": "Ridgewell Women Freedom Spirit Black T-Shirts",
+    "brand": "Ridgewell",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Black",
+      "Grey"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 8.45,
+    "rating": 3.5,
+    "stockQty": 1557,
+    "description": "Composition. Black t-shirt made of 100% cotton, with short sleeves, U-neck and distressed graphic print on the front. Fitting. Comfort. Perfect on style and great in comfort, this stylish t-shirt makes for a great casual wear. The short sleeves create a feel of casual comfort and enhance your feminine side, while the fabric keeps you fresh and comfortable all day. Team this with slim Fit jeans and sandals and ooze style. Model statistics. The model wears size M in t-shirts. Height-5. 7\", Chest-33\", Waist-26\"."
+  },
+  "shop:product:11033": {
+    "productId": 11033,
+    "name": "Twenty Bloom Women Check Red Tops",
+    "brand": "Twenty Bloom",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Red",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 10.99,
+    "rating": 4,
+    "stockQty": 1860,
+    "description": "Composition. Red and navy blue checked collared tunic top made of 100% cotton, has short elasticated sleeves and a tie up belt below the waist. Fitting. Regular. Dry in shade. If you're in the mood to have some checked fun, this blouson tunic top from Twenty Bloom will fulfil your heart's desire with lan. The cotton fabric promises comfort, while the smart checks guarantee attention! Pair this with leggings and ballerina flats for a cute, neat look. Model statistics. The model wears size M in tops. Height: 5'7\"; Chest: 33\"; Waist: 25\"."
+  },
+  "shop:product:11039": {
+    "productId": 11039,
+    "name": "Twenty Bloom Women Check Red Shirt",
+    "brand": "Twenty Bloom",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Red",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 14.99,
+    "rating": 4.1,
+    "stockQty": 1799,
+    "description": "Composition. Red and black checked shirt made of 100% cotton, has a full front button placket and full cuff sleeves with mid-sleeve buttoned flap. Fitting. Regular. Dry in shade. If you're in the mood to have some checked fun, this shirt from Twenty Bloom will fulfil your heart's desire with lan. The cotton fabric promises comfort, while the smart checks guarantee unparalleled attention! Pair the shirt with skinny jeans and carry a messenger bag along for the perfect look. Model statistics. The model wears size M in shirts. Height: 5'7\"; Chest: 33\"; Waist: 25\"."
+  },
+  "shop:product:11046": {
+    "productId": 11046,
+    "name": "Oarsley Men Check White Shirts",
+    "brand": "Oarsley",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "White",
+      "Red"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 29.99,
+    "rating": 4.9,
+    "stockQty": 1850,
+    "description": "Composition. Half sleeve shirt with red and white checks, made of 100% cotton, has a patch pocket on the left chest with embroidered brand logo, full length buttoned placket, godet inserts on the sides and a curved hemline. Fitting. Slim. Dry in shade. When it's Thursday and you want to wear something that's not formal, but not casual either, try this semi-formal checked shirt from Oarsley. The shirt looks fresh and crisp, and will keep you cool all day long. Pair it with corduroys for a relaxed look. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:11058": {
+    "productId": 11058,
+    "name": "Oarsley Men Check Purple Shirts",
+    "brand": "Oarsley",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Purple",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 17.49,
+    "rating": 3.7,
+    "stockQty": 1099,
+    "description": "Composition. Half sleeve shirt with purple, black and white plaid checks, made of 100% cotton, has buttoned patch pockets on both chests with stud detailing, full length buttoned placket and a curved hemline with attached loops. Fitting. Comfort. Dry in shade. When it's Thursday and you want to wear something that's not formal, but not casual either, try this semi-formal checked shirt from Oarsley. The shirt looks fresh and crisp and will keep you cool all day long. Pair it with corduroys for a relaxed look. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:11075": {
+    "productId": 11075,
+    "name": "Oarsley Men Stripes Blue Sweaters",
+    "brand": "Oarsley",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Blue",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 15.99,
+    "rating": 4.5,
+    "stockQty": 1301,
+    "description": "Composition. White and navy blue striped V-neck pullover made of an acrylic and polyester blend, has a ribbed neckline and cuffs, and appliqu on the chest. Fitting. Regular. Winter is back! Step out and celebrate the winter chill in the warmth of this pullover from Oarsley. Put it over a round neck t-shirt or just a vest, and pair it with jeans and sports shoes for that warm touch while you enjoy steaming hot street food in the cold. Model statistics. The model wears size M in pullovers. Height-6', Shoulders-18\"."
+  },
+  "shop:product:11086": {
+    "productId": 11086,
+    "name": "Oarsley Men Check Green Shirt",
+    "brand": "Oarsley",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Green",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 20.49,
+    "rating": 4.2,
+    "stockQty": 1157,
+    "description": "Composition. Green and white plaid checked full sleeves shirt with a hint of white, made of 100% cotton with a 100% cotton lining, full length buttoned placket with a mid sleeve button, brand embroidery on the right shoulder with shoulder panels in fabric, two pockets on the chest, and a brand tab above the right pocket. Fitting. Slim. Checks that add immense style to your casual look is what Oarsley brings into your life. Be the cynosure of all eyes in this stylish shirt, while the fabric keeps you fresh and comfortable all day. Pair it with formal pants, denims or corduroys and black footwear for stylish formal and casual looks. Model statistics. The model wears size M in shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:11088": {
+    "productId": 11088,
+    "name": "Oarsley Men Check Green Shirts",
+    "brand": "Oarsley",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Green",
+      "Blue"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 20.49,
+    "rating": 3.1,
+    "stockQty": 952,
+    "description": "Composition. Green and blue plaid checked full sleeves shirt with black accents, made of 100% cotton with a 100% cotton lining, full length buttoned placket with a mid-sleeve button flap, brand embroidery on the right shoulder with shoulder panels in fabric, two pockets on the chest, and a brand tab above the right pocket. Fitting. Slim. Checks that add immense style to your casual look is what Oarsley brings into your life. Be the cynosure of all eyes in this stylish shirt, while the fabric keeps you fresh and comfortable all day. Pair it with formal pants, denims or corduroys and black footwear for stylish formal and casual looks. Model statistics. The model wears size M in shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:11100": {
+    "productId": 11100,
+    "name": "Bluefold Men Stripes Purple Shirts",
+    "brand": "Bluefold",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Purple",
+      "White"
+    ],
+    "usage": "Formal",
+    "season": "Fall",
+    "price": 13.99,
+    "rating": 4.1,
+    "stockQty": 935,
+    "description": "Composition. Purple full sleeves shirt with green and white stripes, made of 100% cotton, has a patch pocket on the left chest and a full length buttoned placket. Fitting. Regular. Dry in shade. Formal clothes don't have to be boring! Make your weekdays fun by wearing this formal striped shirt from Bluefold. This vibrantly coloured shirt guarantees appreciative glances, while the cotton fabric gives utmost comfort all day long. Pair it with well-fitting formal trousers and a pair of leather shoes to take the office by storm!. Model statistics. The model wears size 40 in shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:11105": {
+    "productId": 11105,
+    "name": "Bluefold Men Stripes Black Shirts",
+    "brand": "Bluefold",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Black",
+      "White"
+    ],
+    "usage": "Formal",
+    "season": "Fall",
+    "price": 12.49,
+    "rating": 4.9,
+    "stockQty": 1452,
+    "description": ""
+  },
+  "shop:product:11113": {
+    "productId": 11113,
+    "name": "Bluefold Men Check White Shirt",
+    "brand": "Bluefold",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "White",
+      "Brown"
+    ],
+    "usage": "Formal",
+    "season": "Fall",
+    "price": 14.99,
+    "rating": 3,
+    "stockQty": 565,
+    "description": "Composition. Full sleeves shirt with white, black and dark brown checks made of 70% polyester and 30% cotton, has a patch pocket on the left chest, a full length buttoned placket and a slightly curved hemline. Fitting. Regular. Dry in shade. Formal clothes don't have to be boring! Make your weekdays fun by wearing this formal checked shirt from Bluefold. The shirt looks fresh and crisp and will keep you cool all day long. Pair it with well-fitting formal trousers and a pair of leather shoes to take the office by storm!. Model statistics. The model wears size 40 in shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:11128": {
+    "productId": 11128,
+    "name": "Citystretch Men Solid Beige Track Pants",
+    "brand": "Citystretch",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "colors": [
+      "Beige"
+    ],
+    "usage": "Sports",
+    "season": "Fall",
+    "price": 11.99,
+    "rating": 3.5,
+    "stockQty": 763,
+    "description": ""
+  },
+  "shop:product:11141": {
+    "productId": 11141,
+    "name": "Oarsley Women Solid Black Scarves",
+    "brand": "Oarsley",
+    "gender": "Women",
+    "masterCategory": "Accessories",
+    "subCategory": "Scarves",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 6.99,
+    "rating": 4.9,
+    "stockQty": 1171,
+    "description": "Composition. Black knitted woollen scarf, with horizontal ribs and ribbed hemline. Hang dry. Celebrate your lifestyle with this Oarsley scarf and the choices that come with it. Wrap it around your neck and let it hang loose on your torso on a windy day. Or, simply wear it like a muffler tucked into your coat on a wintery day."
+  },
+  "shop:product:11152": {
+    "productId": 11152,
+    "name": "Bluefold Men Orange Check Black Ties",
+    "brand": "Bluefold",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Ties",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Formal",
+    "season": "Fall",
+    "price": 4.99,
+    "rating": 4.1,
+    "stockQty": 1622,
+    "description": "With a checkered black, white and orange in broad and narrow checks, this tie from Bluefold is a perfect match for a variety of dress shirts - from classic white to black and grey. Length : 153 cm. Made of 100% handmade microfibre for durability and easy use. Has broad and narrow white, orange and black checks. One loop with brand badge on the inner of the broad tongue to hold the narrow tongue in place. Tie care."
+  },
+  "shop:product:11155": {
+    "productId": 11155,
+    "name": "Bluefold Men Green Check Black Ties",
+    "brand": "Bluefold",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Ties",
+    "colors": [
+      "Black"
+    ],
+    "usage": "Formal",
+    "season": "Fall",
+    "price": 4.99,
+    "rating": 4.2,
+    "stockQty": 1006,
+    "description": "With a checkered black and grey design in broad and narrow checks and has hints of fluorescent green, this tie from Bluefold is a perfect match for a variety of dress shirts - from classic white to black and grey. Length : 153 cm. Made of 100% handmade microfibre for durability and easy use. Has broad and narrow grey and black checks with fluorescent green accents. One loop with brand badge on the inner of the broad tongue to hold the narrow tongue in place. Tie care."
+  },
+  "shop:product:11167": {
+    "productId": 11167,
+    "name": "Arthur Wells Men Solid Brown Shirts",
+    "brand": "Arthur Wells",
+    "gender": "Men",
+    "masterCategory": "Apparel",
+    "subCategory": "Topwear",
+    "colors": [
+      "Brown"
+    ],
+    "usage": "Formal",
+    "season": "Fall",
+    "price": 9.99,
+    "rating": 4.7,
+    "stockQty": 1594,
+    "description": "Composition. Dark maroon full sleeved shirt, made of 100% cotton, has a patch pocket on the left chest, full length buttoned placket and brand initials embroidered on the right cuff. Fit. Classic. Formal clothes don't have to be boring! Make your weekdays fun by wearing this formal shirt from Arthur Wells. The shirt looks fresh and crisp, and will keep you cool all day long. Pair it with well-fitting formal trousers and a pair of leather shoes to take the office by storm!. Model statistics. The model wears size M in t-shirts. Height-6', Shoulders-18\"."
+  },
+  "shop:product:11180": {
+    "productId": 11180,
+    "name": "Trackline Men White Dial Watch",
+    "brand": "Trackline",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Brown",
+      "White"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 99.5,
+    "rating": 4.4,
+    "stockQty": 1803,
+    "description": "Trackline has been in the watch industry for more than five decades and they have proven themselves as masters in the art of creating high quality timepieces. The new range of Trackline watches are a fresh take on their classic watch models and perfect for urban wear. Case diameter : 35 mm. Dial shape : Rectangle. Stainless steel case in silver. Leather straps with a tang clasp. White dial with branding on the 12 hour mark. Three time displays. Screw to reset time. Water resistant upto 100 meters."
+  },
+  "shop:product:11200": {
+    "productId": 11200,
+    "name": "Trackline Men Dial leather strap Black Watches",
+    "brand": "Trackline",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Black",
+      "Brown"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 52.5,
+    "rating": 4.2,
+    "stockQty": 858,
+    "description": "Trackline has been in the watch industry for more than five decades and they have proven themselves as masters in the art of creating high quality timepieces. The new range of Trackline watches are a fresh take on their classic drivers& rsquo and racers& rsquo watch models and perfect for urban wear. Case diameter : 40 mm. Case thickness : 9 mm. Dial shape : Square. Stainless steel case, with leather strap. Tang clasp with brand inscription. Fixed stainless steel bezel for added durability and style. Black busy dial with metallic numbers. Chronograph for easy reading of time. Metallic crown to adjust time/date/day. Water resistant at 100 meters, making it suitable for scuba diving."
+  },
+  "shop:product:11207": {
+    "productId": 11207,
+    "name": "Brioza Men Grand Victory Black With Leather Strap Black Watches",
+    "brand": "Brioza",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Black",
+      "Steel"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 79.95,
+    "rating": 4.8,
+    "stockQty": 1893,
+    "description": "Taking traditional designs and giving it modern twist is what makes Brioza watches timeless timepieces. This classic Grand Victory analog wrist watch from Brioza is no exception. Contemporary and trendy, it& rsquo s an affordable timepiece with an exquisite design that highlights your individuality. Case diameter: 44 mm. Case thickness : 8 mm. Dial shape : Round. Steel case with a fixed bezel for added durability, style and comfort. Steel strap with a butterfly clasp. Durable, scratch-resistant mineral crystal glass. Black dial with silver-line hour markings, numbered 12 o& rsquo clock marking, brand name below 12 o& rsquo clock and date socket at 4 o& rsquo clock. Chronographic time display with quartz movement. Screw to reset time and date. Solid case back in stainless steel for enhanced durability."
+  },
+  "shop:product:11220": {
+    "productId": 11220,
+    "name": "Brioza Men Axis Black Steel Watches",
+    "brand": "Brioza",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Watches",
+    "colors": [
+      "Steel",
+      "Black"
+    ],
+    "usage": "Casual",
+    "season": "Winter",
+    "price": 49.95,
+    "rating": 3.2,
+    "stockQty": 1387,
+    "description": "Taking traditional designs and giving it modern twist is what makes Brioza watches timeless timepieces. This classic Axis analog wrist watch from Brioza is no exception. Contemporary and trendy, it& rsquo s an affordable timepiece with an exquisite design that highlights your individuality. Case diameter: 45 mm. Case thickness : 11 mm. Dial shape : Round. Stainless steel case with a fixed bezel for added durability, style and comfort. Leather strap with tang clasp. Durable, scratch-resistant mineral crystal glass. Black dial with numbered hour markings and date and day socket near 3 o& rsquo clock marking. Quartz movement of time display. Fluorescent hour markings and hands for easy viewing of time in low light conditions. Screw to reset time, day and date. Solid case back for enhanced durability."
+  },
+  "shop:product:11235": {
+    "productId": 11235,
+    "name": "Loftwing Women Midrise Blue Jeans",
+    "brand": "Loftwing",
+    "gender": "Women",
+    "masterCategory": "Apparel",
+    "subCategory": "Bottomwear",
+    "colors": [
+      "Blue"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 14.99,
+    "rating": 3.8,
+    "stockQty": 659,
+    "description": "Composition. 4% cotton and 0. 6% spandex, has two insert pockets on the front side, two patch pockets on the back with thread detailing, brand patch appliqued on the waistband at the back and metal zipper and button closure. Fit. Mid-rise, skinny fit. Turn inside out before drying. Don't dry in direct sunlight. Low-rise, with a great skinny fit, you might not want to take them off once you pull them on! Perfect companion for your t-shirts and sexy tops. Model statistics. The model wears trousers, length of 39\". Height-5'8& rdquo , Waist - 26& rdquo , Hips & ndash 36& rdquo."
+  },
+  "shop:product:11259": {
+    "productId": 11259,
+    "name": "Triform Men League Hawks Black Caps",
+    "brand": "Triform",
+    "gender": "Men",
+    "masterCategory": "Accessories",
+    "subCategory": "Headwear",
+    "colors": [
+      "Black",
+      "Green"
+    ],
+    "usage": "Casual",
+    "season": "Fall",
+    "price": 7.99,
+    "rating": 4.1,
+    "stockQty": 1820,
+    "description": "Composition. Black cap made of 100% cotton with embroidered eyelets on the crown, embroidered team name and printed logo on the front crown, brand name and logo embroidered on the side crown, team logo embroidered at the back, adjustable back strap and green visor with Triform' signature stripes in white. Fitting. Comfort. Time to cheer for your favourite league team, the Harbor Hawks, in this black cap from Triform. Pledge your allegiance to this Basketball team as you wear it to cheer during their matches, or when you're dribbling on the court yourself. Looks great and offers protection from the sun as well. Team it with your casual clothes to look sporty."
+  },
+  "shop:customer:cust-001": {
+    "id": "cust-001",
+    "email": "maya.patel@example.com",
+    "name": "Maya Patel",
+    "gender": "woman",
+    "homeCity": "Austin, TX",
+    "avatar": "woman-work-2",
+    "sizes": {
+      "top": "M",
+      "bottom": "30",
+      "shoe": "8"
+    },
+    "address": {
+      "line1": "1200 Barton Springs Rd",
+      "city": "Austin",
+      "state": "TX",
+      "postalCode": "78704",
+      "country": "US"
+    },
+    "createdAt": 1758974400
+  },
+  "shop:customer:cust-002": {
+    "id": "cust-002",
+    "email": "jordan.lee@example.com",
+    "name": "Jordan Lee",
+    "gender": "",
+    "homeCity": "San Francisco, CA",
+    "avatar": "",
+    "sizes": {
+      "top": "L",
+      "bottom": "36",
+      "shoe": "10"
+    },
+    "address": {
+      "line1": "88 Market St",
+      "city": "San Francisco",
+      "state": "CA",
+      "postalCode": "94103",
+      "country": "US"
+    },
+    "createdAt": 1766664000
+  },
+  "shop:customer:cust-003": {
+    "id": "cust-003",
+    "email": "sam.rivera@example.com",
+    "name": "Sam Rivera",
+    "gender": "",
+    "homeCity": "New York, NY",
+    "avatar": "",
+    "sizes": {
+      "top": "M",
+      "bottom": "28",
+      "shoe": "10"
+    },
+    "address": {
+      "line1": "410 W 42nd St",
+      "city": "New York",
+      "state": "NY",
+      "postalCode": "10036",
+      "country": "US"
+    },
+    "createdAt": 1734955200
+  },
+  "shop:customer:cust-004": {
+    "id": "cust-004",
+    "email": "alex.kim@example.com",
+    "name": "Alex Kim",
+    "gender": "",
+    "homeCity": "Seattle, WA",
+    "avatar": "",
+    "sizes": {
+      "top": "S",
+      "bottom": "34",
+      "shoe": "11"
+    },
+    "address": {
+      "line1": "2200 Westlake Ave",
+      "city": "Seattle",
+      "state": "WA",
+      "postalCode": "98121",
+      "country": "US"
+    },
+    "createdAt": 1739707200
+  },
+  "shop:customer:cust-005": {
+    "id": "cust-005",
+    "email": "taylor.brooks@example.com",
+    "name": "Taylor Brooks",
+    "gender": "",
+    "homeCity": "Los Angeles, CA",
+    "avatar": "",
+    "sizes": {
+      "top": "L",
+      "bottom": "28",
+      "shoe": "9"
+    },
+    "address": {
+      "line1": "500 S Grand Ave",
+      "city": "Los Angeles",
+      "state": "CA",
+      "postalCode": "90071",
+      "country": "US"
+    },
+    "createdAt": 1761134400
+  },
+  "shop:customer:cust-006": {
+    "id": "cust-006",
+    "email": "riley.nguyen@example.com",
+    "name": "Riley Nguyen",
+    "gender": "",
+    "homeCity": "Chicago, IL",
+    "avatar": "",
+    "sizes": {
+      "top": "XL",
+      "bottom": "32",
+      "shoe": "7"
+    },
+    "address": {
+      "line1": "233 S Wacker Dr",
+      "city": "Chicago",
+      "state": "IL",
+      "postalCode": "60606",
+      "country": "US"
+    },
+    "createdAt": 1741780800
+  },
+  "shop:customer:cust-007": {
+    "id": "cust-007",
+    "email": "casey.morgan@example.com",
+    "name": "Casey Morgan",
+    "gender": "",
+    "homeCity": "Denver, CO",
+    "avatar": "",
+    "sizes": {
+      "top": "XL",
+      "bottom": "28",
+      "shoe": "11"
+    },
+    "address": {
+      "line1": "1600 Pennsylvania Ave",
+      "city": "Denver",
+      "state": "CO",
+      "postalCode": "80203",
+      "country": "US"
+    },
+    "createdAt": 1790683200
+  },
+  "shop:customer:cust-008": {
+    "id": "cust-008",
+    "email": "devon.clark@example.com",
+    "name": "Devon Clark",
+    "gender": "",
+    "homeCity": "Boston, MA",
+    "avatar": "",
+    "sizes": {
+      "top": "L",
+      "bottom": "34",
+      "shoe": "10"
+    },
+    "address": {
+      "line1": "75 State St",
+      "city": "Boston",
+      "state": "MA",
+      "postalCode": "02109",
+      "country": "US"
+    },
+    "createdAt": 1773835200
+  },
+  "shop:customer:cust-009": {
+    "id": "cust-009",
+    "email": "morgan.diaz@example.com",
+    "name": "Morgan Diaz",
+    "gender": "",
+    "homeCity": "Miami, FL",
+    "avatar": "",
+    "sizes": {
+      "top": "XL",
+      "bottom": "28",
+      "shoe": "11"
+    },
+    "address": {
+      "line1": "1 Biscayne Blvd",
+      "city": "Miami",
+      "state": "FL",
+      "postalCode": "33131",
+      "country": "US"
+    },
+    "createdAt": 1778328000
+  },
+  "shop:customer:cust-010": {
+    "id": "cust-010",
+    "email": "avery.singh@example.com",
+    "name": "Avery Singh",
+    "gender": "",
+    "homeCity": "Austin, TX",
+    "avatar": "",
+    "sizes": {
+      "top": "XS",
+      "bottom": "28",
+      "shoe": "10"
+    },
+    "address": {
+      "line1": "600 Congress Ave",
+      "city": "Austin",
+      "state": "TX",
+      "postalCode": "78701",
+      "country": "US"
+    },
+    "createdAt": 1745064000
+  },
+  "shop:customer:cust-011": {
+    "id": "cust-011",
+    "email": "quinn.foster@example.com",
+    "name": "Quinn Foster",
+    "gender": "",
+    "homeCity": "Kansas City, MO",
+    "avatar": "",
+    "sizes": {
+      "top": "XL",
+      "bottom": "34",
+      "shoe": "10"
+    },
+    "address": {
+      "line1": "920 Main St",
+      "city": "Kansas City",
+      "state": "MO",
+      "postalCode": "64105",
+      "country": "US"
+    },
+    "createdAt": 1739707200
+  },
+  "shop:customer:cust-012": {
+    "id": "cust-012",
+    "email": "harper.owens@example.com",
+    "name": "Harper Owens",
+    "gender": "",
+    "homeCity": "Atlanta, GA",
+    "avatar": "",
+    "sizes": {
+      "top": "L",
+      "bottom": "36",
+      "shoe": "7"
+    },
+    "address": {
+      "line1": "1 Peachtree St",
+      "city": "Atlanta",
+      "state": "GA",
+      "postalCode": "30303",
+      "country": "US"
+    },
+    "createdAt": 1735473600
+  },
+  "shop:order:ord-0001": {
+    "id": "ord-0001",
+    "orderNumber": "AIS-100001",
+    "customerId": "cust-001",
+    "status": "delivered",
+    "itemCount": 2,
+    "subtotal": 24.44,
+    "shipping": 4.99,
+    "total": 29.43,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "1200 Barton Springs Rd",
+      "city": "Austin",
+      "state": "TX",
+      "postalCode": "78704",
+      "country": "US"
+    },
+    "placedAt": 1790078400
+  },
+  "shop:order:ord-0002": {
+    "id": "ord-0002",
+    "orderNumber": "AIS-100002",
+    "customerId": "cust-001",
+    "status": "delivered",
+    "itemCount": 1,
+    "subtotal": 59.5,
+    "shipping": 0,
+    "total": 59.5,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "1200 Barton Springs Rd",
+      "city": "Austin",
+      "state": "TX",
+      "postalCode": "78704",
+      "country": "US"
+    },
+    "placedAt": 1792497600
+  },
+  "shop:order:ord-0003": {
+    "id": "ord-0003",
+    "orderNumber": "AIS-100003",
+    "customerId": "cust-001",
+    "status": "shipped",
+    "itemCount": 3,
+    "subtotal": 72.97,
+    "shipping": 0,
+    "total": 72.97,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "1200 Barton Springs Rd",
+      "city": "Austin",
+      "state": "TX",
+      "postalCode": "78704",
+      "country": "US"
+    },
+    "placedAt": 1793275200
+  },
+  "shop:order:ord-0004": {
+    "id": "ord-0004",
+    "orderNumber": "AIS-100004",
+    "customerId": "cust-001",
+    "status": "processing",
+    "itemCount": 1,
+    "subtotal": 4.99,
+    "shipping": 4.99,
+    "total": 9.98,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "1200 Barton Springs Rd",
+      "city": "Austin",
+      "state": "TX",
+      "postalCode": "78704",
+      "country": "US"
+    },
+    "placedAt": 1793458800
+  },
+  "shop:order:ord-0005": {
+    "id": "ord-0005",
+    "orderNumber": "AIS-100005",
+    "customerId": "cust-002",
+    "status": "delivered",
+    "itemCount": 2,
+    "subtotal": 57.49,
+    "shipping": 0,
+    "total": 57.49,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "88 Market St",
+      "city": "San Francisco",
+      "state": "CA",
+      "postalCode": "94103",
+      "country": "US"
+    },
+    "placedAt": 1790809200
+  },
+  "shop:order:ord-0006": {
+    "id": "ord-0006",
+    "orderNumber": "AIS-100006",
+    "customerId": "cust-003",
+    "status": "delivered",
+    "itemCount": 2,
+    "subtotal": 22.78,
+    "shipping": 4.99,
+    "total": 27.77,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "410 W 42nd St",
+      "city": "New York",
+      "state": "NY",
+      "postalCode": "10036",
+      "country": "US"
+    },
+    "placedAt": 1791597600
+  },
+  "shop:order:ord-0007": {
+    "id": "ord-0007",
+    "orderNumber": "AIS-100007",
+    "customerId": "cust-004",
+    "status": "delivered",
+    "itemCount": 1,
+    "subtotal": 13.5,
+    "shipping": 4.99,
+    "total": 18.49,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "2200 Westlake Ave",
+      "city": "Seattle",
+      "state": "WA",
+      "postalCode": "98121",
+      "country": "US"
+    },
+    "placedAt": 1788091200
+  },
+  "shop:order:ord-0008": {
+    "id": "ord-0008",
+    "orderNumber": "AIS-100008",
+    "customerId": "cust-004",
+    "status": "delivered",
+    "itemCount": 3,
+    "subtotal": 67.94,
+    "shipping": 0,
+    "total": 67.94,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "2200 Westlake Ave",
+      "city": "Seattle",
+      "state": "WA",
+      "postalCode": "98121",
+      "country": "US"
+    },
+    "placedAt": 1789822800
+  },
+  "shop:order:ord-0009": {
+    "id": "ord-0009",
+    "orderNumber": "AIS-100009",
+    "customerId": "cust-004",
+    "status": "delivered",
+    "itemCount": 2,
+    "subtotal": 139.98,
+    "shipping": 0,
+    "total": 139.98,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "2200 Westlake Ave",
+      "city": "Seattle",
+      "state": "WA",
+      "postalCode": "98121",
+      "country": "US"
+    },
+    "placedAt": 1787641200
+  },
+  "shop:order:ord-0010": {
+    "id": "ord-0010",
+    "orderNumber": "AIS-100010",
+    "customerId": "cust-005",
+    "status": "cancelled",
+    "itemCount": 4,
+    "subtotal": 78.38,
+    "shipping": 0,
+    "total": 78.38,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "500 S Grand Ave",
+      "city": "Los Angeles",
+      "state": "CA",
+      "postalCode": "90071",
+      "country": "US"
+    },
+    "placedAt": 1788451200
+  },
+  "shop:order:ord-0011": {
+    "id": "ord-0011",
+    "orderNumber": "AIS-100011",
+    "customerId": "cust-006",
+    "status": "delivered",
+    "itemCount": 3,
+    "subtotal": 73.93,
+    "shipping": 0,
+    "total": 73.93,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "233 S Wacker Dr",
+      "city": "Chicago",
+      "state": "IL",
+      "postalCode": "60606",
+      "country": "US"
+    },
+    "placedAt": 1785762000
+  },
+  "shop:order:ord-0012": {
+    "id": "ord-0012",
+    "orderNumber": "AIS-100012",
+    "customerId": "cust-007",
+    "status": "delivered",
+    "itemCount": 4,
+    "subtotal": 115.84,
+    "shipping": 0,
+    "total": 115.84,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "1600 Pennsylvania Ave",
+      "city": "Denver",
+      "state": "CO",
+      "postalCode": "80203",
+      "country": "US"
+    },
+    "placedAt": 1790614800
+  },
+  "shop:order:ord-0013": {
+    "id": "ord-0013",
+    "orderNumber": "AIS-100013",
+    "customerId": "cust-007",
+    "status": "delivered",
+    "itemCount": 3,
+    "subtotal": 38.93,
+    "shipping": 4.99,
+    "total": 43.92,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "1600 Pennsylvania Ave",
+      "city": "Denver",
+      "state": "CO",
+      "postalCode": "80203",
+      "country": "US"
+    },
+    "placedAt": 1792468800
+  },
+  "shop:order:ord-0014": {
+    "id": "ord-0014",
+    "orderNumber": "AIS-100014",
+    "customerId": "cust-007",
+    "status": "delivered",
+    "itemCount": 2,
+    "subtotal": 36.9,
+    "shipping": 4.99,
+    "total": 41.89,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "1600 Pennsylvania Ave",
+      "city": "Denver",
+      "state": "CO",
+      "postalCode": "80203",
+      "country": "US"
+    },
+    "placedAt": 1785888000
+  },
+  "shop:order:ord-0015": {
+    "id": "ord-0015",
+    "orderNumber": "AIS-100015",
+    "customerId": "cust-008",
+    "status": "delivered",
+    "itemCount": 3,
+    "subtotal": 61.97,
+    "shipping": 0,
+    "total": 61.97,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "75 State St",
+      "city": "Boston",
+      "state": "MA",
+      "postalCode": "02109",
+      "country": "US"
+    },
+    "placedAt": 1790586000
+  },
+  "shop:order:ord-0016": {
+    "id": "ord-0016",
+    "orderNumber": "AIS-100016",
+    "customerId": "cust-009",
+    "status": "delivered",
+    "itemCount": 3,
+    "subtotal": 47.99,
+    "shipping": 4.99,
+    "total": 52.98,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "1 Biscayne Blvd",
+      "city": "Miami",
+      "state": "FL",
+      "postalCode": "33131",
+      "country": "US"
+    },
+    "placedAt": 1786971600
+  },
+  "shop:order:ord-0017": {
+    "id": "ord-0017",
+    "orderNumber": "AIS-100017",
+    "customerId": "cust-010",
+    "status": "cancelled",
+    "itemCount": 4,
+    "subtotal": 98.68,
+    "shipping": 0,
+    "total": 98.68,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "600 Congress Ave",
+      "city": "Austin",
+      "state": "TX",
+      "postalCode": "78701",
+      "country": "US"
+    },
+    "placedAt": 1788858000
+  },
+  "shop:order:ord-0018": {
+    "id": "ord-0018",
+    "orderNumber": "AIS-100018",
+    "customerId": "cust-011",
+    "status": "delivered",
+    "itemCount": 4,
+    "subtotal": 115.03,
+    "shipping": 0,
+    "total": 115.03,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "920 Main St",
+      "city": "Kansas City",
+      "state": "MO",
+      "postalCode": "64105",
+      "country": "US"
+    },
+    "placedAt": 1786881600
+  },
+  "shop:order:ord-0019": {
+    "id": "ord-0019",
+    "orderNumber": "AIS-100019",
+    "customerId": "cust-012",
+    "status": "delivered",
+    "itemCount": 2,
+    "subtotal": 44.98,
+    "shipping": 4.99,
+    "total": 49.97,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "1 Peachtree St",
+      "city": "Atlanta",
+      "state": "GA",
+      "postalCode": "30303",
+      "country": "US"
+    },
+    "placedAt": 1786989600
+  },
+  "shop:order:ord-0020": {
+    "id": "ord-0020",
+    "orderNumber": "AIS-100020",
+    "customerId": "cust-012",
+    "status": "processing",
+    "itemCount": 2,
+    "subtotal": 109.94,
+    "shipping": 0,
+    "total": 109.94,
+    "currency": "USD",
+    "shippingAddress": {
+      "line1": "1 Peachtree St",
+      "city": "Atlanta",
+      "state": "GA",
+      "postalCode": "30303",
+      "country": "US"
+    },
+    "placedAt": 1793358000
+  },
+  "shop:orderitem:oi-0001": {
+    "id": "oi-0001",
+    "orderId": "ord-0001",
+    "customerId": "cust-001",
+    "productId": 11019,
+    "name": "Ridgewell Women Check Purple Shirt",
+    "brand": "Ridgewell",
+    "imageUrl": "/images/11019.webp",
+    "unitPrice": 11.95,
+    "quantity": 1,
+    "lineTotal": 11.95
+  },
+  "shop:orderitem:oi-0002": {
+    "id": "oi-0002",
+    "orderId": "ord-0001",
+    "customerId": "cust-001",
+    "productId": 11105,
+    "name": "Bluefold Men Stripes Black Shirts",
+    "brand": "Bluefold",
+    "imageUrl": "/images/11105.webp",
+    "unitPrice": 12.49,
+    "quantity": 1,
+    "lineTotal": 12.49
+  },
+  "shop:orderitem:oi-0003": {
+    "id": "oi-0003",
+    "orderId": "ord-0002",
+    "customerId": "cust-001",
+    "productId": 10399,
+    "name": "Sprintor Men Cardiac 209 Black Watches",
+    "brand": "Sprintor",
+    "imageUrl": "/images/10399.webp",
+    "unitPrice": 59.5,
+    "quantity": 1,
+    "lineTotal": 59.5
+  },
+  "shop:orderitem:oi-0004": {
+    "id": "oi-0004",
+    "orderId": "ord-0003",
+    "customerId": "cust-001",
+    "productId": 10423,
+    "name": "Hueborne Men Checks Grey Shirts",
+    "brand": "Hueborne",
+    "imageUrl": "/images/10423.webp",
+    "unitPrice": 26.99,
+    "quantity": 1,
+    "lineTotal": 26.99
+  },
+  "shop:orderitem:oi-0005": {
+    "id": "oi-0005",
+    "orderId": "ord-0003",
+    "customerId": "cust-001",
+    "productId": 10173,
+    "name": "Hueborne Men Tango Brown Sandals",
+    "brand": "Hueborne",
+    "imageUrl": "/images/10173.webp",
+    "unitPrice": 22.99,
+    "quantity": 2,
+    "lineTotal": 45.98
+  },
+  "shop:orderitem:oi-0006": {
+    "id": "oi-0006",
+    "orderId": "ord-0004",
+    "customerId": "cust-001",
+    "productId": 10989,
+    "name": "Pulpink Women Mementos Purple Tshirts",
+    "brand": "Pulpink",
+    "imageUrl": "/images/10989.webp",
+    "unitPrice": 4.99,
+    "quantity": 1,
+    "lineTotal": 4.99
+  },
+  "shop:orderitem:oi-0007": {
+    "id": "oi-0007",
+    "orderId": "ord-0005",
+    "customerId": "cust-002",
+    "productId": 10252,
+    "name": "Casalune Women SLB Bag Brown Handbags",
+    "brand": "Casalune",
+    "imageUrl": "/images/10252.webp",
+    "unitPrice": 12.5,
+    "quantity": 1,
+    "lineTotal": 12.5
+  },
+  "shop:orderitem:oi-0008": {
+    "id": "oi-0008",
+    "orderId": "ord-0005",
+    "customerId": "cust-002",
+    "productId": 10276,
+    "name": "Corbray Men Leather Black Formal Shoes",
+    "brand": "Corbray",
+    "imageUrl": "/images/10276.webp",
+    "unitPrice": 44.99,
+    "quantity": 1,
+    "lineTotal": 44.99
+  },
+  "shop:orderitem:oi-0009": {
+    "id": "oi-0009",
+    "orderId": "ord-0006",
+    "customerId": "cust-003",
+    "productId": 10757,
+    "name": "Wonderlark Unisex Kids Princess Heart Pink Flip Flops",
+    "brand": "Wonderlark",
+    "imageUrl": "/images/10757.webp",
+    "unitPrice": 2.29,
+    "quantity": 1,
+    "lineTotal": 2.29
+  },
+  "shop:orderitem:oi-0010": {
+    "id": "oi-0010",
+    "orderId": "ord-0006",
+    "customerId": "cust-003",
+    "productId": 11086,
+    "name": "Oarsley Men Check Green Shirt",
+    "brand": "Oarsley",
+    "imageUrl": "/images/11086.webp",
+    "unitPrice": 20.49,
+    "quantity": 1,
+    "lineTotal": 20.49
+  },
+  "shop:orderitem:oi-0011": {
+    "id": "oi-0011",
+    "orderId": "ord-0007",
+    "customerId": "cust-004",
+    "productId": 10320,
+    "name": "Casalune Women Mary White Handbags",
+    "brand": "Casalune",
+    "imageUrl": "/images/10320.webp",
+    "unitPrice": 13.5,
+    "quantity": 1,
+    "lineTotal": 13.5
+  },
+  "shop:orderitem:oi-0012": {
+    "id": "oi-0012",
+    "orderId": "ord-0008",
+    "customerId": "cust-004",
+    "productId": 10693,
+    "name": "Scribbly Girl Cute Purple Tops",
+    "brand": "Scribbly",
+    "imageUrl": "/images/10693.webp",
+    "unitPrice": 2.49,
+    "quantity": 1,
+    "lineTotal": 2.49
+  },
+  "shop:orderitem:oi-0013": {
+    "id": "oi-0013",
+    "orderId": "ord-0008",
+    "customerId": "cust-004",
+    "productId": 10623,
+    "name": "Ashby Lane Women Glitterati Gold Slippers",
+    "brand": "Ashby Lane",
+    "imageUrl": "/images/10623.webp",
+    "unitPrice": 12.95,
+    "quantity": 1,
+    "lineTotal": 12.95
+  },
+  "shop:orderitem:oi-0014": {
+    "id": "oi-0014",
+    "orderId": "ord-0008",
+    "customerId": "cust-004",
+    "productId": 11200,
+    "name": "Trackline Men Dial leather strap Black Watches",
+    "brand": "Trackline",
+    "imageUrl": "/images/11200.webp",
+    "unitPrice": 52.5,
+    "quantity": 1,
+    "lineTotal": 52.5
+  },
+  "shop:orderitem:oi-0015": {
+    "id": "oi-0015",
+    "orderId": "ord-0009",
+    "customerId": "cust-004",
+    "productId": 10142,
+    "name": "Stoneharbor Men Captoe Brown Casual Shoes",
+    "brand": "Stoneharbor",
+    "imageUrl": "/images/10142.webp",
+    "unitPrice": 69.99,
+    "quantity": 2,
+    "lineTotal": 139.98
+  },
+  "shop:orderitem:oi-0016": {
+    "id": "oi-0016",
+    "orderId": "ord-0010",
+    "customerId": "cust-005",
+    "productId": 10312,
+    "name": "Brioza Women Spark Black White Silver Watches",
+    "brand": "Brioza",
+    "imageUrl": "/images/10312.webp",
+    "unitPrice": 59.95,
+    "quantity": 1,
+    "lineTotal": 59.95
+  },
+  "shop:orderitem:oi-0017": {
+    "id": "oi-0017",
+    "orderId": "ord-0010",
+    "customerId": "cust-005",
+    "productId": 11152,
+    "name": "Bluefold Men Orange Check Black Ties",
+    "brand": "Bluefold",
+    "imageUrl": "/images/11152.webp",
+    "unitPrice": 4.99,
+    "quantity": 2,
+    "lineTotal": 9.98
+  },
+  "shop:orderitem:oi-0018": {
+    "id": "oi-0018",
+    "orderId": "ord-0010",
+    "customerId": "cust-005",
+    "productId": 10874,
+    "name": "Ridgewell Men Ridgewell Station Navy Blue T-Shirts",
+    "brand": "Ridgewell",
+    "imageUrl": "/images/10874.webp",
+    "unitPrice": 8.45,
+    "quantity": 1,
+    "lineTotal": 8.45
+  },
+  "shop:orderitem:oi-0019": {
+    "id": "oi-0019",
+    "orderId": "ord-0011",
+    "customerId": "cust-006",
+    "productId": 10134,
+    "name": "Brioza Women Lissomy Glam Black Silver Watches",
+    "brand": "Brioza",
+    "imageUrl": "/images/10134.webp",
+    "unitPrice": 49.95,
+    "quantity": 1,
+    "lineTotal": 49.95
+  },
+  "shop:orderitem:oi-0020": {
+    "id": "oi-0020",
+    "orderId": "ord-0011",
+    "customerId": "cust-006",
+    "productId": 10345,
+    "name": "Hueborne Men Graphic Printed Black Tshirts",
+    "brand": "Hueborne",
+    "imageUrl": "/images/10345.webp",
+    "unitPrice": 11.99,
+    "quantity": 2,
+    "lineTotal": 23.98
+  },
+  "shop:orderitem:oi-0021": {
+    "id": "oi-0021",
+    "orderId": "ord-0012",
+    "customerId": "cust-007",
+    "productId": 10030,
+    "name": "Stridewell Women As See The Win Black T-Shirts",
+    "brand": "Stridewell",
+    "imageUrl": "/images/10030.webp",
+    "unitPrice": 9.95,
+    "quantity": 1,
+    "lineTotal": 9.95
+  },
+  "shop:orderitem:oi-0022": {
+    "id": "oi-0022",
+    "orderId": "ord-0012",
+    "customerId": "cust-007",
+    "productId": 10571,
+    "name": "Sprintor Men Rugby Navy Blue Polo Tshirts",
+    "brand": "Sprintor",
+    "imageUrl": "/images/10571.webp",
+    "unitPrice": 15.99,
+    "quantity": 1,
+    "lineTotal": 15.99
+  },
+  "shop:orderitem:oi-0023": {
+    "id": "oi-0023",
+    "orderId": "ord-0012",
+    "customerId": "cust-007",
+    "productId": 10131,
+    "name": "Brioza Women Romain Brown Steel Watches",
+    "brand": "Brioza",
+    "imageUrl": "/images/10131.webp",
+    "unitPrice": 44.95,
+    "quantity": 2,
+    "lineTotal": 89.9
+  },
+  "shop:orderitem:oi-0024": {
+    "id": "oi-0024",
+    "orderId": "ord-0013",
+    "customerId": "cust-007",
+    "productId": 10014,
+    "name": "Stridewell Unisex Feather lite Blue Caps",
+    "brand": "Stridewell",
+    "imageUrl": "/images/10014.webp",
+    "unitPrice": 8.95,
+    "quantity": 1,
+    "lineTotal": 8.95
+  },
+  "shop:orderitem:oi-0025": {
+    "id": "oi-0025",
+    "orderId": "ord-0013",
+    "customerId": "cust-007",
+    "productId": 10487,
+    "name": "Loftwing Men Midrise Blue Jeans",
+    "brand": "Loftwing",
+    "imageUrl": "/images/10487.webp",
+    "unitPrice": 14.99,
+    "quantity": 2,
+    "lineTotal": 29.98
+  },
+  "shop:orderitem:oi-0026": {
+    "id": "oi-0026",
+    "orderId": "ord-0014",
+    "customerId": "cust-007",
+    "productId": 10640,
+    "name": "Stridewell Men Stridewell Elite Black Casual Shoes",
+    "brand": "Stridewell",
+    "imageUrl": "/images/10640.webp",
+    "unitPrice": 25.95,
+    "quantity": 1,
+    "lineTotal": 25.95
+  },
+  "shop:orderitem:oi-0027": {
+    "id": "oi-0027",
+    "orderId": "ord-0014",
+    "customerId": "cust-007",
+    "productId": 10774,
+    "name": "Trailmoss Unisex Olive Green Backpack",
+    "brand": "Trailmoss",
+    "imageUrl": "/images/10774.webp",
+    "unitPrice": 10.95,
+    "quantity": 1,
+    "lineTotal": 10.95
+  },
+  "shop:orderitem:oi-0028": {
+    "id": "oi-0028",
+    "orderId": "ord-0015",
+    "customerId": "cust-008",
+    "productId": 10162,
+    "name": "Sprintor Men 917 Lo Paint Splatter White Casual Shoes",
+    "brand": "Sprintor",
+    "imageUrl": "/images/10162.webp",
+    "unitPrice": 26.99,
+    "quantity": 2,
+    "lineTotal": 53.98
+  },
+  "shop:orderitem:oi-0029": {
+    "id": "oi-0029",
+    "orderId": "ord-0015",
+    "customerId": "cust-008",
+    "productId": 11259,
+    "name": "Triform Men League Hawks Black Caps",
+    "brand": "Triform",
+    "imageUrl": "/images/11259.webp",
+    "unitPrice": 7.99,
+    "quantity": 1,
+    "lineTotal": 7.99
+  },
+  "shop:orderitem:oi-0030": {
+    "id": "oi-0030",
+    "orderId": "ord-0016",
+    "customerId": "cust-009",
+    "productId": 10216,
+    "name": "Casalune Women Hths Green Handbags",
+    "brand": "Casalune",
+    "imageUrl": "/images/10216.webp",
+    "unitPrice": 10.5,
+    "quantity": 2,
+    "lineTotal": 21
+  },
+  "shop:orderitem:oi-0031": {
+    "id": "oi-0031",
+    "orderId": "ord-0016",
+    "customerId": "cust-009",
+    "productId": 10425,
+    "name": "Hueborne Men Checks Green Shirt",
+    "brand": "Hueborne",
+    "imageUrl": "/images/10425.webp",
+    "unitPrice": 26.99,
+    "quantity": 1,
+    "lineTotal": 26.99
+  },
+  "shop:orderitem:oi-0032": {
+    "id": "oi-0032",
+    "orderId": "ord-0017",
+    "customerId": "cust-010",
+    "productId": 10634,
+    "name": "Ashby Lane Men Black Oxford Wingtip Brogues",
+    "brand": "Ashby Lane",
+    "imageUrl": "/images/10634.webp",
+    "unitPrice": 34.95,
+    "quantity": 1,
+    "lineTotal": 34.95
+  },
+  "shop:orderitem:oi-0033": {
+    "id": "oi-0033",
+    "orderId": "ord-0017",
+    "customerId": "cust-010",
+    "productId": 11039,
+    "name": "Twenty Bloom Women Check Red Shirt",
+    "brand": "Twenty Bloom",
+    "imageUrl": "/images/11039.webp",
+    "unitPrice": 14.99,
+    "quantity": 2,
+    "lineTotal": 29.98
+  },
+  "shop:orderitem:oi-0034": {
+    "id": "oi-0034",
+    "orderId": "ord-0017",
+    "customerId": "cust-010",
+    "productId": 10736,
+    "name": "Casalune Women Mcc Red Red Handbags",
+    "brand": "Casalune",
+    "imageUrl": "/images/10736.webp",
+    "unitPrice": 33.75,
+    "quantity": 1,
+    "lineTotal": 33.75
+  },
+  "shop:orderitem:oi-0035": {
+    "id": "oi-0035",
+    "orderId": "ord-0018",
+    "customerId": "cust-011",
+    "productId": 10759,
+    "name": "Wonderlark Unisex Kids Little Mouse Pink Flip Flops",
+    "brand": "Wonderlark",
+    "imageUrl": "/images/10759.webp",
+    "unitPrice": 2.29,
+    "quantity": 2,
+    "lineTotal": 4.58
+  },
+  "shop:orderitem:oi-0036": {
+    "id": "oi-0036",
+    "orderId": "ord-0018",
+    "customerId": "cust-011",
+    "productId": 10585,
+    "name": "Trackline Men Rubber strap dial Black Watches",
+    "brand": "Trackline",
+    "imageUrl": "/images/10585.webp",
+    "unitPrice": 92.5,
+    "quantity": 1,
+    "lineTotal": 92.5
+  },
+  "shop:orderitem:oi-0037": {
+    "id": "oi-0037",
+    "orderId": "ord-0018",
+    "customerId": "cust-011",
+    "productId": 10790,
+    "name": "Ridgewell Men Manitoba Piping Blue Shirts",
+    "brand": "Ridgewell",
+    "imageUrl": "/images/10790.webp",
+    "unitPrice": 17.95,
+    "quantity": 1,
+    "lineTotal": 17.95
+  },
+  "shop:orderitem:oi-0038": {
+    "id": "oi-0038",
+    "orderId": "ord-0019",
+    "customerId": "cust-012",
+    "productId": 10075,
+    "name": "Sprintor Men Motovia heritage logo tee Red Tshirts",
+    "brand": "Sprintor",
+    "imageUrl": "/images/10075.webp",
+    "unitPrice": 16.99,
+    "quantity": 1,
+    "lineTotal": 16.99
+  },
+  "shop:orderitem:oi-0039": {
+    "id": "oi-0039",
+    "orderId": "ord-0019",
+    "customerId": "cust-012",
+    "productId": 10303,
+    "name": "Corbray Men Brown Leather Sandals",
+    "brand": "Corbray",
+    "imageUrl": "/images/10303.webp",
+    "unitPrice": 27.99,
+    "quantity": 1,
+    "lineTotal": 27.99
+  },
+  "shop:orderitem:oi-0040": {
+    "id": "oi-0040",
+    "orderId": "ord-0020",
+    "customerId": "cust-012",
+    "productId": 10596,
+    "name": "Brioza Women Houston Funky Green Green Watch",
+    "brand": "Brioza",
+    "imageUrl": "/images/10596.webp",
+    "unitPrice": 39.95,
+    "quantity": 1,
+    "lineTotal": 39.95
+  },
+  "shop:orderitem:oi-0041": {
+    "id": "oi-0041",
+    "orderId": "ord-0020",
+    "customerId": "cust-012",
+    "productId": 10156,
+    "name": "Stoneharbor Men Sc Slip On Brown Casual Shoes",
+    "brand": "Stoneharbor",
+    "imageUrl": "/images/10156.webp",
+    "unitPrice": 69.99,
+    "quantity": 1,
+    "lineTotal": 69.99
+  },
+  "shop:shipment:shp-0001": {
+    "id": "shp-0001",
+    "orderId": "ord-0001",
+    "customerId": "cust-001",
+    "carrier": "Aisle Express",
+    "trackingNumber": "9400100007919",
+    "status": "delivered",
+    "fromWarehouse": "nv-1",
+    "eta": 1790391600,
+    "deliveredAt": 1790391600,
+    "events": [
+      {
+        "at": 1790100000,
+        "status": "label_created",
+        "location": "Reno, NV",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1790164800,
+        "status": "in_transit",
+        "location": "Reno, NV",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1790251200,
+        "status": "in_transit",
+        "location": "Austin, TX",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1790366400,
+        "status": "out_for_delivery",
+        "location": "Austin, TX",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1790391600,
+        "status": "delivered",
+        "location": "Austin, TX",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0002": {
+    "id": "shp-0002",
+    "orderId": "ord-0002",
+    "customerId": "cust-001",
+    "carrier": "SwiftShip",
+    "trackingNumber": "9400100015838",
+    "status": "delivered",
+    "fromWarehouse": "nj-1",
+    "eta": 1792810800,
+    "deliveredAt": 1792810800,
+    "events": [
+      {
+        "at": 1792519200,
+        "status": "label_created",
+        "location": "Newark, NJ",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1792584000,
+        "status": "in_transit",
+        "location": "Newark, NJ",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1792670400,
+        "status": "in_transit",
+        "location": "Austin, TX",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1792785600,
+        "status": "out_for_delivery",
+        "location": "Austin, TX",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1792810800,
+        "status": "delivered",
+        "location": "Austin, TX",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0003": {
+    "id": "shp-0003",
+    "orderId": "ord-0003",
+    "customerId": "cust-001",
+    "carrier": "SwiftShip",
+    "trackingNumber": "9400100023757",
+    "status": "delayed",
+    "fromWarehouse": "nj-1",
+    "eta": 1793761200,
+    "deliveredAt": null,
+    "events": [
+      {
+        "at": 1793296800,
+        "status": "label_created",
+        "location": "Newark, NJ",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1793361600,
+        "status": "in_transit",
+        "location": "Newark, NJ",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1793448000,
+        "status": "in_transit",
+        "location": "Austin, TX",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1793534400,
+        "status": "delayed",
+        "location": "Austin, TX",
+        "note": "Weather delay at regional hub; new delivery estimate issued"
+      }
+    ]
+  },
+  "shop:shipment:shp-0004": {
+    "id": "shp-0004",
+    "orderId": "ord-0005",
+    "customerId": "cust-002",
+    "carrier": "Aisle Express",
+    "trackingNumber": "9400100031676",
+    "status": "delivered",
+    "fromWarehouse": "aus-1",
+    "eta": 1791122400,
+    "deliveredAt": 1791122400,
+    "events": [
+      {
+        "at": 1790830800,
+        "status": "label_created",
+        "location": "Austin, TX",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1790895600,
+        "status": "in_transit",
+        "location": "Austin, TX",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1790982000,
+        "status": "in_transit",
+        "location": "San Francisco, CA",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1791097200,
+        "status": "out_for_delivery",
+        "location": "San Francisco, CA",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1791122400,
+        "status": "delivered",
+        "location": "San Francisco, CA",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0005": {
+    "id": "shp-0005",
+    "orderId": "ord-0006",
+    "customerId": "cust-003",
+    "carrier": "ParcelPoint",
+    "trackingNumber": "9400100039595",
+    "status": "delivered",
+    "fromWarehouse": "nv-1",
+    "eta": 1791910800,
+    "deliveredAt": 1791910800,
+    "events": [
+      {
+        "at": 1791619200,
+        "status": "label_created",
+        "location": "Reno, NV",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1791684000,
+        "status": "in_transit",
+        "location": "Reno, NV",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1791770400,
+        "status": "in_transit",
+        "location": "New York, NY",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1791885600,
+        "status": "out_for_delivery",
+        "location": "New York, NY",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1791910800,
+        "status": "delivered",
+        "location": "New York, NY",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0006": {
+    "id": "shp-0006",
+    "orderId": "ord-0007",
+    "customerId": "cust-004",
+    "carrier": "ParcelPoint",
+    "trackingNumber": "9400100047514",
+    "status": "delivered",
+    "fromWarehouse": "nj-1",
+    "eta": 1788404400,
+    "deliveredAt": 1788404400,
+    "events": [
+      {
+        "at": 1788112800,
+        "status": "label_created",
+        "location": "Newark, NJ",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1788177600,
+        "status": "in_transit",
+        "location": "Newark, NJ",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1788264000,
+        "status": "in_transit",
+        "location": "Seattle, WA",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1788379200,
+        "status": "out_for_delivery",
+        "location": "Seattle, WA",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1788404400,
+        "status": "delivered",
+        "location": "Seattle, WA",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0007": {
+    "id": "shp-0007",
+    "orderId": "ord-0008",
+    "customerId": "cust-004",
+    "carrier": "Aisle Express",
+    "trackingNumber": "9400100055433",
+    "status": "delivered",
+    "fromWarehouse": "nj-1",
+    "eta": 1790136000,
+    "deliveredAt": 1790136000,
+    "events": [
+      {
+        "at": 1789844400,
+        "status": "label_created",
+        "location": "Newark, NJ",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1789909200,
+        "status": "in_transit",
+        "location": "Newark, NJ",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1789995600,
+        "status": "in_transit",
+        "location": "Seattle, WA",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1790110800,
+        "status": "out_for_delivery",
+        "location": "Seattle, WA",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1790136000,
+        "status": "delivered",
+        "location": "Seattle, WA",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0008": {
+    "id": "shp-0008",
+    "orderId": "ord-0009",
+    "customerId": "cust-004",
+    "carrier": "SwiftShip",
+    "trackingNumber": "9400100063352",
+    "status": "delivered",
+    "fromWarehouse": "aus-1",
+    "eta": 1787954400,
+    "deliveredAt": 1787954400,
+    "events": [
+      {
+        "at": 1787662800,
+        "status": "label_created",
+        "location": "Austin, TX",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1787727600,
+        "status": "in_transit",
+        "location": "Austin, TX",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1787814000,
+        "status": "in_transit",
+        "location": "Seattle, WA",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1787929200,
+        "status": "out_for_delivery",
+        "location": "Seattle, WA",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1787954400,
+        "status": "delivered",
+        "location": "Seattle, WA",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0009": {
+    "id": "shp-0009",
+    "orderId": "ord-0011",
+    "customerId": "cust-006",
+    "carrier": "SwiftShip",
+    "trackingNumber": "9400100071271",
+    "status": "delivered",
+    "fromWarehouse": "aus-1",
+    "eta": 1786075200,
+    "deliveredAt": 1786075200,
+    "events": [
+      {
+        "at": 1785783600,
+        "status": "label_created",
+        "location": "Austin, TX",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1785848400,
+        "status": "in_transit",
+        "location": "Austin, TX",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1785934800,
+        "status": "in_transit",
+        "location": "Chicago, IL",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1786050000,
+        "status": "out_for_delivery",
+        "location": "Chicago, IL",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1786075200,
+        "status": "delivered",
+        "location": "Chicago, IL",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0010": {
+    "id": "shp-0010",
+    "orderId": "ord-0012",
+    "customerId": "cust-007",
+    "carrier": "Aisle Express",
+    "trackingNumber": "9400100079190",
+    "status": "delivered",
+    "fromWarehouse": "aus-1",
+    "eta": 1790928000,
+    "deliveredAt": 1790928000,
+    "events": [
+      {
+        "at": 1790636400,
+        "status": "label_created",
+        "location": "Austin, TX",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1790701200,
+        "status": "in_transit",
+        "location": "Austin, TX",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1790787600,
+        "status": "in_transit",
+        "location": "Denver, CO",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1790902800,
+        "status": "out_for_delivery",
+        "location": "Denver, CO",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1790928000,
+        "status": "delivered",
+        "location": "Denver, CO",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0011": {
+    "id": "shp-0011",
+    "orderId": "ord-0013",
+    "customerId": "cust-007",
+    "carrier": "SwiftShip",
+    "trackingNumber": "9400100087109",
+    "status": "delivered",
+    "fromWarehouse": "nj-1",
+    "eta": 1792782000,
+    "deliveredAt": 1792782000,
+    "events": [
+      {
+        "at": 1792490400,
+        "status": "label_created",
+        "location": "Newark, NJ",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1792555200,
+        "status": "in_transit",
+        "location": "Newark, NJ",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1792641600,
+        "status": "in_transit",
+        "location": "Denver, CO",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1792756800,
+        "status": "out_for_delivery",
+        "location": "Denver, CO",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1792782000,
+        "status": "delivered",
+        "location": "Denver, CO",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0012": {
+    "id": "shp-0012",
+    "orderId": "ord-0014",
+    "customerId": "cust-007",
+    "carrier": "Aisle Express",
+    "trackingNumber": "9400100095028",
+    "status": "delivered",
+    "fromWarehouse": "nv-1",
+    "eta": 1786201200,
+    "deliveredAt": 1786201200,
+    "events": [
+      {
+        "at": 1785909600,
+        "status": "label_created",
+        "location": "Reno, NV",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1785974400,
+        "status": "in_transit",
+        "location": "Reno, NV",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1786060800,
+        "status": "in_transit",
+        "location": "Denver, CO",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1786176000,
+        "status": "out_for_delivery",
+        "location": "Denver, CO",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1786201200,
+        "status": "delivered",
+        "location": "Denver, CO",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0013": {
+    "id": "shp-0013",
+    "orderId": "ord-0015",
+    "customerId": "cust-008",
+    "carrier": "SwiftShip",
+    "trackingNumber": "9400100102947",
+    "status": "delivered",
+    "fromWarehouse": "aus-1",
+    "eta": 1790899200,
+    "deliveredAt": 1790899200,
+    "events": [
+      {
+        "at": 1790607600,
+        "status": "label_created",
+        "location": "Austin, TX",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1790672400,
+        "status": "in_transit",
+        "location": "Austin, TX",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1790758800,
+        "status": "in_transit",
+        "location": "Boston, MA",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1790874000,
+        "status": "out_for_delivery",
+        "location": "Boston, MA",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1790899200,
+        "status": "delivered",
+        "location": "Boston, MA",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0014": {
+    "id": "shp-0014",
+    "orderId": "ord-0016",
+    "customerId": "cust-009",
+    "carrier": "Aisle Express",
+    "trackingNumber": "9400100110866",
+    "status": "delivered",
+    "fromWarehouse": "aus-1",
+    "eta": 1787284800,
+    "deliveredAt": 1787284800,
+    "events": [
+      {
+        "at": 1786993200,
+        "status": "label_created",
+        "location": "Austin, TX",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1787058000,
+        "status": "in_transit",
+        "location": "Austin, TX",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1787144400,
+        "status": "in_transit",
+        "location": "Miami, FL",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1787259600,
+        "status": "out_for_delivery",
+        "location": "Miami, FL",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1787284800,
+        "status": "delivered",
+        "location": "Miami, FL",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0015": {
+    "id": "shp-0015",
+    "orderId": "ord-0018",
+    "customerId": "cust-011",
+    "carrier": "SwiftShip",
+    "trackingNumber": "9400100118785",
+    "status": "delivered",
+    "fromWarehouse": "aus-1",
+    "eta": 1787194800,
+    "deliveredAt": 1787194800,
+    "events": [
+      {
+        "at": 1786903200,
+        "status": "label_created",
+        "location": "Austin, TX",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1786968000,
+        "status": "in_transit",
+        "location": "Austin, TX",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1787054400,
+        "status": "in_transit",
+        "location": "Kansas City, MO",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1787169600,
+        "status": "out_for_delivery",
+        "location": "Kansas City, MO",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1787194800,
+        "status": "delivered",
+        "location": "Kansas City, MO",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  },
+  "shop:shipment:shp-0016": {
+    "id": "shp-0016",
+    "orderId": "ord-0019",
+    "customerId": "cust-012",
+    "carrier": "SwiftShip",
+    "trackingNumber": "9400100126704",
+    "status": "delivered",
+    "fromWarehouse": "nj-1",
+    "eta": 1787302800,
+    "deliveredAt": 1787302800,
+    "events": [
+      {
+        "at": 1787011200,
+        "status": "label_created",
+        "location": "Newark, NJ",
+        "note": "Label created, parcel packed"
+      },
+      {
+        "at": 1787076000,
+        "status": "in_transit",
+        "location": "Newark, NJ",
+        "note": "Departed fulfilment centre"
+      },
+      {
+        "at": 1787162400,
+        "status": "in_transit",
+        "location": "Atlanta, GA",
+        "note": "Arrived at regional hub"
+      },
+      {
+        "at": 1787277600,
+        "status": "out_for_delivery",
+        "location": "Atlanta, GA",
+        "note": "Out for delivery"
+      },
+      {
+        "at": 1787302800,
+        "status": "delivered",
+        "location": "Atlanta, GA",
+        "note": "Delivered, left at front door"
+      }
+    ]
+  }
+}

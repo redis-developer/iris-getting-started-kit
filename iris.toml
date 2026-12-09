@@ -1,0 +1,4 @@
+# The iris CLI profile for Redis Cloud. It holds no secret: the two Redis Cloud
+# keys stay in .env.cloud, and the CLI refuses keys written in this file.
+[profiles.cloud]
+kind = "cloud"

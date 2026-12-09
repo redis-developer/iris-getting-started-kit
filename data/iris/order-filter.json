@@ -1,0 +1,5 @@
+{
+  "tag_conditions": [{ "field": "customerId", "value": "cust-001" }],
+  "sort_by": "placedAt",
+  "limit": 3
+}

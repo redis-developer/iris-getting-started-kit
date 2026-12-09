@@ -1,0 +1,15 @@
+{
+  "entryKey": "payment-methods",
+  "question": "What payment methods do you accept?",
+  "answer": "We accept Visa, Mastercard, American Express, Apple Pay and Google Pay. Payment is taken when the order ships. We never ask for your full card number in chat; if the assistant hears one it is not kept.",
+  "intents": [
+    "how can I pay",
+    "do you take Apple Pay",
+    "payment options",
+    "when is my card charged"
+  ],
+  "attributes": {
+    "audience": "shopper",
+    "topic": "payment"
+  }
+}

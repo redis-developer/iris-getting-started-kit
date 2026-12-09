@@ -1,0 +1,15 @@
+{
+  "entryKey": "delivery-times",
+  "question": "How long does delivery take and is shipping free?",
+  "answer": "Standard delivery takes 3 to 5 business days from the day your order ships. Shipping is free on orders of 50 dollars or more; otherwise it is 4.99. Orders placed before 2 pm local time usually ship the same day. You can track every parcel from the Orders tab.",
+  "intents": [
+    "how long does shipping take",
+    "is delivery free",
+    "shipping cost",
+    "when will my order ship"
+  ],
+  "attributes": {
+    "audience": "shopper",
+    "topic": "delivery"
+  }
+}

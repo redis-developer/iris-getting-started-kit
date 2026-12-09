@@ -1,0 +1,15 @@
+{
+  "entryKey": "returns-policy",
+  "question": "What is your return policy?",
+  "answer": "You can return most items within 30 days of delivery for a full refund to the original payment method. Items should be unworn, with tags attached. Start a return from your Orders tab or ask the assistant to start one; we email a prepaid label and refund within 5 business days of receiving the item.",
+  "intents": [
+    "can I return something",
+    "how long do I have to return",
+    "return window",
+    "returns"
+  ],
+  "attributes": {
+    "audience": "shopper",
+    "topic": "returns"
+  }
+}

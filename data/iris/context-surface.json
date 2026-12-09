@@ -1,0 +1,515 @@
+{
+  "title": "Shop records",
+  "description": "Products, customers, orders, order lines and shipments of an online clothing shop",
+  "entities": [
+    {
+      "name": "Product",
+      "description": "A catalogue product with its facets, price, rating and stock.",
+      "redis_key_template": "shop:product:{productId}",
+      "fields": [
+        {
+          "name": "productId",
+          "type": "int",
+          "description": "Product id",
+          "is_key_component": true,
+          "redis_indices": []
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "description": "Product name",
+          "redis_indices": [
+            {
+              "type": "text",
+              "weight": 5
+            }
+          ]
+        },
+        {
+          "name": "brand",
+          "type": "str",
+          "description": "Brand",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "gender",
+          "type": "str",
+          "description": "Men, Women, Boys, Girls or Unisex",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "masterCategory",
+          "type": "str",
+          "description": "Top-level category such as Apparel, Footwear, Accessories",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "subCategory",
+          "type": "str",
+          "description": "Category such as Shoes, Topwear, Watches, Bags",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "colors",
+          "type": "list[str]",
+          "description": "Colours",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "usage",
+          "type": "str",
+          "description": "Casual, Sports, Formal, Ethnic",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "season",
+          "type": "str",
+          "description": "Season",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "price",
+          "type": "float",
+          "description": "Price in USD",
+          "redis_indices": [
+            {
+              "type": "numeric",
+              "sortable": true
+            }
+          ]
+        },
+        {
+          "name": "rating",
+          "type": "float",
+          "description": "Average rating 3.0 to 5.0",
+          "redis_indices": [
+            {
+              "type": "numeric",
+              "sortable": true
+            }
+          ]
+        },
+        {
+          "name": "stockQty",
+          "type": "int",
+          "description": "Units in stock across warehouses",
+          "redis_indices": [
+            {
+              "type": "numeric",
+              "sortable": true
+            }
+          ]
+        },
+        {
+          "name": "description",
+          "type": "str",
+          "description": "Cleaned description",
+          "redis_indices": [
+            {
+              "type": "text",
+              "weight": 1
+            }
+          ]
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "name": "Customer",
+      "description": "A shopper account.",
+      "redis_key_template": "shop:customer:{id}",
+      "fields": [
+        {
+          "name": "id",
+          "type": "str",
+          "description": "Customer id",
+          "is_key_component": true,
+          "redis_indices": []
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "description": "Login email",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "description": "Full name",
+          "redis_indices": [
+            {
+              "type": "text",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "name": "homeCity",
+          "type": "str",
+          "description": "Home city and state",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        }
+      ],
+      "relationships": []
+    },
+    {
+      "name": "Order",
+      "description": "A placed order.",
+      "redis_key_template": "shop:order:{id}",
+      "fields": [
+        {
+          "name": "id",
+          "type": "str",
+          "description": "Order id",
+          "is_key_component": true,
+          "redis_indices": []
+        },
+        {
+          "name": "orderNumber",
+          "type": "str",
+          "description": "Human order number such as AIS-100003",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "customerId",
+          "type": "str",
+          "description": "Owning customer id",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "type": "str",
+          "description": "Order status",
+          "allowed_values": [
+            "processing",
+            "shipped",
+            "delivered",
+            "cancelled"
+          ],
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "itemCount",
+          "type": "int",
+          "description": "Units ordered",
+          "redis_indices": [
+            {
+              "type": "numeric",
+              "sortable": true
+            }
+          ]
+        },
+        {
+          "name": "total",
+          "type": "float",
+          "description": "Total charged in USD",
+          "redis_indices": [
+            {
+              "type": "numeric",
+              "sortable": true
+            }
+          ]
+        },
+        {
+          "name": "placedAt",
+          "type": "int",
+          "description": "Epoch seconds when the order was placed",
+          "redis_indices": [
+            {
+              "type": "numeric",
+              "sortable": true
+            }
+          ]
+        },
+        {
+          "name": "shippingAddress",
+          "type": "object",
+          "description": "Delivery address",
+          "redis_indices": []
+        }
+      ],
+      "relationships": [
+        {
+          "name": "customer",
+          "target": "Customer",
+          "description": "The shopper who placed the order",
+          "source_field": "customerId"
+        }
+      ]
+    },
+    {
+      "name": "OrderItem",
+      "description": "One line of an order.",
+      "redis_key_template": "shop:orderitem:{id}",
+      "fields": [
+        {
+          "name": "id",
+          "type": "str",
+          "description": "Order item id",
+          "is_key_component": true,
+          "redis_indices": []
+        },
+        {
+          "name": "orderId",
+          "type": "str",
+          "description": "Order id",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "customerId",
+          "type": "str",
+          "description": "Owning customer id",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "productId",
+          "type": "int",
+          "description": "Product id",
+          "redis_indices": [
+            {
+              "type": "numeric",
+              "sortable": false
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "description": "Product name at purchase",
+          "redis_indices": [
+            {
+              "type": "text",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "name": "brand",
+          "type": "str",
+          "description": "Brand",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "unitPrice",
+          "type": "float",
+          "description": "Unit price in USD",
+          "redis_indices": [
+            {
+              "type": "numeric",
+              "sortable": true
+            }
+          ]
+        },
+        {
+          "name": "quantity",
+          "type": "int",
+          "description": "Units",
+          "redis_indices": [
+            {
+              "type": "numeric",
+              "sortable": false
+            }
+          ]
+        },
+        {
+          "name": "lineTotal",
+          "type": "float",
+          "description": "Line total in USD",
+          "redis_indices": [
+            {
+              "type": "numeric",
+              "sortable": true
+            }
+          ]
+        }
+      ],
+      "relationships": [
+        {
+          "name": "order",
+          "target": "Order",
+          "description": "The order this line belongs to",
+          "source_field": "orderId"
+        },
+        {
+          "name": "product",
+          "target": "Product",
+          "description": "The product ordered",
+          "source_field": "productId"
+        }
+      ]
+    },
+    {
+      "name": "Shipment",
+      "description": "A parcel for an order with its carrier scans.",
+      "redis_key_template": "shop:shipment:{id}",
+      "fields": [
+        {
+          "name": "id",
+          "type": "str",
+          "description": "Shipment id",
+          "is_key_component": true,
+          "redis_indices": []
+        },
+        {
+          "name": "orderId",
+          "type": "str",
+          "description": "Order id",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "customerId",
+          "type": "str",
+          "description": "Owning customer id",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "carrier",
+          "type": "str",
+          "description": "Carrier name",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "trackingNumber",
+          "type": "str",
+          "description": "Carrier tracking number",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "status",
+          "type": "str",
+          "description": "Shipment status",
+          "allowed_values": [
+            "label_created",
+            "in_transit",
+            "out_for_delivery",
+            "delivered",
+            "delayed"
+          ],
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "fromWarehouse",
+          "type": "str",
+          "description": "Warehouse code the parcel left from",
+          "redis_indices": [
+            {
+              "type": "tag"
+            }
+          ]
+        },
+        {
+          "name": "eta",
+          "type": "int",
+          "description": "Epoch seconds of the current delivery estimate",
+          "redis_indices": [
+            {
+              "type": "numeric",
+              "sortable": true
+            }
+          ]
+        },
+        {
+          "name": "deliveredAt",
+          "type": "int",
+          "description": "Epoch seconds of delivery, null until delivered",
+          "redis_indices": []
+        },
+        {
+          "name": "events",
+          "type": "object",
+          "description": "Scan events: at, status, location, note; newest last",
+          "redis_indices": []
+        }
+      ],
+      "relationships": [
+        {
+          "name": "order",
+          "target": "Order",
+          "description": "The order being shipped",
+          "source_field": "orderId"
+        }
+      ]
+    }
+  ],
+  "entity_count": 5
+}

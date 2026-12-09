@@ -1,0 +1,14 @@
+{
+  "entryKey": "refund-timing",
+  "question": "When will I get my refund?",
+  "answer": "Refunds are issued within 5 business days of the returned item reaching our warehouse. Your bank may take a further 3 to 5 business days to show it. You can see the return status, including \"received\" and \"refunded\", in your Orders tab.",
+  "intents": [
+    "how long do refunds take",
+    "where is my refund",
+    "refund not received"
+  ],
+  "attributes": {
+    "audience": "shopper",
+    "topic": "returns"
+  }
+}

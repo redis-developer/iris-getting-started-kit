@@ -1,0 +1,14 @@
+{
+  "entryKey": "exchanges",
+  "question": "Can I exchange an item for a different size or colour?",
+  "answer": "Yes. Within 30 days of delivery you can exchange for another size or colour of the same product at no charge. Start a return for the item you have and order the one you want; we ship the replacement as soon as the return is scanned by the carrier.",
+  "intents": [
+    "exchange for a different size",
+    "swap for another colour",
+    "wrong size exchange"
+  ],
+  "attributes": {
+    "audience": "shopper",
+    "topic": "returns"
+  }
+}

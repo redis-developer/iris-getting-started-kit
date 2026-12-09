@@ -1,0 +1,91 @@
+{
+  "intents": [
+    {
+      "name": "search_products",
+      "description": "The shopper wants to find products by words: a type, a brand, a colour, a price range, an occasion.",
+      "target": {
+        "type": "tool",
+        "ref": "search_products"
+      },
+      "examples": [
+        "good watches for men around 80 dollars",
+        "nice shirts for the office under 50",
+        "any decent sandals for women",
+        "show me running shoes for men under 80 dollars",
+        "I'm looking for a navy casual shirt",
+        "find women's handbags",
+        "do you have black formal shoes",
+        "search for Stridewell t-shirts",
+        "I need a watch with a leather strap",
+        "any summer dresses in blue",
+        "what kurtas do you have",
+        "show backpacks with a laptop sleeve",
+        "cheap sports shoes please"
+      ]
+    },
+    {
+      "name": "order_status",
+      "description": "The shopper asks where an order or parcel is, when it arrives, or what happened to it.",
+      "target": {
+        "type": "tool",
+        "ref": "order_status"
+      },
+      "examples": [
+        "where is my order",
+        "track my package",
+        "has my parcel shipped yet",
+        "when will my delivery arrive",
+        "what's the status of my last order",
+        "is my order delayed",
+        "show me my orders",
+        "did my shoes get delivered",
+        "my order hasn't arrived"
+      ]
+    },
+    {
+      "name": "returns_policy",
+      "description": "Questions about returns, exchanges, refunds and the shop's policies (delivery times, sizes, price match, payment).",
+      "target": {
+        "type": "tool",
+        "ref": "shop_policy"
+      },
+      "examples": [
+        "can I return them if they don't fit",
+        "what is your return policy",
+        "how long do I have to return something",
+        "how do refunds work",
+        "can I exchange for a different size",
+        "how long does delivery take",
+        "do you price match",
+        "what payment methods do you accept",
+        "how do I start a return",
+        "is shipping free",
+        "what's the refund policy",
+        "refund policy",
+        "what is your policy on refunds",
+        "tell me the policy details",
+        "when do I get my money back",
+        "can I cancel my order after placing it"
+      ]
+    },
+    {
+      "name": "off_topic",
+      "description": "Anything unrelated to shopping at Aisle: weather, news, jokes, coding, general trivia. Answered with a polite redirect.",
+      "target": {
+        "type": "handler",
+        "ref": "off_topic"
+      },
+      "minScore": 0.72,
+      "examples": [
+        "what's the weather in Las Vegas",
+        "tell me a joke",
+        "who won the game last night",
+        "write me a poem about cats",
+        "what is the capital of France",
+        "how do I fix my python code",
+        "what do you think about the election",
+        "what time is it in Tokyo"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "entryKey": "cancel-order",
+  "question": "Can I cancel or change an order after placing it?",
+  "answer": "You can cancel or change an order while it is still processing, usually within an hour of placing it, from the Orders tab. Once it has shipped it cannot be changed, but you can return it under the 30-day policy as soon as it arrives.",
+  "intents": [
+    "cancel my order",
+    "change my order",
+    "edit order after checkout",
+    "wrong address on order"
+  ],
+  "attributes": {
+    "audience": "shopper",
+    "topic": "orders"
+  }
+}

@@ -4,7 +4,7 @@
   "entities": [
     {
       "name": "Product",
-      "description": "A catalogue product with its facets, price, rating and stock.",
+      "description": "A catalog product with its facets, price, rating and stock.",
       "redis_key_template": "shop:product:{productId}",
       "fields": [
         {
@@ -68,7 +68,7 @@
         {
           "name": "colors",
           "type": "list[str]",
-          "description": "Colours",
+          "description": "Colors",
           "redis_indices": [
             {
               "type": "tag"

@@ -13,6 +13,7 @@ The tutorials are written in this repository, next to the files they use, and pu
 | Getting Started with Redis Iris                 | `tutorials/getting-started-with-redis-iris/content.md`                 |
 | Getting Started with Redis Iris Intent Router   | `tutorials/getting-started-with-redis-iris-intent-router/content.md`   |
 | Getting Started with Redis Iris Agent Playbooks | `tutorials/getting-started-with-redis-iris-agent-playbooks/content.md` |
+| Getting Started with Redis Iris Context Gateway | `tutorials/getting-started-with-redis-iris-context-gateway/content.md` |
 
 ## What's in the kit
 

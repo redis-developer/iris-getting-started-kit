@@ -2363,7 +2363,7 @@
   },
   "shop:order:ord-0001": {
     "id": "ord-0001",
-    "orderNumber": "AIS-100001",
+    "orderNumber": "SHOP-100001",
     "customerId": "cust-001",
     "status": "delivered",
     "itemCount": 2,
@@ -2382,7 +2382,7 @@
   },
   "shop:order:ord-0002": {
     "id": "ord-0002",
-    "orderNumber": "AIS-100002",
+    "orderNumber": "SHOP-100002",
     "customerId": "cust-001",
     "status": "delivered",
     "itemCount": 1,
@@ -2401,7 +2401,7 @@
   },
   "shop:order:ord-0003": {
     "id": "ord-0003",
-    "orderNumber": "AIS-100003",
+    "orderNumber": "SHOP-100003",
     "customerId": "cust-001",
     "status": "shipped",
     "itemCount": 3,
@@ -2420,7 +2420,7 @@
   },
   "shop:order:ord-0004": {
     "id": "ord-0004",
-    "orderNumber": "AIS-100004",
+    "orderNumber": "SHOP-100004",
     "customerId": "cust-001",
     "status": "processing",
     "itemCount": 1,
@@ -2439,7 +2439,7 @@
   },
   "shop:order:ord-0005": {
     "id": "ord-0005",
-    "orderNumber": "AIS-100005",
+    "orderNumber": "SHOP-100005",
     "customerId": "cust-002",
     "status": "delivered",
     "itemCount": 2,
@@ -2458,7 +2458,7 @@
   },
   "shop:order:ord-0006": {
     "id": "ord-0006",
-    "orderNumber": "AIS-100006",
+    "orderNumber": "SHOP-100006",
     "customerId": "cust-003",
     "status": "delivered",
     "itemCount": 2,
@@ -2477,7 +2477,7 @@
   },
   "shop:order:ord-0007": {
     "id": "ord-0007",
-    "orderNumber": "AIS-100007",
+    "orderNumber": "SHOP-100007",
     "customerId": "cust-004",
     "status": "delivered",
     "itemCount": 1,
@@ -2496,7 +2496,7 @@
   },
   "shop:order:ord-0008": {
     "id": "ord-0008",
-    "orderNumber": "AIS-100008",
+    "orderNumber": "SHOP-100008",
     "customerId": "cust-004",
     "status": "delivered",
     "itemCount": 3,
@@ -2515,7 +2515,7 @@
   },
   "shop:order:ord-0009": {
     "id": "ord-0009",
-    "orderNumber": "AIS-100009",
+    "orderNumber": "SHOP-100009",
     "customerId": "cust-004",
     "status": "delivered",
     "itemCount": 2,
@@ -2534,7 +2534,7 @@
   },
   "shop:order:ord-0010": {
     "id": "ord-0010",
-    "orderNumber": "AIS-100010",
+    "orderNumber": "SHOP-100010",
     "customerId": "cust-005",
     "status": "cancelled",
     "itemCount": 4,
@@ -2553,7 +2553,7 @@
   },
   "shop:order:ord-0011": {
     "id": "ord-0011",
-    "orderNumber": "AIS-100011",
+    "orderNumber": "SHOP-100011",
     "customerId": "cust-006",
     "status": "delivered",
     "itemCount": 3,
@@ -2572,7 +2572,7 @@
   },
   "shop:order:ord-0012": {
     "id": "ord-0012",
-    "orderNumber": "AIS-100012",
+    "orderNumber": "SHOP-100012",
     "customerId": "cust-007",
     "status": "delivered",
     "itemCount": 4,
@@ -2591,7 +2591,7 @@
   },
   "shop:order:ord-0013": {
     "id": "ord-0013",
-    "orderNumber": "AIS-100013",
+    "orderNumber": "SHOP-100013",
     "customerId": "cust-007",
     "status": "delivered",
     "itemCount": 3,
@@ -2610,7 +2610,7 @@
   },
   "shop:order:ord-0014": {
     "id": "ord-0014",
-    "orderNumber": "AIS-100014",
+    "orderNumber": "SHOP-100014",
     "customerId": "cust-007",
     "status": "delivered",
     "itemCount": 2,
@@ -2629,7 +2629,7 @@
   },
   "shop:order:ord-0015": {
     "id": "ord-0015",
-    "orderNumber": "AIS-100015",
+    "orderNumber": "SHOP-100015",
     "customerId": "cust-008",
     "status": "delivered",
     "itemCount": 3,
@@ -2648,7 +2648,7 @@
   },
   "shop:order:ord-0016": {
     "id": "ord-0016",
-    "orderNumber": "AIS-100016",
+    "orderNumber": "SHOP-100016",
     "customerId": "cust-009",
     "status": "delivered",
     "itemCount": 3,
@@ -2667,7 +2667,7 @@
   },
   "shop:order:ord-0017": {
     "id": "ord-0017",
-    "orderNumber": "AIS-100017",
+    "orderNumber": "SHOP-100017",
     "customerId": "cust-010",
     "status": "cancelled",
     "itemCount": 4,
@@ -2686,7 +2686,7 @@
   },
   "shop:order:ord-0018": {
     "id": "ord-0018",
-    "orderNumber": "AIS-100018",
+    "orderNumber": "SHOP-100018",
     "customerId": "cust-011",
     "status": "delivered",
     "itemCount": 4,
@@ -2705,7 +2705,7 @@
   },
   "shop:order:ord-0019": {
     "id": "ord-0019",
-    "orderNumber": "AIS-100019",
+    "orderNumber": "SHOP-100019",
     "customerId": "cust-012",
     "status": "delivered",
     "itemCount": 2,
@@ -2724,7 +2724,7 @@
   },
   "shop:order:ord-0020": {
     "id": "ord-0020",
-    "orderNumber": "AIS-100020",
+    "orderNumber": "SHOP-100020",
     "customerId": "cust-012",
     "status": "processing",
     "itemCount": 2,

@@ -93,7 +93,7 @@ An order looks like this:
 ```json
 {
     "id": "ord-0003",
-    "orderNumber": "AIS-100003",
+    "orderNumber": "SHOP-100003",
     "customerId": "cust-001",
     "status": "shipped",
     "itemCount": 3,
@@ -748,7 +748,7 @@ request: where is my order
    target: tool order_status
 
 2. Context Gateway:
-  Order AIS-100004 is processing (1 item(s), 9.98 USD). No parcel has been created for it yet.
+  Order SHOP-100004 is processing (1 item(s), 9.98 USD). No parcel has been created for it yet.
 ```
 
 The script then prints the same memories as before.

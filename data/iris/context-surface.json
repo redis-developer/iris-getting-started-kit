@@ -203,7 +203,7 @@
         {
           "name": "orderNumber",
           "type": "str",
-          "description": "Human order number such as AIS-100003",
+          "description": "Human order number such as SHOP-100003",
           "redis_indices": [
             {
               "type": "tag"

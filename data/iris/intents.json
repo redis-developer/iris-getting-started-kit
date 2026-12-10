@@ -70,7 +70,7 @@
     },
     {
       "name": "off_topic",
-      "description": "Anything unrelated to shopping at Aisle: weather, news, jokes, coding, general trivia. Answered with a polite redirect.",
+      "description": "Anything unrelated to shopping: weather, news, jokes, coding, general trivia. Answered with a polite redirect.",
       "target": {
         "type": "handler",
         "ref": "off_topic"

@@ -496,13 +496,13 @@ Agent Memory keeps the conversation as a session, and extracts long-term memorie
 
 You've created the services and loaded their data. The checks in this section confirm two things for each service: your app can reach it with the key in `.env`, and it returns the sample data. They are connection tests, not a tour of the capability. To learn what a capability can do and how to use it in your app, follow its tutorial in [The getting-started tutorials](#the-getting-started-tutorials).
 
-Load `.env` into your shell, so the `iris` CLI reads each service's endpoint, ID, and key:
+Each check has a CLI variant and a Python variant that test the same thing, so run either one. Load `.env` into your shell, so the `iris` CLI and the Python snippets read each service's endpoint, ID, and key. Save each Python snippet to a file in the kit's top folder before you run it:
 
 ```bash
 set -a; source .env; set +a
 ```
 
-### Test Intent Router
+### Test Intent Router (CLI)
 
 Check that the Router is ready:
 
@@ -529,9 +529,30 @@ SCORE  INTENT        TARGET             EXAMPLE
 1.00   order_status  tool:order_status  where is my order
 ```
 
-The Router matched the request to the `order_status` intent and returned its target, so the intents are loaded. The score is 1.00 because the request is one of the intent's examples. [Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/) shows how the Router matches requests that use other words.
+The Router matched the request to the `order_status` intent and returned its target, so the intents are loaded. The score is 1.00 because the request is one of the intent's examples.
 
-### Test Agent Playbooks
+### Test Intent Router (Python)
+
+The SDK makes the same two calls. `health().ok` is `True` when every check passes, and `match` returns the best intent with its target:
+
+```python
+from redis_iris.intent_router import IntentRouter
+
+router = IntentRouter.from_env()
+print(router.health().ok)
+
+best = router.match("where is my order").best
+print(best.name, round(best.score, 2), best.target.type, best.target.ref)
+```
+
+```text
+True
+order_status 1.0 tool order_status
+```
+
+[Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/) shows how the Router matches requests that use other words.
+
+### Test Agent Playbooks (CLI)
 
 Check that the playbook is ready:
 
@@ -559,9 +580,30 @@ ENTRY KEY      TYPE  VERSION  SCORE   PREVIEW                     CLASS
 refund-timing  FAQ   1        0.8255  When will I get my refund?  discovered
 ```
 
-The playbook found the published FAQ about refunds by the meaning of the question, so the FAQs are loaded and published. [Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/) shows how an agent uses the answer.
+The playbook found the published FAQ about refunds by the meaning of the question, so the FAQs are loaded and published.
 
-### Test Context Gateway
+### Test Agent Playbooks (Python)
+
+The SDK reads the playbook's status and asks the same question. `best_faq` is the best published FAQ for the request:
+
+```python
+from redis_iris.agent_playbooks import AgentPlaybooks
+
+playbooks = AgentPlaybooks.from_env()
+print(playbooks.client.get_playbook_health().status.value)
+
+faq = playbooks.discover("how long until I get my money back").best_faq
+print(faq.entry_key, faq.version, round(faq.score, 2))
+```
+
+```text
+READY
+refund-timing 1 0.83
+```
+
+[Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/) shows how an agent uses the answer, and how it finds and loads the skill.
+
+### Test Context Gateway (CLI)
 
 List the tools that the Gateway shows an agent:
 
@@ -581,9 +623,32 @@ The Gateway answers, and it shows the agent two tools: `search_tools` finds the 
 iris context-gateway tools call shop__get_shipment_by_id --arg id=shp-0001
 ```
 
-The result is the shipment's record as JSON, with its carrier, its tracking number, and every carrier scan from the label to the delivery. The record came from your database, so the Gateway reads the shop's records. [Getting started with Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/) explains the generated tools and how an agent finds them.
+The result is the shipment's record as JSON, with its carrier, its tracking number, and every carrier scan from the label to the delivery. The record came from your database, so the Gateway reads the shop's records.
 
-### Test Agent Memory
+### Test Context Gateway (Python)
+
+The SDK lists the same two tools and calls the same generated tool. The result's `text` is the shipment's record as JSON:
+
+```python
+import json
+
+from redis_iris.context_gateway import ContextGateway
+
+gateway = ContextGateway.from_env()
+print([tool.name for tool in gateway.tools()])
+
+shipment = json.loads(gateway.call("shop__get_shipment_by_id", {"id": "shp-0001"}).text)
+print(shipment["id"], shipment["status"], len(shipment["events"]), "scans")
+```
+
+```text
+['search_tools', 'run_tool']
+shp-0001 delivered 5 scans
+```
+
+[Getting started with Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/) explains the generated tools and how an agent finds them.
+
+### Test Agent Memory (CLI)
 
 Check that the service is healthy:
 
@@ -600,22 +665,48 @@ source_link: HEALTHY
 store_db: HEALTHY
 ```
 
-Then ask what the shop knows about Maya. The script asks every 10 seconds until the service has extracted memories from the conversation you saved, which takes about a minute:
+Then ask what the shop knows about Maya. After you save a conversation, the service extracts its memories in the background, which takes about a minute, so run the command again if it returns no rows:
 
 ```bash
-python scripts/try_memory.py recall
+iris agent-memory memories search "What shoe size and colors does the shopper prefer?" --owner cust-001
 ```
 
 ```text
-question: What shoe size and colors does the shopper prefer?
+ID                                SCOPE     TOPICS  TEXT
+4dfb7f6c89074f05bc15f8341897f86d  cust-001          User prefers neutral-colored running shoes, especially gray and navy.
+328125d0dd3948818456d14b8e1eaab9  cust-001          Assistant noted on December 10, 2026 that running shoes in size 8 and in gray or navy would be shown first.
+906318af3f194faf9c84cf9f0e5e101e  cust-001          User wears size 8 running shoes.
+05d424004cbd4d22ac4020466cff913e  cust-001          User does not want leather products suggested.
+09f3a90633e84b4eb44759916f3d89fc  cust-001          User wants all orders shipped to User's Austin address.
+```
+
+The memories come from the saved conversation, so the service stores sessions and extracts long-term memories. A model writes the memories, so your wording can differ.
+
+### Test Agent Memory (Python)
+
+The SDK reads the service's status, and `recall` returns the memories that fit a question for one customer:
+
+```python
+from redis_iris.agent_memory import AgentMemory
+
+memory = AgentMemory.from_env()
+print(memory.health().status)
+
+known = memory.recall("What shoe size and colors does the shopper prefer?", owner="cust-001")
+print(known.as_prompt())
+```
+
+```text
+HEALTHY
 What we know:
 - (cust-001) User prefers neutral-colored running shoes, especially gray and navy.
+- (cust-001) Assistant noted on December 10, 2026 that running shoes in size 8 and in gray or navy would be shown first.
 - (cust-001) User wears size 8 running shoes.
 - (cust-001) User does not want leather products suggested.
 - (cust-001) User wants all orders shipped to User's Austin address.
 ```
 
-The memories come from the saved conversation, so the service stores sessions and extracts long-term memories. A model writes the memories, so your wording can differ. [Getting started with Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/) explains what the service extracts and how your app recalls it.
+`as_prompt` formats the memories as a block your app can put in the model's prompt. The kit's `python scripts/try_memory.py recall` makes the same call and repeats it every 10 seconds until the service has extracted the memories. [Getting started with Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/) explains what the service extracts and how your app recalls it.
 
 ### Send a request through the services
 
@@ -637,11 +728,11 @@ request: how long do refunds take
 
 3. Agent Memory:
   What we know:
-  - (cust-001) User wants purchases to always ship to User's Austin address.
-  - (cust-001) User is looking for running shoes as of December 8, 2026.
+  - (cust-001) Assistant noted on December 10, 2026 that running shoes in size 8 and in gray or navy would be shown first.
+  - (cust-001) User wants all orders shipped to User's Austin address.
   - (cust-001) User does not want leather products suggested.
-  - (cust-001) User wears running shoes in size 8.
-  - (cust-001) User prefers neutral running-shoe colors, especially gray and navy.
+  - (cust-001) User wears size 8 running shoes.
+  - (cust-001) User prefers neutral-colored running shoes, especially gray and navy.
 ```
 
 A request about an order takes the other branch, to Context Gateway:

@@ -71,6 +71,17 @@ def shop_policy(playbooks, request: str) -> str:
     return f"{faq.faq.answer}\n  (FAQ {faq.entry_key}, version {faq.version}, score {faq.score:.2f})"
 
 
+def recall_memories(memory, request: str):
+    import httpx
+
+    for attempt in range(3):  # the first connection to a service can time out
+        try:
+            return memory.recall(request, owner=CUSTOMER_ID)
+        except httpx.TimeoutException:
+            if attempt == 2:
+                raise
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit(__doc__)
@@ -103,7 +114,7 @@ def main() -> None:
         print("2. Your app: this request is not about shopping, so it answers with a polite redirect.\n")
         return
 
-    known = AgentMemory.from_env().recall(request, owner=CUSTOMER_ID)
+    known = recall_memories(AgentMemory.from_env(), request)
     print("3. Agent Memory:")
     text = known.as_prompt() if known else "No memories for this customer yet. Run: python scripts/try_memory.py save"
     print("\n".join(f"  {line}" for line in text.splitlines()))

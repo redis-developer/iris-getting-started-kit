@@ -1,6 +1,6 @@
 # Getting Started with Redis Iris Intent Router
 
-> **TL;DR:** Intent Router is the Redis Iris capability that tells your app what a request is asking for. You define intents with a few example phrasings each, and the Router matches a request to an intent by meaning and returns the intent's target. This tutorial explains how a match works, then creates a Router for a sample shop with the `iris` command-line interface (CLI), loads its intents, and matches real requests.
+> **TL;DR:** Intent Router is the Redis Iris capability that tells your app what a request is asking for. You define intents with a few example phrasings each, and the Router matches a request to an intent by meaning and returns the intent's target. This tutorial explains how a match works, then creates a Router for a sample shop, loads its intents, and matches real requests. Every step is shown with the `iris` command-line interface (CLI) and with Python.
 
 An agent has to decide where each request goes before it can answer. [Intent Router](https://redis.io/intent-router/) makes that decision from the meaning of the request, with one embedding call and one vector search. No large language model (LLM) reads the request.
 
@@ -160,9 +160,19 @@ You can't change the database or the embedding model after you create the Router
 
 The Router's key can do everything on this one Router, because `--role` defaults to `full`. The kit's script needs to define intents, which takes `write`. For an app that only matches requests, create the key with `--role read`.
 
-## Load the sample data (CLI)
+## Load the sample data
 
-The Router's sample data is the shop's intents. Each intent in `data/iris/intents.json` has a name, a description, a target, and its examples:
+The Router's sample data is the shop's intents. The step has a CLI variant and a Python variant that do the same work, so run either one.
+
+The `iris` commands and the Python snippets read the Router's values from your shell. Load `.env` once in the terminal you use for the rest of this tutorial, and save each Python snippet to a file in the kit's top folder before you run it:
+
+```bash
+set -a; source .env; set +a
+```
+
+### Load the intents (CLI)
+
+Each intent in `data/iris/intents.json` has a name, a description, a target, and its examples:
 
 ```json
 {
@@ -178,20 +188,21 @@ The Router's sample data is the shop's intents. Each intent in `data/iris/intent
 }
 ```
 
-Define the shop's intents on your Router:
+Define the shop's intents on your Router, and list them:
 
 ```bash
 python scripts/seed/setup.py intents
-```
-
-Load `.env` into your shell so the `iris` CLI can read it, and list the intents:
-
-```bash
-set -a; source .env; set +a
 iris intent-router intents list
 ```
 
 ```text
+$ iris intent-router intents add --file data/iris/intents.json
+added 4 intents
+search_products
+order_status
+returns_policy
+off_topic
+intents: defined the intents in data/iris/intents.json
 NAME             EXAMPLES  TARGET                MIN SCORE
 search_products  13        tool:search_products  -
 order_status     9         tool:order_status     -
@@ -201,7 +212,7 @@ off_topic        8         handler:off_topic     0.72
 
 The kit's script defines the intents with `iris intent-router intents add --file data/iris/intents.json`, which stores each intent's target, so your app can read where to send the request. To add an intent of your own, add it to that file and run the step again.
 
-## Load the sample data (Python)
+### Load the intents (Python)
 
 Your app can define the same intents with the SDK. `IntentRouter.from_env()` reads the Router's endpoint, ID, and key from the environment, and `define` creates an intent or replaces the one that has the same name:
 
@@ -235,11 +246,13 @@ returns_policy 16 tool shop_policy None
 off_topic 8 handler off_topic 0.72
 ```
 
-Save the snippet to a file in the kit's top folder, and run it with `.env` loaded in your shell, as in the CLI section.
+## Try the Router
 
-## Try the Router (CLI)
+`match` is the call your app makes on every turn. It returns the intents that match a request, best first.
 
-Match a request from the CLI:
+### Match a request (CLI)
+
+Match a request in words that no example uses:
 
 ```bash
 iris intent-router match "where is my parcel"
@@ -249,6 +262,41 @@ iris intent-router match "where is my parcel"
 SCORE  INTENT        TARGET             EXAMPLE
 0.73   order_status  tool:order_status  where is my order
 ```
+
+A request that no intent covers returns no match:
+
+```bash
+iris intent-router match "what's the weather in Paris"
+```
+
+```text
+no match
+```
+
+### Match a request (Python)
+
+Each match has the intent's name, its score, its target, and the closest example. When nothing matches, the result is empty and its `best` is `None`:
+
+```python
+from redis_iris.intent_router import IntentRouter
+
+router = IntentRouter.from_env()
+
+for match in router.match("where is my parcel"):
+    print(match.name, round(match.score, 2), match.target.type, match.target.ref)
+    print(match.matched_example.text)
+
+best = router.match("what's the weather in Paris").best
+print(best)
+```
+
+```text
+order_status 0.73 tool order_status
+where is my order
+None
+```
+
+### Compare more requests
 
 With the shop's intents, we got these results:
 
@@ -266,7 +314,9 @@ Only `tell me a joke` is one of the examples. The Router matches by meaning, so 
 
 When nothing matches, the Router returns an empty list, and your app decides what happens next. A common choice is to hand the request to the model.
 
-The last request is a returns question, but it scored under the Router's minimum score of 0.70. When a request you expect to match returns nothing, add an example. Don't lower the minimum score, because a lower minimum also lets unrelated requests match:
+### Add an example for a request that didn't match (CLI)
+
+The last request in the table is a returns question, but it scored under the Router's minimum score of 0.70. When a request you expect to match returns nothing, add an example. Don't lower the minimum score, because a lower minimum also lets unrelated requests match:
 
 ```bash
 iris intent-router examples add returns_policy "can I send these back"
@@ -274,45 +324,22 @@ iris intent-router match "could I send this jacket back"
 ```
 
 ```text
+exm_62e21fc5e158cc5a164d92f295319013  can I send these back
 SCORE  INTENT          TARGET            EXAMPLE
 0.73   returns_policy  tool:shop_policy  can I send these back
 ```
 
-The new example also catches a request the Router hasn't seen before. You can run the same checks in the console: on your Router's **Intents** tab, enter a request under **Try a query** and select **Match**.
+The first line is the new example with its ID. The new example also catches a request the Router hasn't seen before. You can run the same checks in the console: on your Router's **Intents** tab, enter a request under **Try a query** and select **Match**.
 
-## Try the Router (Python)
+### Add an example for a request that didn't match (Python)
 
-`match` returns the matching intents, best first. Each match has the intent's name, its score, its target, and the closest example:
+`add_examples` adds phrasings to an intent from your app:
 
 ```python
 from redis_iris.intent_router import IntentRouter
 
 router = IntentRouter.from_env()
 
-for match in router.match("where is my parcel"):
-    print(match.name, round(match.score, 2), match.target.type, match.target.ref)
-    print(match.matched_example.text)
-```
-
-```text
-order_status 0.73 tool order_status
-where is my order
-```
-
-When nothing matches, the result is empty and its `best` is `None`:
-
-```python
-best = router.match("what's the weather in Paris").best
-print(best)
-```
-
-```text
-None
-```
-
-Add an example from your app the same way as from the CLI:
-
-```python
 router.add_examples("returns_policy", ["can I send these back"])
 best = router.match("could I send this jacket back", limit=1).best
 print(best.name, round(best.score, 2), best.matched_example.text)

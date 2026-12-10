@@ -93,7 +93,7 @@ This design has four consequences for how you build with it:
 - **Your app acts on the match.** The Router returns the target and stops there. It doesn't call a tool, a model, or another Iris service.
 - **A guardrail is an intent.** `off_topic` is an ordinary intent whose target your app treats as "answer with a polite redirect".
 
-## Before you start
+## Install and set up
 
 You need a Redis Cloud database for the Router's intents, the sample kit, and the `iris` CLI connected to your Redis Cloud account. If you followed [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), you have all three, so continue at [Create an Intent Router](#create-an-intent-router).
 
@@ -160,9 +160,9 @@ You can't change the database or the embedding model after you create the Router
 
 The Router's key can do everything on this one Router, because `--role` defaults to `full`. The kit's script needs to define intents, which takes `write`. For an app that only matches requests, create the key with `--role read`.
 
-## Load the shop's intents
+## Load the sample data (CLI)
 
-Each intent in `data/iris/intents.json` has a name, a description, a target, and its examples:
+The Router's sample data is the shop's intents. Each intent in `data/iris/intents.json` has a name, a description, a target, and its examples:
 
 ```json
 {
@@ -199,9 +199,45 @@ returns_policy   16        tool:shop_policy      -
 off_topic        8         handler:off_topic     0.72
 ```
 
-The setup script defines the intents with `iris intent-router intents add --file data/iris/intents.json`, which stores each intent's target, so your app can read where to send the request. To add an intent of your own, add it to that file and run the step again.
+The kit's script defines the intents with `iris intent-router intents add --file data/iris/intents.json`, which stores each intent's target, so your app can read where to send the request. To add an intent of your own, add it to that file and run the step again.
 
-## Try the Router
+## Load the sample data (Python)
+
+Your app can define the same intents with the SDK. `IntentRouter.from_env()` reads the Router's endpoint, ID, and key from the environment, and `define` creates an intent or replaces the one that has the same name:
+
+```python
+import json
+
+from redis_iris.intent_router import IntentRouter
+
+router = IntentRouter.from_env()
+
+with open("data/iris/intents.json", encoding="utf-8") as file:
+    intents = json.load(file)["intents"]
+
+for intent in intents:
+    router.define(
+        intent["name"],
+        description=intent["description"],
+        target=intent["target"],
+        examples=intent["examples"],
+        min_score=intent.get("minScore"),
+    )
+
+for intent in router.intents():
+    print(intent.name, len(router.examples(intent.name)), intent.target.type, intent.target.ref, intent.min_score)
+```
+
+```text
+search_products 13 tool search_products None
+order_status 9 tool order_status None
+returns_policy 16 tool shop_policy None
+off_topic 8 handler off_topic 0.72
+```
+
+Save the snippet to a file in the kit's folder, and run it with `.env` loaded in your shell, as in the CLI section.
+
+## Try the Router (CLI)
 
 Match a request from the CLI:
 
@@ -244,21 +280,18 @@ SCORE  INTENT          TARGET            EXAMPLE
 
 The new example also catches a request the Router hasn't seen before. You can run the same checks in the console: on your Router's **Intents** tab, enter a request under **Try a query** and select **Match**.
 
-## Use the match in your app
+## Try the Router (Python)
 
-In your app, the SDK reads the Router's endpoint and key from the environment. This snippet matches a request and reads the best match:
+`match` returns the matching intents, best first. Each match has the intent's name, its score, its target, and the closest example:
 
 ```python
 from redis_iris.intent_router import IntentRouter
 
 router = IntentRouter.from_env()
-best = router.match("where is my parcel", limit=1).best
 
-if not best:
-    print("no match")
-else:
-    print(best.name, round(best.score, 2), best.target.type, best.target.ref)
-    print(best.matched_example.text)
+for match in router.match("where is my parcel"):
+    print(match.name, round(match.score, 2), match.target.type, match.target.ref)
+    print(match.matched_example.text)
 ```
 
 ```text
@@ -266,7 +299,32 @@ order_status 0.73 tool order_status
 where is my order
 ```
 
-Your app then branches on the target. The kit's `ask.py` does this for the shop: it calls the order tool for `order_status`, reads the published policy for `shop_policy`, and answers `off_topic` with a redirect.
+When nothing matches, the result is empty and its `best` is `None`:
+
+```python
+best = router.match("what's the weather in Paris").best
+print(best)
+```
+
+```text
+None
+```
+
+Add an example from your app the same way as from the CLI:
+
+```python
+router.add_examples("returns_policy", ["can I send these back"])
+best = router.match("could I send this jacket back", limit=1).best
+print(best.name, round(best.score, 2), best.matched_example.text)
+```
+
+```text
+returns_policy 0.73 can I send these back
+```
+
+## Use the match in your app
+
+Your app branches on the target of the best match. The kit's `ask.py` does this for the shop: it calls the order tool for `order_status`, reads the published policy for `shop_policy`, and answers `off_topic` with a redirect.
 
 A few habits keep routing reliable as your intents grow:
 
@@ -275,15 +333,39 @@ A few habits keep routing reliable as your intents grow:
 - **Test requests that should match nothing.** Unrelated requests and requests that sit between two intents show whether your examples overlap.
 - **Handle a failed call apart from an empty list.** An empty list means the Router found no intent. A failed call means your app doesn't know the intent yet, so it shouldn't run an action that needs one.
 
-## Clean up
+## Clean up (CLI)
 
-Delete the Router with the CLI. The command asks you to confirm, and a delete can't be undone:
+To empty the Router and keep it, remove its intents and their examples. The command asks you to confirm:
+
+```bash
+iris intent-router clear --scope intents
+```
+
+To delete the Router itself, use the two Redis Cloud keys in `.env.cloud`. A delete can't be undone:
 
 ```bash
 (set -a; source .env.cloud; source .env; set +a; iris intent-router service delete "$IRIS_INTENT_ROUTER_ID")
 ```
 
 The Router finishes deleting after about two minutes. Until then, its name is still taken. Deleting a Router keeps its key. List the Router's keys with `iris identity keys list --resource-id <router-id>`, and delete them with `iris identity keys revoke <key-id>`. Then remove the `IRIS_INTENT_ROUTER_*` lines from `.env`.
+
+## Clean up (Python)
+
+Your app's key can remove the Router's intents and their examples:
+
+```python
+from redis_iris.intent_router import IntentRouter
+
+router = IntentRouter.from_env()
+router.clear()
+print(len(router.intents()))
+```
+
+```text
+0
+```
+
+`clear` keeps the Router. Deleting the Router takes the CLI, because a delete needs your Redis Cloud keys, and your app holds only the Router's own key.
 
 ## Next steps
 

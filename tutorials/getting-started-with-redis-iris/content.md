@@ -270,6 +270,8 @@ Your setup is now ready for any capability. You can create the four services tha
 | The setup script         | Run `python scripts/seed/setup.py services`, as [Create the services with the setup script](#create-the-services-with-the-setup-script) shows | You want all four services running in a few minutes                        |
 | A coding agent           | Ask your agent to follow the kit's `AGENTS.md`, as [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup) shows                | You already work in an agent such as Claude Code, Codex, or Cursor         |
 
+This tutorial creates the services with the settings the sample shop needs, and it doesn't walk through each command's options. Each capability's tutorial explains its command, its options, and the concepts behind them.
+
 You can mix the ways. `python scripts/seed/setup.py services` skips a service whose values are already in `.env`, so you can create one service from its tutorial and let the script create the rest. You create Lens in the Redis Cloud console, so the script leaves it out.
 
 ### Which capabilities need a database
@@ -379,7 +381,7 @@ You manage all keys in one place, **Access & Identity** under **Redis Iris** in 
 
 ## Load the sample data
 
-Each service now needs its part of the sample data.
+The services exist, but they hold nothing yet. Each one needs its part of the sample data before it can answer. This section only loads the data. Each capability's tutorial explains what the data means and how to write your own.
 
 ### Load the shop's records
 
@@ -400,43 +402,196 @@ python scripts/seed/setup.py data
 data: wrote 209 records (120 product, 12 customer, 20 order, 41 orderitem, 16 shipment)
 ```
 
-### Load the intents and the FAQs
+The count confirms that your database holds the records that Context Gateway's tools read.
 
-Define the shop's intents on the Router, and publish the shop's FAQs on the playbook:
+### Load the intents
+
+Define the shop's intents on the Router:
 
 ```bash
 python scripts/seed/setup.py intents
+```
+
+```text
+$ iris intent-router intents add --file data/iris/intents.json
+added 4 intents
+search_products
+order_status
+returns_policy
+off_topic
+intents: defined the intents in data/iris/intents.json
+```
+
+Each intent is one kind of request a shopper sends, with example phrasings and a target that says where the request should go. [Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/) explains intents, examples, and targets.
+
+### Load the FAQs
+
+Create the shop's FAQs on the playbook, and publish them:
+
+```bash
 python scripts/seed/setup.py faqs
 ```
 
+```text
+$ iris agent-playbooks faqs sync data/iris/faqs --publish all
+STATUS   ACTION   ENTRY KEY        VERSION  DETAIL
+-------  -------  ---------------  -------  ------
+APPLIED  PUBLISH  cancel-order     1
+APPLIED  PUBLISH  delivery-times   1
+APPLIED  PUBLISH  exchanges        1
+APPLIED  PUBLISH  payment-methods  1
+APPLIED  PUBLISH  refund-timing    1
+APPLIED  PUBLISH  returns-policy   1
+faqs: created and published the FAQs in data/iris/faqs/
+```
+
+Each row is one FAQ that the step created and published as version 1. An agent receives only published versions. When you run the step again, the rows show `NOOP`, because nothing changed. [Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/) explains FAQs, skills, and publishing.
+
 ### Save a sample conversation
 
-Save a short conversation with the shop's first customer to Agent Memory. The second command waits until the service has extracted long-term memories from the conversation:
+Agent Memory starts empty, so save a short conversation with the shop's first customer, Maya Patel:
 
 ```bash
 python scripts/try_memory.py save
-python scripts/try_memory.py recall
 ```
+
+```text
+saved session shop-chat-001 for cust-001:
+  user: I am looking for running shoes. I wear a size 8 and I prefer neutral colors such as gray and navy.
+  assistant: Noted. I will show running shoes in size 8, in gray and navy first.
+  user: Please always ship to my Austin address, and never suggest leather products.
+```
+
+Agent Memory keeps the conversation as a session, and extracts long-term memories from it in the background. [Getting started with Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/) explains sessions, long-term memories, and extraction.
 
 ## Test the services
 
-### Check each connection
+You've created the services and loaded their data. The checks in this section confirm two things for each service: your app can reach it with the key in `.env`, and it returns the sample data. They are connection tests, not a tour of the capability. To learn what a capability can do and how to use it in your app, follow its tutorial in [The getting-started tutorials](#the-getting-started-tutorials).
 
-Your `.env` file holds the values of the four services. Check each connection with the CLI:
+Load `.env` into your shell, so the `iris` CLI reads each service's endpoint, ID, and key:
 
 ```bash
 set -a; source .env; set +a
-iris intent-router health       # ok
-iris agent-playbooks health     # status: READY
-iris agent-memory health        # status: HEALTHY
+```
+
+### Test Intent Router
+
+Check that the Router is ready:
+
+```bash
+iris intent-router health
+```
+
+```text
+ok
+ok   router
+ok   embedder
+ok   store
+ok   index
+```
+
+Every line is `ok`, so the Router is ready, its embedding model answers, and its store and search index exist. Now match a request:
+
+```bash
+iris intent-router match "where is my order"
+```
+
+```text
+SCORE  INTENT        TARGET             EXAMPLE
+1.00   order_status  tool:order_status  where is my order
+```
+
+The Router matched the request to the `order_status` intent and returned its target, so the intents are loaded. The score is 1.00 because the request is one of the intent's examples. [Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/) shows how the Router matches requests that use other words.
+
+### Test Agent Playbooks
+
+Check that the playbook is ready:
+
+```bash
+iris agent-playbooks health
+```
+
+```text
+status: READY
+metadataRedis: READY
+contentRedis: READY
+inference: READY
+license: READY
+```
+
+Then ask the playbook a question in words the FAQ doesn't use:
+
+```bash
+iris agent-playbooks discover "how long until I get my money back"
+```
+
+```text
+ENTRY KEY      TYPE  VERSION  SCORE   PREVIEW                     CLASS
+-------------  ----  -------  ------  --------------------------  ----------
+refund-timing  FAQ   1        0.8255  When will I get my refund?  discovered
+```
+
+The playbook found the published FAQ about refunds by the meaning of the question, so the FAQs are loaded and published. [Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/) shows how an agent uses the answer.
+
+### Test Context Gateway
+
+List the tools that the Gateway shows an agent:
+
+```bash
 iris context-gateway tools list
 ```
 
-The last command lists the tools an agent sees. The shop's Gateway shows the agent two tools: `search_tools` finds the tool for a task, and `run_tool` runs it.
+```text
+TOOL          TITLE
+search_tools
+run_tool
+```
+
+The Gateway answers, and it shows the agent two tools: `search_tools` finds the tool for a task, and `run_tool` runs it. Behind them are the tools that the Context Surface generated from the shop's records. Call one of those tools to read a shipment by its ID:
+
+```bash
+iris context-gateway tools call shop__get_shipment_by_id --arg id=shp-0001
+```
+
+The result is the shipment's record as JSON, with its carrier, its tracking number, and every carrier scan from the label to the delivery. The record came from your database, so the Gateway reads the shop's records. [Getting started with Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/) explains the generated tools and how an agent finds them.
+
+### Test Agent Memory
+
+Check that the service is healthy:
+
+```bash
+iris agent-memory health
+```
+
+```text
+status: HEALTHY
+background_jobs: HEALTHY
+long_term_memory: HEALTHY
+session_memory: HEALTHY
+source_link: HEALTHY
+store_db: HEALTHY
+```
+
+Then ask what the shop knows about Maya. The script asks every 10 seconds until the service has extracted memories from the conversation you saved, which takes about a minute:
+
+```bash
+python scripts/try_memory.py recall
+```
+
+```text
+question: What shoe size and colors does the shopper prefer?
+What we know:
+- (cust-001) User prefers neutral-colored running shoes, especially gray and navy.
+- (cust-001) User wears size 8 running shoes.
+- (cust-001) User does not want leather products suggested.
+- (cust-001) User wants all orders shipped to User's Austin address.
+```
+
+The memories come from the saved conversation, so the service stores sessions and extracts long-term memories. A model writes the memories, so your wording can differ. [Getting started with Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/) explains what the service extracts and how your app recalls it.
 
 ### Send a request through the services
 
-The kit's `scripts/ask.py` plays the part of your app for one request. It asks the Router for the intent, reads the target, calls Agent Playbooks or Context Gateway, and recalls what Agent Memory knows about Maya. It uses no model, so you see each service's answer as it is:
+Each service answers, so send one request through all four. The kit's `scripts/ask.py` plays the part of your app for one request. It asks the Router for the intent, reads the target, calls Agent Playbooks or Context Gateway, and recalls what Agent Memory knows about Maya. It uses no model, so you see each service's answer as it is:
 
 ```bash
 python scripts/ask.py "how long do refunds take"

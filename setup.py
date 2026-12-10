@@ -3,6 +3,7 @@
     python setup.py             # every step below, in order
     python setup.py data        # only the shop records
     python setup.py services    # only the four Iris services
+    python setup.py router      # only one service: memory, playbook, gateway, or router
     python setup.py intents     # only the Intent Router intents
     python setup.py faqs        # only the Agent Playbooks FAQs
 
@@ -27,6 +28,10 @@ What each step does:
               Router, each with its examples and its target.
     faqs      Creates the FAQs in data/iris/faqs/ on the playbook and
               publishes them.
+
+    memory, playbook, gateway, router
+              Creates that one service, with the same command the services
+              step runs for it.
 
 Every step can run again safely: records and intents are replaced, an FAQ that
 did not change is left as it is, and a service whose values are already in
@@ -58,6 +63,8 @@ KIT = Path(__file__).resolve().parent
 ENV_FILE = KIT / ".env"
 CLOUD_ENV_FILE = KIT / ".env.cloud"
 STEPS = ("data", "services", "intents", "faqs")
+# One step per service, for a reader who needs only some of them. `services` runs all four.
+SERVICE_STEPS = ("memory", "playbook", "gateway", "router")
 HELPERS = ("check", "databases")
 # The two values of .env that are not secrets. `set` writes only these.
 SETTINGS = ("SHOP_DATABASE_ID", "SHOP_NAME_PREFIX")
@@ -191,6 +198,8 @@ def router_url() -> str:
     """
     if is_set("IRIS_INTENT_ROUTER_URL"):
         return os.environ["IRIS_INTENT_ROUTER_URL"]
+    if not is_set("IRIS_AGENT_MEMORY_URL"):
+        sys.exit("The Router's endpoint is not known yet. Set IRIS_INTENT_ROUTER_URL in .env, or run `python setup.py memory` first, and run this step again.")
     host = urlsplit(os.environ["IRIS_AGENT_MEMORY_URL"]).netloc
     first, _, rest = host.partition(".")
     if first != "agent-memory" or not rest:
@@ -198,12 +207,14 @@ def router_url() -> str:
     return f"https://intent-router.{rest}"
 
 
-def create_services() -> None:
+def service_inputs() -> tuple[str, dict[str, str], dict[str, str]]:
+    """What every create command needs: the database's ID, the service names, and the environment with the Redis Cloud keys."""
     require("SHOP_DATABASE_ID")
-    database = os.environ["SHOP_DATABASE_ID"]
-    names = service_names()
-    env = cloud_env()
+    return os.environ["SHOP_DATABASE_ID"], service_names(), cloud_env()
 
+
+def create_memory() -> None:
+    database, names, env = service_inputs()
     if is_set("IRIS_AGENT_MEMORY_STORE_ID"):
         print(f"services: {names['memory']} is already in .env", flush=True)
     else:
@@ -216,6 +227,9 @@ def create_services() -> None:
         )
         load_env()
 
+
+def create_playbook() -> None:
+    database, names, env = service_inputs()
     if is_set("IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID"):
         print(f"services: {names['playbook']} is already in .env", flush=True)
     else:
@@ -238,6 +252,9 @@ def create_services() -> None:
         )
         load_env()
 
+
+def create_gateway() -> None:
+    database, names, env = service_inputs()
     if is_set("IRIS_CONTEXT_GATEWAY_ID"):
         print(f"services: {names['gateway']} is already in .env", flush=True)
     else:
@@ -266,6 +283,9 @@ def create_services() -> None:
             env=env,
         )
 
+
+def create_router() -> None:
+    database, names, env = service_inputs()
     if is_set("IRIS_INTENT_ROUTER_ID"):
         print(f"services: {names['router']} is already in .env", flush=True)
     else:
@@ -288,6 +308,13 @@ def create_services() -> None:
         )
         load_env()
 
+
+def create_services() -> None:
+    # Agent Memory comes first, because the Router's endpoint is worked out from the Agent Memory endpoint.
+    create_memory()
+    create_playbook()
+    create_gateway()
+    create_router()
     print("services: the four services are ready, and their values are in .env", flush=True)
 
 
@@ -354,18 +381,26 @@ def main() -> None:
         set_value(sys.argv[2], sys.argv[3])
         return
     chosen = sys.argv[1:] or list(STEPS)
-    unknown = [step for step in chosen if step not in STEPS + HELPERS]
+    known = STEPS + SERVICE_STEPS + HELPERS
+    unknown = [step for step in chosen if step not in known]
     if unknown:
-        sys.exit(f"Unknown step: {', '.join(unknown)}. Choose from: {', '.join(STEPS + HELPERS)}")
+        sys.exit(f"Unknown step: {', '.join(unknown)}. Choose from: {', '.join(known)}")
+    if "services" in chosen:
+        # `services` already creates all four, so a service named beside it is not created twice.
+        chosen = [step for step in chosen if step not in SERVICE_STEPS]
     actions = {
         "check": check,
         "databases": list_databases,
         "data": load_data,
         "services": create_services,
+        "memory": create_memory,
+        "playbook": create_playbook,
+        "gateway": create_gateway,
+        "router": create_router,
         "intents": load_intents,
         "faqs": load_faqs,
     }
-    for step in HELPERS + STEPS:
+    for step in HELPERS + ("data", "services") + SERVICE_STEPS + ("intents", "faqs"):
         if step in chosen:
             load_env()
             actions[step]()

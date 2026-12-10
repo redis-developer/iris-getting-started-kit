@@ -6,6 +6,7 @@
     python scripts/seed/setup.py router      # only one service: memory, playbook, gateway, or router
     python scripts/seed/setup.py intents     # only the Intent Router intents
     python scripts/seed/setup.py faqs        # only the Agent Playbooks FAQs
+    python scripts/seed/setup.py skills      # only the Agent Playbooks Skills
 
     python scripts/seed/setup.py check       # which values are set and which are missing
     python scripts/seed/setup.py databases   # the databases of your Redis Cloud account
@@ -28,14 +29,17 @@ What each step does:
               Router, each with its examples and its target.
     faqs      Creates the FAQs in data/iris/faqs/ on the playbook and
               publishes them.
+    skills    Creates the Skills in data/iris/skills/ on the playbook and
+              publishes them.
 
     memory, playbook, gateway, router
               Creates that one service, with the same command the services
               step runs for it.
 
-Every step can run again safely: records and intents are replaced, an FAQ that
-did not change is left as it is, and a service whose values are already in
-.env is not created again.
+Every step can run again safely: records and intents are replaced, an FAQ or a
+Skill that did not change is left as it is, and a service whose values are
+already in .env is not created again. For a playbook that already exists, the
+playbook step sets its two minimum scores again.
 
 The other commands create nothing. `check` reports each value as set or
 missing and never prints a value, so its output is safe to share. `databases`
@@ -62,7 +66,7 @@ from pathlib import Path
 KIT = Path(__file__).resolve().parents[2]
 ENV_FILE = KIT / ".env"
 CLOUD_ENV_FILE = KIT / ".env.cloud"
-STEPS = ("data", "services", "intents", "faqs")
+STEPS = ("data", "services", "intents", "faqs", "skills")
 # One step per service, for a reader who needs only some of them. `services` runs all four.
 SERVICE_STEPS = ("memory", "playbook", "gateway", "router")
 HELPERS = ("check", "databases")
@@ -73,6 +77,7 @@ SHOP_DATA = "data/shop-data.json"
 DATA_MODEL = "data/iris/context-surface.json"
 INTENTS = "data/iris/intents.json"
 FAQS = "data/iris/faqs"
+SKILLS = "data/iris/skills"
 # The prefix on every tool of the Context Surface. scripts/ask.py calls the tools by this name.
 SURFACE_NAMESPACE = "shop"
 
@@ -226,20 +231,27 @@ def create_memory() -> None:
 
 def create_playbook() -> None:
     database, names, env = service_inputs()
+    # An FAQ matches on its question and a Skill on its name and description, so each has its own floor.
+    minimum_scores = ("--faq-min-score", "0.7", "--skill-min-score", "0.68")
     if is_set("IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID"):
         print(f"services: {names['playbook']} is already in .env", flush=True)
+        iris(
+            "agent-playbooks", "service", "update", os.environ["IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID"],
+            *minimum_scores,
+            env=env,
+        )
     else:
         iris(
             "agent-playbooks", "service", "create",
             "--name", names["playbook"],
             "--database-id", database,
-            "--faq-min-score", "0.7",
+            *minimum_scores,
             "--write-env", ".env",
             env=env,
         )
         load_env()
     if not is_set("IRIS_AGENT_PLAYBOOKS_CONTENT_API_KEY"):
-        # The agent's key can read and propose. Publishing FAQs needs a second key.
+        # The agent's key can read and propose. Publishing FAQs and Skills needs a second key.
         iris(
             "agent-playbooks", "service", "key", os.environ["IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID"],
             "--role", "content",
@@ -336,6 +348,12 @@ def load_faqs() -> None:
     print(f"faqs: created and published the FAQs in {FAQS}/", flush=True)
 
 
+def load_skills() -> None:
+    require("IRIS_AGENT_PLAYBOOKS_URL", "IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID", "IRIS_AGENT_PLAYBOOKS_CONTENT_API_KEY")
+    iris("agent-playbooks", "skills", "sync", SKILLS, "--publish", "all")
+    print(f"skills: created and published the Skills in {SKILLS}/", flush=True)
+
+
 def check() -> None:
     """Reports what is set and what is missing. Prints names only, never a value."""
     cloud = read_env(CLOUD_ENV_FILE)
@@ -405,8 +423,9 @@ def main() -> None:
         "router": create_router,
         "intents": load_intents,
         "faqs": load_faqs,
+        "skills": load_skills,
     }
-    for step in HELPERS + ("data", "services") + SERVICE_STEPS + ("intents", "faqs"):
+    for step in HELPERS + ("data", "services") + SERVICE_STEPS + ("intents", "faqs", "skills"):
         if step in chosen:
             load_env()
             actions[step]()

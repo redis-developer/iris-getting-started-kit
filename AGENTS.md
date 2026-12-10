@@ -81,7 +81,7 @@ python scripts/seed/setup.py set SHOP_NAME_PREFIX <first-word>    # only when th
 python scripts/seed/setup.py
 ```
 
-The command loads the records, creates the four services, defines the intents, and publishes the FAQs. It prints every `iris` command before it runs. A new Intent Router takes about three minutes to be ready, and the script waits up to ten minutes for it, so give the command a long timeout and don't interrupt it.
+The command loads the records, creates the four services, defines the intents, and publishes the FAQs and the skill. It prints every `iris` command before it runs. A new Intent Router takes about three minutes to be ready, and the script waits up to ten minutes for it, so give the command a long timeout and don't interrupt it.
 
 When a step fails, read the message that `iris` printed, fix the cause, and run `python scripts/seed/setup.py` again. Every step can run again safely, and a service whose values are already in `.env` is not created again. Two causes are common:
 
@@ -109,5 +109,5 @@ Tell the person the names of the four services, that their values are in `.env`,
 ## Layout
 
 - `data/shop-data.json` holds the shop's records.
-- `data/iris/` holds the files that the services are created from or called with: the data model of the Context Surface, the Router's intents, the playbook's FAQs, and the arguments of one tool call.
+- `data/iris/` holds the files that the services are created from or called with: the data model of the Context Surface, the Router's intents, the playbook's FAQs and its skill, and the arguments of one tool call.
 - `scripts/seed/setup.py` is the only script that creates anything. `scripts/ask.py` and `scripts/try_memory.py` play the agent and read only `.env`.

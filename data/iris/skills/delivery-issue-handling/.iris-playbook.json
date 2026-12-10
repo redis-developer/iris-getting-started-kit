@@ -1,0 +1,12 @@
+{
+  "intents": [
+    "where is my order",
+    "my delivery is late",
+    "parcel stuck in transit",
+    "package not delivered"
+  ],
+  "attributes": {
+    "audience": "shopper",
+    "topic": "delivery"
+  }
+}

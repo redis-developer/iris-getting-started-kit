@@ -75,6 +75,7 @@ The series uses the data of a small online clothing shop. A shopping assistant n
 | The shop's records             | Products, customers, orders, order lines, and shipments, as JSON documents | Context Gateway         |
 | Intents                        | The kinds of request a shopper sends, each with example phrasings          | Intent Router           |
 | Frequently asked questions     | The shop's approved answers about returns, refunds, and shipping           | Agent Playbooks         |
+| A skill                        | The shop's procedure for a late, stuck, or missing parcel                  | Agent Playbooks         |
 | A conversation with a customer | A short chat in which the customer states her preferences                  | Agent Memory            |
 
 The shop's records are stored at keys that start with `shop:`:
@@ -123,8 +124,9 @@ The kit holds these files:
 | `data/iris/context-surface.json` | The data model of those records. The CLI reads it to generate tools for Context Gateway.                 |
 | `data/iris/intents.json`         | Four intents for Intent Router, each with its example phrasings and its target                           |
 | `data/iris/faqs/`                | Six FAQs for Agent Playbooks, one JSON file each                                                         |
+| `data/iris/skills/`              | One skill for Agent Playbooks: a folder with its instructions and a supporting file                      |
 | `data/iris/order-filter.json`    | The arguments of one Context Gateway tool call                                                           |
-| `scripts/seed/setup.py`          | Loads the records, creates the four services, and loads the intents and the FAQs                         |
+| `scripts/seed/setup.py`          | Loads the records, creates the four services, and loads the intents, the FAQs, and the skill             |
 | `scripts/try_memory.py`          | Saves a short conversation to Agent Memory and recalls what the service extracted from it                |
 | `scripts/ask.py`                 | Sends one shopper request through the Router, then Agent Playbooks or Context Gateway, then Agent Memory |
 | `iris.toml`                      | The CLI's profile for Redis Cloud                                                                        |
@@ -144,10 +146,11 @@ The `data` folder holds the shop's own records. The `data/iris` folder holds the
 | `python scripts/seed/setup.py services` | Creates Agent Memory, a playbook, a Gateway with a Context Surface, and a Router with the `iris` CLI. The CLI creates each service's API key and writes its values to `.env`. | Your database's ID in `.env`, and two Redis Cloud keys in `.env.cloud` |
 | `python scripts/seed/setup.py intents`  | Defines the intents in `data/iris/intents.json` on the Router with the `iris` CLI                                                                                             | The Router from the `services` step                                    |
 | `python scripts/seed/setup.py faqs`     | Creates the FAQs in `data/iris/faqs/` on the playbook and publishes them with the `iris` CLI                                                                                  | The playbook from the `services` step                                  |
+| `python scripts/seed/setup.py skills`   | Creates the skill in `data/iris/skills/` on the playbook and publishes it with the `iris` CLI                                                                                 | The playbook from the `services` step                                  |
 
 The script prints every `iris` command before it runs it, so you can run the same commands for your own project.
 
-Run without a step, `python scripts/seed/setup.py` runs all four in order. Every step can run again safely: it replaces the records and the intents, it leaves an FAQ that didn't change as it is, and it skips a service whose values are already in `.env`.
+Run without a step, `python scripts/seed/setup.py` runs all five in order. Every step can run again safely: it replaces the records and the intents, it leaves an FAQ or a skill that didn't change as it is, and it skips a service whose values are already in `.env`.
 
 ## Prerequisites
 
@@ -298,7 +301,7 @@ The script runs the `iris` commands in this order and prints each one before it 
 | ----- | ------------------------------------- | ------------------------------------------------------------------------------ |
 | 1     | `iris agent-memory service create`    | The Agent Memory service `shop-agent-memory` and its key                       |
 | 2     | `iris agent-playbooks service create` | The playbook `shop-playbook` and its agent key                                 |
-| 3     | `iris agent-playbooks service key`    | A second playbook key, which can write and publish FAQs                        |
+| 3     | `iris agent-playbooks service key`    | A second playbook key, which can write and publish FAQs and skills             |
 | 4     | `iris context-gateway service create` | The Gateway `shop-gateway` and its key                                         |
 | 5     | `iris context-gateway upstream add`   | The Context Surface `Shop records`, which generates tools from the shop's data |
 | 6     | `iris intent-router service create`   | The Router `shop-router` and its key                                           |
@@ -436,16 +439,41 @@ python scripts/seed/setup.py faqs
 $ iris agent-playbooks faqs sync data/iris/faqs --publish all
 STATUS   ACTION   ENTRY KEY        VERSION  DETAIL
 -------  -------  ---------------  -------  ------
+APPLIED  CREATE   cancel-order     1
 APPLIED  PUBLISH  cancel-order     1
+APPLIED  CREATE   delivery-times   1
 APPLIED  PUBLISH  delivery-times   1
+APPLIED  CREATE   exchanges        1
 APPLIED  PUBLISH  exchanges        1
+APPLIED  CREATE   payment-methods  1
 APPLIED  PUBLISH  payment-methods  1
+APPLIED  CREATE   refund-timing    1
 APPLIED  PUBLISH  refund-timing    1
+APPLIED  CREATE   returns-policy   1
 APPLIED  PUBLISH  returns-policy   1
 faqs: created and published the FAQs in data/iris/faqs/
 ```
 
-Each row is one FAQ that the step created and published as version 1. An agent receives only published versions. When you run the step again, the rows show `NOOP`, because nothing changed. [Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/) explains FAQs, skills, and publishing.
+The step creates each FAQ at version 1 and then publishes that version. An agent receives only published versions. When you run the step again, the rows show `NOOP`, because nothing changed.
+
+### Load the skill
+
+An FAQ is an approved answer. A skill is an approved procedure: a folder with instructions and supporting files that an agent loads for a task. Create the shop's skill for a late, stuck, or missing parcel, and publish it:
+
+```bash
+python scripts/seed/setup.py skills
+```
+
+```text
+$ iris agent-playbooks skills sync data/iris/skills --publish all
+STATUS   ACTION   ENTRY KEY                VERSION  DETAIL
+-------  -------  -----------------------  -------  ------
+APPLIED  CREATE   delivery-issue-handling  1
+APPLIED  PUBLISH  delivery-issue-handling  1
+skills: created and published the Skills in data/iris/skills/
+```
+
+The playbook now serves six FAQs and one skill. This step only loads them. [Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/) explains FAQs, skills, versions, and publishing, and shows how an agent finds and uses each.
 
 ### Save a sample conversation
 

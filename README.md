@@ -8,10 +8,11 @@ The tutorials explain every step, every command, and every option. This README l
 
 The tutorials are written in this repository, next to the files they use, and published on [redis.io/tutorials](https://redis.io/tutorials/):
 
-| Tutorial                                      | File                                                                 |
-| --------------------------------------------- | -------------------------------------------------------------------- |
-| Getting Started with Redis Iris               | `tutorials/getting-started-with-redis-iris/content.md`               |
-| Getting Started with Redis Iris Intent Router | `tutorials/getting-started-with-redis-iris-intent-router/content.md` |
+| Tutorial                                        | File                                                                   |
+| ----------------------------------------------- | ---------------------------------------------------------------------- |
+| Getting Started with Redis Iris                 | `tutorials/getting-started-with-redis-iris/content.md`                 |
+| Getting Started with Redis Iris Intent Router   | `tutorials/getting-started-with-redis-iris-intent-router/content.md`   |
+| Getting Started with Redis Iris Agent Playbooks | `tutorials/getting-started-with-redis-iris-agent-playbooks/content.md` |
 
 ## What's in the kit
 
@@ -21,8 +22,9 @@ The tutorials are written in this repository, next to the files they use, and pu
 | `data/iris/context-surface.json` | The data model of those records. The setup script passes it to the CLI to create a Context Surface.                              |
 | `data/iris/intents.json`         | Four intents for the Intent Router, each with its example phrasings and its target                                               |
 | `data/iris/faqs/`                | Six FAQs for Agent Playbooks, one JSON file each                                                                                 |
+| `data/iris/skills/`              | One skill for Agent Playbooks: a folder with its instructions in `SKILL.md` and a supporting file                                |
 | `data/iris/order-filter.json`    | The arguments of one Context Gateway tool call: a customer's three most recent orders                                            |
-| `scripts/seed/setup.py`          | Loads the records, creates the four services, and loads the intents and the FAQs                                                 |
+| `scripts/seed/setup.py`          | Loads the records, creates the four services, and loads the intents, the FAQs, and the skill                                     |
 | `scripts/try_memory.py`          | Saves a short conversation to Agent Memory and recalls what the service extracted from it                                        |
 | `scripts/ask.py`                 | Sends one shopper request through the Router, then Agent Playbooks or Context Gateway, then Agent Memory                         |
 | `iris.toml`                      | The CLI profile for Redis Cloud. It holds no secret.                                                                             |
@@ -73,6 +75,7 @@ You need Python 3.11 or later and a Redis Cloud database that Redis Iris can use
    python scripts/seed/setup.py router      # only one service: memory, playbook, gateway, or router
    python scripts/seed/setup.py intents     # only the intents
    python scripts/seed/setup.py faqs        # only the FAQs
+   python scripts/seed/setup.py skills      # only the skill
    ```
 
 6. Try the services:

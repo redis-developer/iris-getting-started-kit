@@ -371,6 +371,5 @@ print(len(router.intents()))
 
 - [Intent Router quickstart](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/quickstart/)
 - [How Redis Iris works](https://redis.io/docs/latest/develop/ai/context-engine/concepts/)
+- [Getting started with Redis Iris Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/), the capability that holds the approved answers and procedures a target can point to
 - [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together
-
-<!-- Future crosslink: Getting started with Agent Playbooks, the capability that holds the answers a Router target can point to -->

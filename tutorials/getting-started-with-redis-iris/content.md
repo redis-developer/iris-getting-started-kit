@@ -311,7 +311,7 @@ If your account already has services with these names, set `SHOP_NAME_PREFIX` in
 For each service, the CLI prints the new ID and confirms that it wrote the key to `.env`. It never prints the key itself:
 
 ```text
-$ iris agent-memory service create --name shop-agent-memory --database-id 14826749 --write-env .env
+$ iris agent-memory service create --name shop-agent-memory --database-id 14826749 --summarize --summarize-after 6 --keep-recent 2 --write-env .env
 created store shop-agent-memory: st_5a7e711066e64b1abefc8fbf425a4737
 note: IRIS_AGENT_MEMORY_API_KEY written to .env; keys are shown once and never printed
 ```

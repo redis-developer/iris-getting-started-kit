@@ -223,6 +223,8 @@ def create_memory() -> None:
             "agent-memory", "service", "create",
             "--name", names["memory"],
             "--database-id", database,
+            # A low count, so a short sample conversation shows a summary. The default is 20 and 10.
+            "--summarize", "--summarize-after", "6", "--keep-recent", "2",
             "--write-env", ".env",
             env=env,
         )

@@ -1,6 +1,6 @@
 # Getting Started with Redis Iris Agent Memory
 
-> **TL;DR:** Agent Memory is the Redis Iris capability that lets your agent remember its users. It keeps each conversation as a session, extracts lasting facts about each user from those conversations in the background, and finds the facts that fit a new request by meaning. This tutorial explains session memory, long-term memory, extraction, and owners, then creates a memory store for a sample shop, saves a conversation with a shopper, reads the memories the service extracted from it, and recalls them in a later conversation. Each read is shown with the `iris` command-line interface (CLI) and with Python. Each write is shown with Python, because the CLI reads memories and doesn't write them.
+> **TL;DR:** Agent Memory is the Redis Iris capability that lets your agent remember its users. It keeps each conversation as a session, extracts lasting facts about each user from those conversations in the background, and finds the facts that fit a new request by meaning. This tutorial explains session memory, long-term memory, extraction, and owners, then creates a memory store for a sample shop, saves a conversation with a shopper, reads the memories the service extracted from it, recalls them in a later conversation, reads the summary of a long conversation, and sums up a shopper's memories in a Summary View. Each read is shown with the `iris` command-line interface (CLI) and with Python. Each write is shown with Python, because the CLI reads memories and doesn't write them.
 
 An agent that forgets its users makes them repeat themselves. A shopper states her shoe size in one chat and is asked for it again in the next. [Agent Memory](https://redis.io/agent-memory/) gives your agent two kinds of memory to prevent that: the conversation in progress, and what earlier conversations taught it about the user.
 
@@ -70,6 +70,8 @@ The last row matters most. An agent key that can read a store can read every use
 | Memory type      | The kind of a memory. `semantic` is a lasting fact or preference, and `episodic` is something that happened in one conversation. |
 | Topics           | Tags on a memory that a search can filter on                                                                                     |
 | Recall           | A search of one owner's long-term memories for the ones closest in meaning to a query                                            |
+| Session summary  | A short text that replaces the older messages of a long session, while the most recent messages stay in full                     |
+| Summary View     | A text that Agent Memory writes from a set of long-term memories you select, such as a profile of one user                       |
 | TTL              | How long a session or a memory is kept. A store has one TTL for sessions and one for long-term memories.                         |
 | Agent key        | The key your agent sends. It carries the `read` and `write` grants on one store.                                                 |
 
@@ -88,9 +90,11 @@ A model writes the memories, so their wording differs from one run to the next, 
 
 ## How summarization keeps a long conversation short
 
-A long conversation costs more on every turn, because your agent sends its history to the model again. Automatic summarization is a store setting that bounds the history. When a session reaches a number of messages that you set, Agent Memory replaces the older messages with a summary and keeps the most recent ones in full. Reading the session then returns the summary and the recent events.
+A long conversation costs more on every turn, because your agent sends its history to the model again. Automatic summarization is a store setting that bounds the history. When a session reaches a number of messages that you set, Agent Memory replaces the older messages with a summary and keeps the most recent ones in full. Reading the session then returns the summary and the recent messages.
 
-The kit's store has summarization off, because the sample conversation is three messages long. To turn it on when you create a store, add `--summarize`, with `--summarize-after` for the number of messages a session can hold and `--keep-recent` for the number that stay in full. [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/) has the details.
+A summary serves the conversation it belongs to, and extraction still writes long-term memories from the conversation's messages. The two work together: the summary keeps the current chat short, and the memories carry its facts into later chats.
+
+You turn summarization on when you create a store, with `--summarize`. `--summarize-after` sets the number of messages a session can hold, and `--keep-recent` sets the number that stay in full. The kit's store uses 6 and 2, which are low on purpose, so that a short sample conversation shows a summary. The defaults are 20 and 10. [Read the summary of a long conversation](#read-the-summary-of-a-long-conversation-cli) shows the result, and [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/) has the details.
 
 ## How exclusions keep sensitive data out of long-term memory
 
@@ -106,18 +110,16 @@ Exclusions apply to long-term memory. A session keeps its events as your agent s
 
 ## More that a store can do
 
-This tutorial uses sessions, extraction, recall, and direct writes. A store has more features, and each has its own page in the product documentation:
+This tutorial uses sessions, summarization, extraction, recall, hybrid search, direct writes, and Summary Views. A store has more features, and each has its own page in the product documentation:
 
-| Feature                   | What it adds                                                                                                                               | Product documentation                                                                                                             |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Custom memory types       | Memories with fields of your own, such as a shopper's size for each kind of clothing, and a prompt that tells extraction when to write one | [Custom memory types](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#custom-memory-types)  |
-| Namespaces                | Groups of sessions and memories for a user, a project, or a team, including shared namespaces whose memories several users can recall      | [Namespaces](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/)                                     |
-| Searchable session recaps | A long-term memory that sums up a whole conversation, so a later conversation can find it                                                  | [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps)         |
-| Summary Views             | A summary that Agent Memory writes from a set of long-term memories you select, and can keep current                                       | [Summary Views](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/)                               |
-| MemoryETL                 | Memories extracted from documents, with a link from each memory to its source                                                              | [MemoryETL](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/)                                      |
-| Hybrid search             | A search by the words of a query and by its meaning together, for names and product codes                                                  | [Long-term memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#search-long-term-memory) |
-| Ingestion webhooks        | A call to your own service, which reviews a message or a new memory before the store saves it                                              | [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/)                     |
-| MCP server                | Memory tools for any client that speaks the Model Context Protocol (MCP), such as a coding assistant                                       | [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/)                                      |
+| Feature                   | What it adds                                                                                                                               | Product documentation                                                                                                            |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
+| Custom memory types       | Memories with fields of your own, such as a shopper's size for each kind of clothing, and a prompt that tells extraction when to write one | [Custom memory types](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#custom-memory-types) |
+| Namespaces                | Groups of sessions and memories for a user, a project, or a team, including shared namespaces whose memories several users can recall      | [Namespaces](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/)                                    |
+| Searchable session recaps | A long-term memory that sums up a whole conversation, so a later conversation can find it                                                  | [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps)        |
+| MemoryETL                 | Memories extracted from documents, with a link from each memory to its source                                                              | [MemoryETL](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/)                                     |
+| Ingestion webhooks        | A call to your own service, which reviews a message or a new memory before the store saves it                                              | [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/)                    |
+| MCP server                | Memory tools for any client that speaks the Model Context Protocol (MCP), such as a coding assistant                                       | [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/)                                     |
 
 ## Install and set up
 
@@ -161,6 +163,7 @@ The script runs one `iris` command and prints it before it runs. The command cre
 iris agent-memory service create \
     --name shop-agent-memory \
     --database-id <database-id> \
+    --summarize --summarize-after 6 --keep-recent 2 \
     --write-env .env
 ```
 
@@ -173,21 +176,22 @@ note: IRIS_AGENT_MEMORY_API_KEY written to .env; keys are shown once and never p
 
 If `.env` already holds a store's values, the script says so and creates nothing.
 
-| Option          | What it sets                                                                                                                           |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `--name`        | The store's name                                                                                                                       |
-| `--database-id` | The database that holds the store's sessions and memories                                                                              |
-| `--write-env`   | Creates the agent's key, and writes `IRIS_AGENT_MEMORY_URL`, `IRIS_AGENT_MEMORY_STORE_ID`, and `IRIS_AGENT_MEMORY_API_KEY` to the file |
+| Option                                              | What it sets                                                                                                                           |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `--name`                                            | The store's name                                                                                                                       |
+| `--database-id`                                     | The database that holds the store's sessions and memories                                                                              |
+| `--summarize`, `--summarize-after`, `--keep-recent` | Turns on automatic summarization: a session that reaches 6 messages keeps its 2 most recent in full and a summary of the rest          |
+| `--write-env`                                       | Creates the agent's key, and writes `IRIS_AGENT_MEMORY_URL`, `IRIS_AGENT_MEMORY_STORE_ID`, and `IRIS_AGENT_MEMORY_API_KEY` to the file |
 
-The command leaves every setting of the store at its default. Each setting has an option of its own:
+The command leaves the store's other settings at their defaults. Each setting has an option of its own:
 
-| Option                                              | What it sets                                        | Default                 |
-| --------------------------------------------------- | --------------------------------------------------- | ----------------------- |
-| `--short-term-ttl`                                  | How long a session is kept                          | `30d`                   |
-| `--long-term-ttl`                                   | How long a long-term memory is kept                 | `365d`                  |
-| `--extraction-cadence`                              | How often extraction runs, from `60s` to `600s`     | `60s`                   |
-| `--summarize`, `--summarize-after`, `--keep-recent` | Automatic summarization, and its two message counts | Off, with `20` and `10` |
-| `--exclusions-prompt`                               | What extraction must keep out of long-term memory   | No prompt               |
+| Option                               | What it sets                                                                      | Default       |
+| ------------------------------------ | --------------------------------------------------------------------------------- | ------------- |
+| `--short-term-ttl`                   | How long a session is kept                                                        | `30d`         |
+| `--long-term-ttl`                    | How long a long-term memory is kept                                               | `365d`        |
+| `--extraction-cadence`               | How often extraction runs, from `60s` to `600s`                                   | `60s`         |
+| `--summarize-after`, `--keep-recent` | The two message counts of automatic summarization, when `--summarize` turns it on | `20` and `10` |
+| `--exclusions-prompt`                | What extraction must keep out of long-term memory                                 | No prompt     |
 
 The agent's key carries the `read` and `write` grants on this store, so it can read and write sessions and memories, and it can't change or delete the store. It expires after 90 days unless you set `--expires`. To create another key later, run `iris agent-memory service key <store-id>`.
 
@@ -343,7 +347,7 @@ user (cust-001): Please always ship to my Austin address, and never suggest leat
 ['shop-chat-001']
 ```
 
-The summary is `None` because summarization is off on this store. `transcript.as_messages()` returns the summary, when there is one, and the events as a list of chat messages with a `role` and a `content`, which is the form a model's chat call takes.
+The summary is `None` because this session is shorter than the six messages at which the store summarizes. `transcript.as_messages()` returns the summary, when there is one, and the events as a list of chat messages with a `role` and a `content`, which is the form a model's chat call takes.
 
 A session ID selects a session, and it isn't proof that the session belongs to the user in front of your agent. Compare `transcript.owner` with the signed-in user before you use the events.
 
@@ -357,12 +361,11 @@ iris agent-memory memories list --owner cust-001
 
 ```text
 ID                                SCOPE     TOPICS  TEXT
-4c3b4693cebf40ed9c05d96f2df66dfa  cust-001          User is looking for running shoes.
-02c1a767aab548c5ac3f37c826eabf00  cust-001          User wears size 8 running shoes.
-736001490b6248adb50be294dc7b9c1a  cust-001          User does not want leather products suggested.
-769f875b19564ec884eba6f83a17f7d9  cust-001          User prefers neutral-colored running shoes, especially gray and navy.
-5cd11b7eaee8449ea67c5c1747e87bda  cust-001          User wants purchases always shipped to User's Austin address.
-8b9be117e48443c09ae9dba513083afe  cust-001          On December 10, 2026, the assistant noted that it would show User running shoes in size 8, prioritizing gray and navy.
+3d59ef59d93d4e8a920ec6b60cd48b21  cust-001          User is looking for running shoes in size 8.
+254914450b1647aaa585c3a609f02e57  cust-001          User does not want leather products suggested.
+8087e574171e437a9ceb99e066cf8325  cust-001          User prefers neutral-colored running shoes, especially gray and navy.
+7a35b9d5bb154b92a9be279a187926f5  cust-001          User wants shipments always sent to User's Austin address.
+106b8b2577c74c5b8e3503e69b61b986  cust-001          Assistant noted on December 10, 2026 that running-shoe results should show size 8 shoes in gray and navy first.
 ```
 
 If the command prints `(no memories)`, extraction hasn't run yet, so run the command again a little later.
@@ -391,12 +394,11 @@ for item in found:
 ```
 
 ```text
-semantic: User is looking for running shoes.
-semantic: User wears size 8 running shoes.
+semantic: User is looking for running shoes in size 8.
 semantic: User does not want leather products suggested.
 semantic: User prefers neutral-colored running shoes, especially gray and navy.
-semantic: User wants purchases always shipped to User's Austin address.
-episodic: On December 10, 2026, the assistant noted that it would show User running shoes in size 8, prioritizing gray and navy.
+semantic: User wants shipments always sent to User's Austin address.
+episodic: Assistant noted on December 10, 2026 that running-shoe results should show size 8 shoes in gray and navy first.
 ```
 
 The type tells a lasting fact from an event. Maya's size and her preferences are `semantic` memories, which hold for every later conversation. What the assistant promised in this chat is an `episodic` memory, which records something that happened once. The model doesn't write an `episodic` memory on every run.
@@ -411,8 +413,8 @@ iris agent-memory memories search "Can I suggest a leather jacket to this shoppe
 
 ```text
 ID                                SCOPE     TOPICS  TEXT
-736001490b6248adb50be294dc7b9c1a  cust-001          User does not want leather products suggested.
-4c3b4693cebf40ed9c05d96f2df66dfa  cust-001          User is looking for running shoes.
+254914450b1647aaa585c3a609f02e57  cust-001          User does not want leather products suggested.
+3d59ef59d93d4e8a920ec6b60cd48b21  cust-001          User is looking for running shoes in size 8.
 ```
 
 Add `--prompt` to print the same memories as the block of text your agent puts into the model's prompt:
@@ -424,10 +426,10 @@ iris agent-memory memories search "What shoe size and colors does the shopper pr
 ```text
 What we know:
 - (cust-001) User prefers neutral-colored running shoes, especially gray and navy.
-- (cust-001) On December 10, 2026, the assistant noted that it would show User running shoes in size 8, prioritizing gray and navy.
-- (cust-001) User wears size 8 running shoes.
-- (cust-001) User is looking for running shoes.
+- (cust-001) Assistant noted on December 10, 2026 that running-shoe results should show size 8 shoes in gray and navy first.
+- (cust-001) User is looking for running shoes in size 8.
 - (cust-001) User does not want leather products suggested.
+- (cust-001) User wants shipments always sent to User's Austin address.
 ```
 
 A recall returns up to five memories unless you set `--limit`.
@@ -451,13 +453,13 @@ print(known.as_prompt())
 
 ```text
 User does not want leather products suggested.
-User is looking for running shoes.
+User is looking for running shoes in size 8.
 What we know:
 - (cust-001) User prefers neutral-colored running shoes, especially gray and navy.
-- (cust-001) On December 10, 2026, the assistant noted that it would show User running shoes in size 8, prioritizing gray and navy.
-- (cust-001) User wears size 8 running shoes.
-- (cust-001) User is looking for running shoes.
+- (cust-001) Assistant noted on December 10, 2026 that running-shoe results should show size 8 shoes in gray and navy first.
+- (cust-001) User is looking for running shoes in size 8.
 - (cust-001) User does not want leather products suggested.
+- (cust-001) User wants shipments always sent to User's Austin address.
 ```
 
 `recall` takes these arguments:
@@ -496,9 +498,9 @@ for item in results.items:
 ```text
 0.770  semantic  User prefers neutral-colored running shoes, especially gray and navy.
        from session shop-chat-001, 3 events
-0.766  episodic  On December 10, 2026, the assistant noted that it would show User running shoes in size 8, prioritizing gray and navy.
+0.758  episodic  Assistant noted on December 10, 2026 that running-shoe results should show size 8 shoes in gray and navy first.
        from session shop-chat-001, 3 events
-0.742  semantic  User wears size 8 running shoes.
+0.755  semantic  User is looking for running shoes in size 8.
        from session shop-chat-001, 3 events
 ```
 
@@ -562,7 +564,7 @@ print(known.as_prompt())
 saved cust-001-delivery-preference
 What we know:
 - (cust-001) Prefers delivery to a pickup locker on weekdays.
-- (cust-001) User wants purchases always shipped to User's Austin address.
+- (cust-001) User wants shipments always sent to User's Austin address.
 ```
 
 The memory is searchable at once, and a recall returns it together with the extracted memories. A stable `memory_id` makes the write safe to repeat: running the snippet again doesn't add a second memory. If you leave the ID out, the SDK derives one from the owner and the text.
@@ -615,6 +617,212 @@ Prefers delivery to a pickup locker on any day. ['delivery', 'pickup']
 
 An update with an old revision fails with the status `412`, and your app reads the memory again before it retries. `delete` removes the memories with the IDs you pass, and leaves the owner's sessions and other memories in place.
 
+### Search by keyword and by meaning together (Python)
+
+A search by meaning can confuse two memories that say similar things about different orders, because an order number carries little meaning. Hybrid search ranks a memory by the words it shares with the query as well as by its meaning. This snippet saves two notes about two of Maya's orders, and then asks about one of them both ways:
+
+```python
+from redis_iris.agent_memory import AgentMemory
+
+memory = AgentMemory.from_env()
+
+memory.remember(
+    "Reported that order SHOP-100002 arrived with a torn box.",
+    owner="cust-001",
+    topics=["orders"],
+    memory_id="cust-001-order-note-100002",
+)
+memory.remember(
+    "Asked to change the delivery date of order SHOP-100004.",
+    owner="cust-001",
+    topics=["orders"],
+    memory_id="cust-001-order-note-100004",
+)
+
+question = "What did the shopper say about 100004?"
+for hybrid in (False, True):
+    results = memory.client.search_long_term_memory(
+        request={"query": question, "hybrid": hybrid, "filter_": {"owner_id": {"eq": "cust-001"}}, "limit": 2}
+    )
+    print("hybrid search:" if hybrid else "search by meaning:")
+    for item in results.items:
+        score = item.hybrid_score if hybrid else item.score
+        print(f"  {score:.4f}  {item.text}")
+```
+
+```text
+search by meaning:
+  0.7303  Reported that order SHOP-100002 arrived with a torn box.
+  0.7259  Asked to change the delivery date of order SHOP-100004.
+hybrid search:
+  0.0325  Asked to change the delivery date of order SHOP-100004.
+  0.0164  Reported that order SHOP-100002 arrived with a torn box.
+```
+
+The search by meaning scores the two notes almost the same, and puts the note about the other order first. The hybrid search also ranks by the words of the question. Only one note holds the number 100004, so that note comes first, with about twice the score of the other. Use hybrid search when a name, a product code, or an order number matters as much as the topic.
+
+A hybrid result carries a `hybrid_score` in place of `score`. The two scores are on different scales, so compare a score only with the other scores of the same search. A hybrid search can't take a minimum score. The first hybrid search for an owner can fail with the status `424` while the database indexes the owner's memories, so run the snippet again if it does.
+
+### Save a longer conversation (Python)
+
+Summarization starts when a session reaches six messages on this store. Save a second conversation with Maya, on another day, in which she shops for a jacket. It has eight messages:
+
+```python
+from redis_iris.agent_memory import AgentMemory
+
+memory = AgentMemory.from_env()
+
+conversation = memory.conversation(owner="cust-001", session_id="shop-chat-002")
+turns = [
+    ("user", "Hi, I need a jacket for a hiking trip to Colorado in October."),
+    ("assistant", "Happy to help. Do you want a rain shell or an insulated jacket?"),
+    ("user", "Insulated, and it should pack small. My budget is 150 dollars."),
+    ("assistant", "I found three insulated jackets under 150 dollars that pack into their own pocket."),
+    ("user", "I usually wear a medium in jackets. Do you have them in navy?"),
+    ("assistant", "Two of the three come in navy in a medium."),
+    ("user", "Add the lighter one to my cart."),
+    ("assistant", "Done. The lighter navy jacket in a medium is in your cart."),
+]
+for role, text in turns:
+    if role == "user":
+        conversation.user(text)
+    else:
+        conversation.assistant(text)
+
+print("saved", len(turns), "messages in", conversation.session_id)
+```
+
+```text
+saved 8 messages in shop-chat-002
+```
+
+Run the snippet once, because a second run adds the eight messages again.
+
+### Read the summary of a long conversation (CLI)
+
+Summarization runs in the background and takes a few seconds. Then the session returns a summary of its older messages and its recent messages in full:
+
+```bash
+iris agent-memory sessions show shop-chat-002
+```
+
+```text
+session shop-chat-002  owner cust-001  events 4
+summary:
+  The user needs a packable insulated jacket for a hiking trip to Colorado in October, with a budget of $150. The assistant identified three insulated jackets under $150 that pack into their own pockets.
+AT                   ROLE       TEXT
+2026-12-10T17:26:18  user       I usually wear a medium in jackets. Do you have them in navy?
+2026-12-10T17:26:18  assistant  Two of the three come in navy in a medium.
+2026-12-10T17:26:19  user       Add the lighter one to my cart.
+2026-12-10T17:26:19  assistant  Done. The lighter navy jacket in a medium is in your cart.
+```
+
+If the output has eight events and no summary, run the command again a few seconds later.
+
+When the session reached six messages, Agent Memory summarized the four oldest and kept the two most recent. The last two messages arrived after that, so the session now returns one summary and four messages where it held eight. A model writes the summary, so your wording can differ.
+
+### Read the summary of a long conversation (Python)
+
+`transcript` returns the summary and the remaining events. This snippet checks every five seconds until the session has a summary:
+
+```python
+import time
+
+from redis_iris.agent_memory import AgentMemory
+
+memory = AgentMemory.from_env()
+
+conversation = memory.conversation(owner="cust-001", session_id="shop-chat-002")
+for _ in range(30):  # summarization runs in the background
+    transcript = conversation.transcript()
+    if transcript.summary:
+        break
+    time.sleep(5)
+
+print("summary:", transcript.summary)
+for event in transcript.events:
+    print(f"{event.role}: {event.text}")
+
+messages = transcript.as_messages()
+print(len(messages), "messages for the model, and the first is:")
+print(messages[0])
+```
+
+```text
+summary: The user needs a packable insulated jacket for a hiking trip to Colorado in October, with a budget of $150. The assistant identified three insulated jackets under $150 that pack into their own pockets.
+user: I usually wear a medium in jackets. Do you have them in navy?
+assistant: Two of the three come in navy in a medium.
+user: Add the lighter one to my cart.
+assistant: Done. The lighter navy jacket in a medium is in your cart.
+5 messages for the model, and the first is:
+{'role': 'system', 'content': 'Earlier in this conversation: The user needs a packable insulated jacket for a hiking trip to Colorado in October, with a budget of $150. The assistant identified three insulated jackets under $150 that pack into their own pockets.'}
+```
+
+`as_messages` puts the summary first, as a system message, and the remaining events after it. Your agent passes that list to the model and doesn't handle the summary itself.
+
+The summary shortens what the session returns. It doesn't shorten what the store learns: about a minute later, `iris agent-memory memories list --owner cust-001` also lists the memories that extraction wrote from this conversation, such as Maya's jacket size and her budget.
+
+### Sum up a shopper's memories with a Summary View (Python)
+
+A recall returns the few memories closest to one question. A Summary View serves a different need: one short text that sums up a set of memories, such as a profile of a shopper that your agent adds to every prompt. You define the view once, with a filter that selects the memories and instructions that say what to write. Agent Memory writes the text when you refresh the view:
+
+```python
+import time
+
+from redis_iris.agent_memory import AgentMemory, models
+
+memory = AgentMemory.from_env()
+
+view = memory.client.create_summary_view(
+    name="shopper-profile",
+    source=models.SummaryViewSource.LONG_TERM,
+    visibility=models.SummaryViewVisibility.PRIVATE,
+    group_by=[],
+    filter_={"owner_id": {"eq": "cust-001"}},
+    output={
+        "format_": "TEXT",
+        "instructions": "Write a short profile of this shopper for a shopping assistant: sizes, colors, materials to avoid, and delivery preferences.",
+    },
+    refresh_policy={"mode": "MANUAL"},
+)
+memory.client.refresh_summary_view(view_id=view.view_id, target=models.SummaryViewRefreshTarget.FULL)
+
+for _ in range(30):  # the refresh runs in the background
+    result = memory.client.get_summary_view_result(view_id=view.view_id)
+    if result.status.value in ("READY", "EMPTY", "FAILED"):
+        break
+    time.sleep(5)
+
+print(result.status.value, "from", result.source_memory_count, "memories")
+print(result.value.text)
+```
+
+```text
+READY from 7 memories
+Shopper profile: Looking for running shoes in size 8, preferring neutral colors—especially gray and navy—with gray and navy size-8 options shown first. Avoid leather products. Always ship to the shopper’s Austin address. Asked to change the delivery date for order SHOP-100004; order SHOP-100002 arrived with a torn box.
+```
+
+The view read every long-term memory of the owner, the extracted ones and the ones your app wrote, and a model wrote the profile from them. The result is a text for your agent's prompt. It isn't a memory, so a recall never returns it.
+
+A view keeps its definition, so your agent reads the result on every turn and refreshes the view when the memories change. This view refreshes when you ask. A view can also refresh itself as memories arrive, return structured fields in place of text, and keep one result for each owner. [Summary Views](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/) has the options.
+
+The rest of this tutorial doesn't use the view, so delete it:
+
+```python
+from redis_iris.agent_memory import AgentMemory
+
+memory = AgentMemory.from_env()
+
+for view in memory.client.list_summary_views().items:
+    if view.name == "shopper-profile":
+        memory.client.delete_summary_view(view_id=view.view_id)
+        print("deleted", view.name)
+```
+
+```text
+deleted shopper-profile
+```
+
 ## Use the memories in your agent
 
 On each turn, your agent reads both kinds of memory before it calls the model, and saves the turn afterward:
@@ -627,7 +835,7 @@ On each turn, your agent reads both kinds of memory before it calls the model, a
 
 ### Answer a turn with both kinds of memory (Python)
 
-This snippet runs that cycle for a new conversation with Maya, on another day. `call_model` stands in for your model provider's chat call:
+This snippet runs that cycle for Maya's next message in the jacket conversation. `call_model` stands in for your model provider's chat call, so the snippet needs no model key and shows exactly what the model would receive:
 
 ```python
 from redis_iris.agent_memory import AgentMemory, errors
@@ -639,7 +847,7 @@ SYSTEM_PROMPT = "You are a shopping assistant. Use what we know about the shoppe
 
 def call_model(messages):
     # Replace with your model provider's chat call.
-    return "Here are two jackets in gray and navy. Neither is leather."
+    return "Here are two waterproof hiking boots. Neither is leather."
 
 
 def answer(owner_id, session_id, message):
@@ -664,7 +872,7 @@ def answer(owner_id, session_id, message):
     return messages, reply
 
 
-messages, reply = answer("cust-001", "shop-chat-002", "Can you recommend a jacket for the fall?")
+messages, reply = answer("cust-001", "shop-chat-002", "Can you also suggest a pair of boots for the trip?")
 for message in messages:
     print(f"{message['role']}: {message['content']}")
 print("assistant:", reply)
@@ -675,13 +883,18 @@ system: You are a shopping assistant. Use what we know about the shopper as cont
 
 What we know:
 - (cust-001) User does not want leather products suggested.
+- (cust-001) User is looking for running shoes in size 8.
 - (cust-001) User prefers neutral-colored running shoes, especially gray and navy.
-- (cust-001) User is looking for running shoes.
-user: Can you recommend a jacket for the fall?
-assistant: Here are two jackets in gray and navy. Neither is leather.
+system: Earlier in this conversation: The user needs a packable insulated jacket for a hiking trip to Colorado in October, with a budget of $150. The assistant identified three insulated jackets under $150 that pack into their own pockets.
+user: I usually wear a medium in jackets. Do you have them in navy?
+assistant: Two of the three come in navy in a medium.
+user: Add the lighter one to my cart.
+assistant: Done. The lighter navy jacket in a medium is in your cart.
+user: Can you also suggest a pair of boots for the trip?
+assistant: Here are two waterproof hiking boots. Neither is leather.
 ```
 
-Maya never mentioned leather in this conversation. The session `shop-chat-002` is new, so the model's messages hold no history, and the fact comes from the long-term memory of her first chat. On her next message in this session, the transcript returns this turn as history, and after the store's next extraction, the memories include what she said here.
+The model receives three things. The system prompt holds the long-term memories that fit the request, and Maya never mentioned leather in this conversation: that memory comes from her first chat. The second message is the summary of the older part of this conversation. The messages after it are the recent ones in full, followed by the new request. Your agent made two reads to build all of it, and after the reply it saved the request and the reply to the session.
 
 Agent frameworks have a point before the model runs and a point after the turn ends. `memory.hooks()` returns a `before` and an `after` function for those two points: `before` recalls the memories for a message and returns the prompt block, and `after` saves the message and the reply. The SDK also attaches them to a LangGraph graph or to a Google Agent Development Kit (ADK) agent for you. The [developer guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/) has the examples.
 
@@ -707,7 +920,7 @@ iris agent-memory memories forget --owner cust-001
 ```
 
 ```text
-forgot owner cust-001: 2 sessions, 6 memories
+forgot owner cust-001: 2 sessions, 7 memories
 ```
 
 Deleting the store takes your Redis Cloud keys. The command deletes the store with every session and memory in it:
@@ -733,11 +946,13 @@ print(memory.recall("What shoe size and colors does the shopper prefer?", owner=
 ```
 
 ```text
-2 sessions and 6 memories deleted
+2 sessions and 7 memories deleted
 What we know: nothing yet.
 ```
 
 The snippet keeps the store. Deleting it takes the CLI, because a delete needs your Redis Cloud keys, and your code holds only the agent's key.
+
+To run this tutorial again on the same store, give the second conversation a new session ID, such as `shop-chat-003`. In our test, a session ID that had been summarized and then forgotten didn't get a summary when we saved a conversation under it again.
 
 ## Next steps
 

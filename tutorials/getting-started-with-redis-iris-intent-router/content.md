@@ -123,7 +123,7 @@ Then connect the CLI to your account:
 
 ## Create an Intent Router
 
-Create the shop's Router with the kit's script:
+Create the shop's Router with the kit's setup script, `scripts/seed/setup.py`. Run it from the kit's top folder:
 
 ```bash
 python scripts/seed/setup.py router
@@ -235,7 +235,7 @@ returns_policy 16 tool shop_policy None
 off_topic 8 handler off_topic 0.72
 ```
 
-Save the snippet to a file in the kit's folder, and run it with `.env` loaded in your shell, as in the CLI section.
+Save the snippet to a file in the kit's top folder, and run it with `.env` loaded in your shell, as in the CLI section.
 
 ## Try the Router (CLI)
 

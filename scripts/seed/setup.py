@@ -46,7 +46,7 @@ agent can record your choices without opening the file that holds your keys.
 
 The Redis Cloud keys in .env.cloud are passed only to the iris commands of the
 services step. They are never written to .env, so the scripts that play the
-agent (ask.py, try_memory.py) never receive them.
+agent (scripts/ask.py, scripts/try_memory.py) never receive them.
 """
 
 import json
@@ -73,7 +73,7 @@ SHOP_DATA = "data/shop-data.json"
 DATA_MODEL = "data/iris/context-surface.json"
 INTENTS = "data/iris/intents.json"
 FAQS = "data/iris/faqs"
-# The prefix on every tool of the Context Surface. ask.py calls the tools by this name.
+# The prefix on every tool of the Context Surface. scripts/ask.py calls the tools by this name.
 SURFACE_NAMESPACE = "shop"
 
 

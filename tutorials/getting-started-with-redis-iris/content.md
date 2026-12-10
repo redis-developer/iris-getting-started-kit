@@ -132,7 +132,7 @@ The kit holds these files:
 | `.env.example`                   | The connection values the scripts read                                                                   |
 | `AGENTS.md`                      | The setup steps for a coding agent                                                                       |
 
-The `data` folder holds the shop's own records. The `data/iris` folder holds the files that the Iris services are created from or called with.
+The `data` folder holds the shop's own records. The `data/iris` folder holds the files that the Iris services are created from or called with. The `scripts` folder holds the Python scripts: `scripts/seed/setup.py` creates the services and loads the sample data, and the other two try the services. Run every command in this series from the kit's top folder, so the paths to the scripts and the data files resolve.
 
 ### What the setup script does
 

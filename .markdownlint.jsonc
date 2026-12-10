@@ -1,0 +1,12 @@
+{
+  "default": true,
+  "MD007": { "indent": 4 },
+  "MD013": { "line_length": 1000000 },
+  "MD024": { "siblings_only": true },
+  "MD033": false,
+  "MD034": false,
+  "MD036": false,
+  "MD041": false,
+  "no-hard-tabs": false,
+  "whitespace": false
+}

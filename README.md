@@ -2,7 +2,16 @@
 
 The sample files for the [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/) tutorial. They load a small online clothing shop into your Redis Cloud database and create the four Redis Iris services over it with the `iris` command-line interface (CLI): Agent Memory, Agent Playbooks, Context Gateway with a Context Surface, and Intent Router.
 
-The tutorial explains every step, every command, and every option. This README lists only what the kit holds and the commands to run it, so the steps are documented in one place.
+The tutorials explain every step, every command, and every option. This README lists only what the kit holds and the commands to run it, so the steps are documented in one place.
+
+## Tutorials
+
+The tutorials are written in this repository, next to the files they use, and published on [redis.io/tutorials](https://redis.io/tutorials/):
+
+| Tutorial                                      | File                                                                 |
+| --------------------------------------------- | -------------------------------------------------------------------- |
+| Getting Started with Redis Iris               | `tutorials/getting-started-with-redis-iris/content.md`               |
+| Getting Started with Redis Iris Intent Router | `tutorials/getting-started-with-redis-iris-intent-router/content.md` |
 
 ## What's in the kit
 

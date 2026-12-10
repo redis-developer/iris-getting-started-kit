@@ -1,0 +1,8 @@
+{
+    "overrides": [
+        {
+            "files": ["tutorials/**/*.md"],
+            "options": { "tabWidth": 4 }
+        }
+    ]
+}

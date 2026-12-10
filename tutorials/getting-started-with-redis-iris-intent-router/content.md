@@ -129,7 +129,7 @@ Create the shop's Router with the kit's script:
 python setup.py router
 ```
 
-The script prints the `iris` command before it runs it:
+Redis Cloud assigns a Router's endpoint when it creates the Router. The script creates the Router, reads the endpoint with `iris --json intent-router service list`, and then runs this command. The command waits until the Router is ready, creates the Router's key, and writes the Router's values to `.env`:
 
 ```bash
 iris intent-router service create \
@@ -153,14 +153,12 @@ iris intent-router service create \
 | `--min-score`                           | The Router's minimum score                                                                                                           |
 | `--url`                                 | The Router's endpoint, which the CLI writes to `.env`                                                                                |
 | `--wait`, `--wait-timeout`              | Returns only when the Router is ready to take intents, and gives up after this many seconds. The default is 120.                     |
-| `--reuse`                               | Uses the Router that already has this name instead of failing, so the command can run again after a wait that timed out              |
+| `--reuse`                               | Uses the Router that already has this name instead of failing. The command can also run again after a wait that timed out.           |
 | `--write-env`                           | Creates the Router's key, and writes `IRIS_INTENT_ROUTER_URL`, `IRIS_INTENT_ROUTER_ID`, and `IRIS_INTENT_ROUTER_API_KEY` to the file |
 
 You can't change the database or the embedding model after you create the Router. A new Router can take a few minutes to become ready, so the script waits for it.
 
 The Router's key can do everything on this one Router, because `--role` defaults to `full`. The kit's script needs to define intents, which takes `write`. For an app that only matches requests, create the key with `--role read`.
-
-TBD: how the reader gets `<router-endpoint>` when no other Iris service exists yet.
 
 ## Load the shop's intents
 

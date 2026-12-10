@@ -70,6 +70,7 @@ You need Python 3.11 or later and a Redis Cloud database that Redis Iris can use
    python setup.py             # every step
    python setup.py data        # only the records
    python setup.py services    # only the four services
+   python setup.py router      # only one service: memory, playbook, gateway, or router
    python setup.py intents     # only the intents
    python setup.py faqs        # only the FAQs
    ```

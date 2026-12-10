@@ -57,7 +57,6 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit
 
 KIT = Path(__file__).resolve().parent
 ENV_FILE = KIT / ".env"
@@ -188,23 +187,19 @@ def cloud_env() -> dict[str, str]:
     return {**os.environ, **cloud}
 
 
-def router_url() -> str:
-    """The Router's endpoint. The CLI can't read it from Redis Cloud yet, so it is passed in.
+# What the Router's first create command passes as its endpoint, before Redis Cloud has assigned one.
+ENDPOINT_NOT_ASSIGNED_YET = "https://endpoint-not-assigned-yet.invalid"
 
-    Every Iris endpoint of an account is on one host that differs only in its
-    first label, so the Router's is the Agent Memory endpoint with
-    "intent-router" in place of "agent-memory". Set IRIS_INTENT_ROUTER_URL in
-    .env to use another address.
-    """
-    if is_set("IRIS_INTENT_ROUTER_URL"):
-        return os.environ["IRIS_INTENT_ROUTER_URL"]
-    if not is_set("IRIS_AGENT_MEMORY_URL"):
-        sys.exit("The Router's endpoint is not known yet. Set IRIS_INTENT_ROUTER_URL in .env, or run `python setup.py memory` first, and run this step again.")
-    host = urlsplit(os.environ["IRIS_AGENT_MEMORY_URL"]).netloc
-    first, _, rest = host.partition(".")
-    if first != "agent-memory" or not rest:
-        sys.exit("Could not work out the Router's endpoint from IRIS_AGENT_MEMORY_URL. Set IRIS_INTENT_ROUTER_URL in .env and run this step again.")
-    return f"https://intent-router.{rest}"
+
+def router_endpoint(name: str, env: dict[str, str]) -> str | None:
+    """The endpoint Redis Cloud assigned to the Router with this name, or None when the account has no such Router."""
+    listed = json.loads(iris("--json", "intent-router", "service", "list", env=env, capture=True) or "[]")
+    routers = listed.get("items", []) if isinstance(listed, dict) else listed
+    for router in routers:
+        if router.get("name") == name:
+            urls = [endpoint["url"] for endpoint in router.get("endpoints", []) if endpoint.get("url")]
+            return urls[0] if urls else None
+    return None
 
 
 def service_inputs() -> tuple[str, dict[str, str], dict[str, str]]:
@@ -288,29 +283,39 @@ def create_router() -> None:
     database, names, env = service_inputs()
     if is_set("IRIS_INTENT_ROUTER_ID"):
         print(f"services: {names['router']} is already in .env", flush=True)
-    else:
-        iris(
-            "intent-router", "service", "create",
-            "--name", names["router"],
-            "--database-id", database,
-            "--provider", "openai",
-            "--model", "text-embedding-3-small",
-            "--dimensions", "1536",
-            "--template", "custom",
-            "--min-score", "0.7",
-            "--url", router_url(),
-            # A new Router can take a few minutes to be ready. --reuse lets this step
-            # pick the Router up again if an earlier run stopped while it was waiting.
-            "--wait", "--wait-timeout", "600",
-            "--reuse",
-            "--write-env", ".env",
-            env=env,
-        )
-        load_env()
+        return
+    settings = (
+        "--name", names["router"],
+        "--database-id", database,
+        "--provider", "openai",
+        "--model", "text-embedding-3-small",
+        "--dimensions", "1536",
+        "--template", "custom",
+        "--min-score", "0.7",
+    )
+    # The CLI asks for the Router's endpoint, but Redis Cloud assigns the endpoint
+    # only when it creates the Router. So when the account has no Router with this
+    # name yet, the Router is created first, and its endpoint is read back.
+    url = router_endpoint(names["router"], env)
+    if not url:
+        iris("intent-router", "service", "create", *settings, "--url", ENDPOINT_NOT_ASSIGNED_YET, env=env)
+        url = router_endpoint(names["router"], env)
+    if not url:
+        sys.exit("Redis Cloud has not given the Router an endpoint yet. Run this step again in a minute.")
+    iris(
+        "intent-router", "service", "create", *settings,
+        "--url", url,
+        # A new Router can take a few minutes to be ready. --reuse picks up the Router
+        # created above, or one from an earlier run that stopped while it was waiting.
+        "--wait", "--wait-timeout", "600",
+        "--reuse",
+        "--write-env", ".env",
+        env=env,
+    )
+    load_env()
 
 
 def create_services() -> None:
-    # Agent Memory comes first, because the Router's endpoint is worked out from the Agent Memory endpoint.
     create_memory()
     create_playbook()
     create_gateway()

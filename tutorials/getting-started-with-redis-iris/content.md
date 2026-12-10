@@ -211,6 +211,8 @@ iris --version
 
 On a system that has no `python3` command, use `python -m venv .venv`.
 
+> **Tip:** If an `iris` command fails with `CERTIFICATE_VERIFY_FAILED`, your Python installation has no certificate bundle. Run `export SSL_CERT_FILE=$(python -m certifi)`, and run the command again.
+
 Your app's code reads only `IRIS_*` environment variables, so the same code runs on Redis Cloud or a self-managed deployment. See [SDK and CLI setup](https://redis.io/docs/latest/develop/ai/context-engine/sdk-and-cli/) for profiles and other options.
 
 ### Load the shop's records

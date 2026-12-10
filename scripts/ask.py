@@ -1,8 +1,8 @@
 """Send one shopper request through Redis Iris, with no model in the loop.
 
-    python ask.py "where is my order"
-    python ask.py "how long do refunds take"
-    python ask.py "show me running shoes under 80 dollars"
+    python scripts/ask.py "where is my order"
+    python scripts/ask.py "how long do refunds take"
+    python scripts/ask.py "show me running shoes under 80 dollars"
 
 The script plays the part of your app for the sample shop's first customer:
 
@@ -19,8 +19,11 @@ each service's answer as it is.
 
 import json
 import sys
+from pathlib import Path
 
-from setup import load_env
+# setup.py is in scripts/seed, next to this file's folder.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "seed"))
+from setup import load_env  # noqa: E402
 
 CUSTOMER_ID = "cust-001"
 
@@ -102,7 +105,7 @@ def main() -> None:
 
     known = AgentMemory.from_env().recall(request, owner=CUSTOMER_ID)
     print("3. Agent Memory:")
-    text = known.as_prompt() if known else "No memories for this customer yet. Run: python try_memory.py save"
+    text = known.as_prompt() if known else "No memories for this customer yet. Run: python scripts/try_memory.py save"
     print("\n".join(f"  {line}" for line in text.splitlines()))
 
 

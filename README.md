@@ -22,9 +22,9 @@ The tutorials are written in this repository, next to the files they use, and pu
 | `data/iris/intents.json`         | Four intents for the Intent Router, each with its example phrasings and its target                                               |
 | `data/iris/faqs/`                | Six FAQs for Agent Playbooks, one JSON file each                                                                                 |
 | `data/iris/order-filter.json`    | The arguments of one Context Gateway tool call: a customer's three most recent orders                                            |
-| `setup.py`                       | Loads the records, creates the four services, and loads the intents and the FAQs                                                 |
-| `try_memory.py`                  | Saves a short conversation to Agent Memory and recalls what the service extracted from it                                        |
-| `ask.py`                         | Sends one shopper request through the Router, then Agent Playbooks or Context Gateway, then Agent Memory                         |
+| `scripts/seed/setup.py`          | Loads the records, creates the four services, and loads the intents and the FAQs                                                 |
+| `scripts/try_memory.py`          | Saves a short conversation to Agent Memory and recalls what the service extracted from it                                        |
+| `scripts/ask.py`                 | Sends one shopper request through the Router, then Agent Playbooks or Context Gateway, then Agent Memory                         |
 | `iris.toml`                      | The CLI profile for Redis Cloud. It holds no secret.                                                                             |
 | `.env.cloud.example`             | Your two Redis Cloud keys, which let the CLI create services. Copy it to `.env.cloud`.                                           |
 | `.env.example`                   | The values the scripts read. Copy it to `.env`. The CLI adds each service's values to it.                                        |
@@ -60,35 +60,35 @@ You need Python 3.11 or later and a Redis Cloud database that Redis Iris can use
 4. Find your database's ID, and save it:
 
    ```bash
-   python setup.py databases
-   python setup.py set SHOP_DATABASE_ID <database-id>
+   python scripts/seed/setup.py databases
+   python scripts/seed/setup.py set SHOP_DATABASE_ID <database-id>
    ```
 
 5. Set up the sample shop. A new Intent Router takes about three minutes to be ready, and the script waits for it.
 
    ```bash
-   python setup.py             # every step
-   python setup.py data        # only the records
-   python setup.py services    # only the four services
-   python setup.py router      # only one service: memory, playbook, gateway, or router
-   python setup.py intents     # only the intents
-   python setup.py faqs        # only the FAQs
+   python scripts/seed/setup.py             # every step
+   python scripts/seed/setup.py data        # only the records
+   python scripts/seed/setup.py services    # only the four services
+   python scripts/seed/setup.py router      # only one service: memory, playbook, gateway, or router
+   python scripts/seed/setup.py intents     # only the intents
+   python scripts/seed/setup.py faqs        # only the FAQs
    ```
 
 6. Try the services:
 
    ```bash
-   python try_memory.py save
-   python try_memory.py recall
-   python ask.py "where is my order"
+   python scripts/try_memory.py save
+   python scripts/try_memory.py recall
+   python scripts/ask.py "where is my order"
    ```
 
-Every `setup.py` step can run again safely. The `services` step prints each `iris` command before it runs, and it skips a service whose values are already in `.env`.
+Every `scripts/seed/setup.py` step can run again safely. The `services` step prints each `iris` command before it runs, and it skips a service whose values are already in `.env`.
 
 The services are named `shop-agent-memory`, `shop-playbook`, `shop-gateway`, and `shop-router`. When your account already has services with those names, choose another first word before you run the setup:
 
 ```bash
-python setup.py set SHOP_NAME_PREFIX <your-word>
+python scripts/seed/setup.py set SHOP_NAME_PREFIX <your-word>
 ```
 
 ## Let a coding agent set it up
@@ -99,15 +99,15 @@ Open this folder in a coding agent, and ask it to set up the sample shop:
 Set up the Redis Iris sample shop in this folder. Follow AGENTS.md.
 ```
 
-The agent installs the packages, creates the two private files, and asks what to call the services. It waits while you type your two Redis Cloud keys and your database's URL into the files. It then lists your databases, asks which one to use, runs the setup, and checks the result. `AGENTS.md` tells the agent to work only through `setup.py`, and never to open the files that hold your keys or to ask you to paste a key into the chat.
+The agent installs the packages, creates the two private files, and asks what to call the services. It waits while you type your two Redis Cloud keys and your database's URL into the files. It then lists your databases, asks which one to use, runs the setup, and checks the result. `AGENTS.md` tells the agent to work only through `scripts/seed/setup.py`, and never to open the files that hold your keys or to ask you to paste a key into the chat.
 
 A coding agent that can run commands in this folder can also read the files in it. Give the Redis Cloud keys only to an agent that you trust with your Redis Cloud account, or run the `services` step yourself.
 
 ## How the two private files differ
 
-`.env.cloud` holds the two Redis Cloud keys. Together they can manage your whole Redis Cloud account. Only the `services`, `databases`, and `check` commands of `setup.py` read that file, and `check` reports only whether each key is present. `.env` holds your database's address and one key per service, which is all the scripts that play the agent receive.
+`.env.cloud` holds the two Redis Cloud keys. Together they can manage your whole Redis Cloud account. Only the `services`, `databases`, and `check` commands of `scripts/seed/setup.py` read that file, and `check` reports only whether each key is present. `.env` holds your database's address and one key per service, which is all the scripts that play the agent receive.
 
-Run `python setup.py check` at any time to see which values are set and which are missing. It prints names only, never a value.
+Run `python scripts/seed/setup.py check` at any time to see which values are set and which are missing. It prints names only, never a value.
 
 ## Clean up
 

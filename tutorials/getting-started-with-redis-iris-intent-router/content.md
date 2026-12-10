@@ -4,7 +4,7 @@
 
 An agent has to decide where each request goes before it can answer. [Intent Router](https://redis.io/intent-router/) makes that decision from the meaning of the request, with one embedding call and one vector search. No large language model (LLM) reads the request.
 
-The examples use Aisle, a sample online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the Router that the assistant asks first on every turn. Intent Router is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and it works on its own.
+The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the Router that the assistant asks first on every turn. Intent Router is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and it works on its own.
 
 ## What Intent Router is
 
@@ -117,8 +117,8 @@ Then connect the CLI to your account:
 3. List your databases, and save the ID of the one you created:
 
     ```bash
-    python setup.py databases
-    python setup.py set SHOP_DATABASE_ID <database-id>
+    python scripts/seed/setup.py databases
+    python scripts/seed/setup.py set SHOP_DATABASE_ID <database-id>
     ```
 
 ## Create an Intent Router
@@ -126,7 +126,7 @@ Then connect the CLI to your account:
 Create the shop's Router with the kit's script:
 
 ```bash
-python setup.py router
+python scripts/seed/setup.py router
 ```
 
 Redis Cloud assigns a Router's endpoint when it creates the Router. The script creates the Router, reads the endpoint with `iris --json intent-router service list`, and then runs this command. The command waits until the Router is ready, creates the Router's key, and writes the Router's values to `.env`:
@@ -181,7 +181,7 @@ The Router's sample data is the shop's intents. Each intent in `data/iris/intent
 Define the shop's intents on your Router:
 
 ```bash
-python setup.py intents
+python scripts/seed/setup.py intents
 ```
 
 Load `.env` into your shell so the `iris` CLI can read it, and list the intents:
@@ -324,7 +324,7 @@ returns_policy 0.73 can I send these back
 
 ## Use the match in your app
 
-Your app branches on the target of the best match. The kit's `ask.py` does this for the shop: it calls the order tool for `order_status`, reads the published policy for `shop_policy`, and answers `off_topic` with a redirect.
+Your app branches on the target of the best match. The kit's `scripts/ask.py` does this for the shop: it calls the order tool for `order_status`, reads the published policy for `shop_policy`, and answers `off_topic` with a redirect.
 
 A few habits keep routing reliable as your intents grow:
 

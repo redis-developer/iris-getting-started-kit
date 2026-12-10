@@ -1,16 +1,19 @@
 """Try Redis Agent Memory with the sample shop's first customer.
 
-    python try_memory.py save     # save a short conversation for customer cust-001
-    python try_memory.py recall   # search the long-term memories extracted from it
-    python try_memory.py forget   # delete every session and memory of cust-001
+    python scripts/try_memory.py save     # save a short conversation for customer cust-001
+    python scripts/try_memory.py recall   # search the long-term memories extracted from it
+    python scripts/try_memory.py forget   # delete every session and memory of cust-001
 
 Reads IRIS_AGENT_MEMORY_URL, IRIS_AGENT_MEMORY_STORE_ID and IRIS_AGENT_MEMORY_API_KEY from .env.
 """
 
 import sys
+from pathlib import Path
 import time
 
-from setup import load_env
+# setup.py is in scripts/seed, next to this file's folder.
+sys.path.insert(0, str(Path(__file__).resolve().parent / "seed"))
+from setup import load_env  # noqa: E402
 
 OWNER_ID = "cust-001"
 SESSION_ID = "shop-chat-001"

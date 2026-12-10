@@ -1,15 +1,15 @@
 """Sets up the getting-started sample shop: its records and its Redis Iris services.
 
-    python setup.py             # every step below, in order
-    python setup.py data        # only the shop records
-    python setup.py services    # only the four Iris services
-    python setup.py router      # only one service: memory, playbook, gateway, or router
-    python setup.py intents     # only the Intent Router intents
-    python setup.py faqs        # only the Agent Playbooks FAQs
+    python scripts/seed/setup.py             # every step below, in order
+    python scripts/seed/setup.py data        # only the shop records
+    python scripts/seed/setup.py services    # only the four Iris services
+    python scripts/seed/setup.py router      # only one service: memory, playbook, gateway, or router
+    python scripts/seed/setup.py intents     # only the Intent Router intents
+    python scripts/seed/setup.py faqs        # only the Agent Playbooks FAQs
 
-    python setup.py check       # which values are set and which are missing
-    python setup.py databases   # the databases of your Redis Cloud account
-    python setup.py set SHOP_DATABASE_ID 12345678   # writes one setting to .env
+    python scripts/seed/setup.py check       # which values are set and which are missing
+    python scripts/seed/setup.py databases   # the databases of your Redis Cloud account
+    python scripts/seed/setup.py set SHOP_DATABASE_ID 12345678   # writes one setting to .env
 
 What each step does:
 
@@ -58,7 +58,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-KIT = Path(__file__).resolve().parent
+# The kit's folder: this file is at scripts/seed/setup.py inside it.
+KIT = Path(__file__).resolve().parents[2]
 ENV_FILE = KIT / ".env"
 CLOUD_ENV_FILE = KIT / ".env.cloud"
 STEPS = ("data", "services", "intents", "faqs")
@@ -353,9 +354,9 @@ def check() -> None:
     if not all(filled for _, _, filled in yours):
         sys.exit("check: fill in the missing values, and run this command again.")
     if not created:
-        print("check: ready for `python setup.py`.")
+        print("check: ready for `python scripts/seed/setup.py`.")
     else:
-        print("check: the services are in .env. Try `python ask.py \"where is my order\"`.")
+        print("check: the services are in .env. Try `python scripts/ask.py \"where is my order\"`.")
 
 
 def list_databases() -> None:
@@ -382,7 +383,7 @@ def set_value(name: str, value: str) -> None:
 def main() -> None:
     if sys.argv[1:2] == ["set"]:
         if len(sys.argv) != 4:
-            sys.exit("Usage: python setup.py set SHOP_DATABASE_ID <database-id>")
+            sys.exit("Usage: python scripts/seed/setup.py set SHOP_DATABASE_ID <database-id>")
         set_value(sys.argv[2], sys.argv[3])
         return
     chosen = sys.argv[1:] or list(STEPS)

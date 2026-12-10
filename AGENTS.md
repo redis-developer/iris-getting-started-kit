@@ -6,12 +6,12 @@ The result of a setup is a `.env` file that holds the values of four Redis Iris 
 
 ## Rules
 
-- Do every step that creates or changes something in Redis Cloud or in the database through `setup.py`. It holds the `iris` options that were tested on Redis Cloud, such as the Router's endpoint and its wait time. Don't write your own `iris ... service create` commands.
-- Never open, print, or copy `.env` or `.env.cloud`. They hold the person's Redis Cloud keys, their database password, and the service keys. `python setup.py check` tells you which values are set without printing any value.
+- Do every step that creates or changes something in Redis Cloud or in the database through `scripts/seed/setup.py`. It holds the `iris` options that were tested on Redis Cloud, such as the Router's endpoint and its wait time. Don't write your own `iris ... service create` commands.
+- Never open, print, or copy `.env` or `.env.cloud`. They hold the person's Redis Cloud keys, their database password, and the service keys. `python scripts/seed/setup.py check` tells you which values are set without printing any value.
 - Never ask the person to paste a key or a password into the chat, and never put one on a command line. The person types secrets into the two files in their own editor.
-- Write to `.env` only with `python setup.py set`, which writes `SHOP_DATABASE_ID` and `SHOP_NAME_PREFIX`.
+- Write to `.env` only with `python scripts/seed/setup.py set`, which writes `SHOP_DATABASE_ID` and `SHOP_NAME_PREFIX`.
 - Never commit `.env` or `.env.cloud`. Both are in `.gitignore`.
-- Create nothing except what `setup.py` creates, and delete nothing unless the person asks.
+- Create nothing except what `scripts/seed/setup.py` creates, and delete nothing unless the person asks.
 
 ## Steps
 
@@ -35,8 +35,8 @@ The setup contacts these hosts. When you run in a sandbox that limits the networ
 | Step                                       | Hosts                                                        |
 | ------------------------------------------ | ------------------------------------------------------------ |
 | Installing the packages                    | `pypi.org` and `files.pythonhosted.org`                      |
-| `python setup.py databases` and `services` | `cloud.redis.io`                                             |
-| `python setup.py data`                     | The database's public endpoint, which is in `REDIS_URL`      |
+| `python scripts/seed/setup.py databases` and `services` | `cloud.redis.io`                                             |
+| `python scripts/seed/setup.py data`                     | The database's public endpoint, which is in `REDIS_URL`      |
 | Every other command                        | The Iris endpoints that the `services` step writes to `.env` |
 
 ### Ask the person for the secrets
@@ -53,7 +53,7 @@ When the person has no database yet, point them to the "Create a database" secti
 Then run the check:
 
 ```bash
-python setup.py check
+python scripts/seed/setup.py check
 ```
 
 Read the rows, not the exit code. The command exits with 1 until `SHOP_DATABASE_ID` is also set, and you set it in the next step. Continue when the two Redis Cloud keys and `REDIS_URL` show `set`.
@@ -63,7 +63,7 @@ Read the rows, not the exit code. The command exits with 1 until `SHOP_DATABASE_
 List the databases of the account:
 
 ```bash
-python setup.py databases
+python scripts/seed/setup.py databases
 ```
 
 Show the person the rows that have `yes` in both the `ELIGIBLE` and the `READY` columns, and ask which database holds the sample shop. It must be the database that `REDIS_URL` points to.
@@ -71,33 +71,33 @@ Show the person the rows that have `yes` in both the `ELIGIBLE` and the `READY` 
 Save the answers:
 
 ```bash
-python setup.py set SHOP_DATABASE_ID <database-id>
-python setup.py set SHOP_NAME_PREFIX <first-word>    # only when the person chose another word
+python scripts/seed/setup.py set SHOP_DATABASE_ID <database-id>
+python scripts/seed/setup.py set SHOP_NAME_PREFIX <first-word>    # only when the person chose another word
 ```
 
 ### Run the setup
 
 ```bash
-python setup.py
+python scripts/seed/setup.py
 ```
 
 The command loads the records, creates the four services, defines the intents, and publishes the FAQs. It prints every `iris` command before it runs. A new Intent Router takes about three minutes to be ready, and the script waits up to ten minutes for it, so give the command a long timeout and don't interrupt it.
 
-When a step fails, read the message that `iris` printed, fix the cause, and run `python setup.py` again. Every step can run again safely, and a service whose values are already in `.env` is not created again. Two causes are common:
+When a step fails, read the message that `iris` printed, fix the cause, and run `python scripts/seed/setup.py` again. Every step can run again safely, and a service whose values are already in `.env` is not created again. Two causes are common:
 
-- A name is already taken. Ask the person for another first word, save it with `python setup.py set SHOP_NAME_PREFIX <first-word>`, and run the setup again. A Router that was deleted keeps its name for about two minutes.
+- A name is already taken. Ask the person for another first word, save it with `python scripts/seed/setup.py set SHOP_NAME_PREFIX <first-word>`, and run the setup again. A Router that was deleted keeps its name for about two minutes.
 - The Redis Cloud keys are wrong or the API user key was deleted. Ask the person to check `.env.cloud`.
 
 ### Check the result
 
 ```bash
-python setup.py check
-python try_memory.py save
-python try_memory.py recall
-python ask.py "where is my order"
+python scripts/seed/setup.py check
+python scripts/try_memory.py save
+python scripts/try_memory.py recall
+python scripts/ask.py "where is my order"
 ```
 
-The check reports each of the four services as `in .env`. `ask.py` prints the intent that the Router matched, then the answer from Context Gateway or Agent Playbooks, then what Agent Memory recalls about the customer. `try_memory.py recall` prints what Agent Memory extracted from the saved conversation. Extraction runs in the background, so `recall` checks again every 10 seconds, for up to six minutes.
+The check reports each of the four services as `in .env`. `scripts/ask.py` prints the intent that the Router matched, then the answer from Context Gateway or Agent Playbooks, then what Agent Memory recalls about the customer. `try_memory.py recall` prints what Agent Memory extracted from the saved conversation. Extraction runs in the background, so `recall` checks again every 10 seconds, for up to six minutes.
 
 Tell the person the names of the four services, that their values are in `.env`, and that the tutorial continues at its "Intent Router" section.
 
@@ -110,4 +110,4 @@ Tell the person the names of the four services, that their values are in `.env`,
 
 - `data/shop-data.json` holds the shop's records.
 - `data/iris/` holds the files that the services are created from or called with: the data model of the Context Surface, the Router's intents, the playbook's FAQs, and the arguments of one tool call.
-- `setup.py` is the only script that creates anything. `ask.py` and `try_memory.py` play the agent and read only `.env`.
+- `scripts/seed/setup.py` is the only script that creates anything. `scripts/ask.py` and `scripts/try_memory.py` play the agent and read only `.env`.

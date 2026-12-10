@@ -1,12 +1,12 @@
 # Getting Started with Redis Iris
 
-> **TL;DR:** Redis Iris is the real-time context engine for AI agents. It offers six capabilities you can use together or on their own: Intent Router, Agent Playbooks, Agent Memory, Context Gateway, Lens, and Agent Mesh. This tutorial explains what each capability is for and how one request uses them. It also sets up the Redis Cloud workspace that every capability's tutorial starts from.
+> **TL;DR:** Redis Iris is the real-time context engine for AI agents. It offers six capabilities you can use together or on their own: Intent Router, Agent Playbooks, Agent Memory, Context Gateway, Lens, and Agent Mesh. This tutorial explains what each capability is for and how one request uses them. It also installs and connects the `iris` CLI, creates the services for a sample online shop, loads the shop's data, and sends a request through them.
 
 Agents in production often start without history, fill prompts with redundant context, and rebuild answers they have already produced. Redis Iris gives agents the right context at the right time: relevant memory, governed data access, and reusable answers and procedures.
 
-This tutorial is the first of a series. You learn what Redis Iris is, which problem each capability solves, and which capability to start with. Then you prepare a workspace: a Redis Cloud database, the records of a sample shop, and the `iris` command-line interface (CLI) connected to your account. Each capability has its own tutorial, and each one starts from this workspace.
+This tutorial is the first of a series. You learn what Redis Iris is, which problem each capability solves, and which capability to start with. Then you set up what every capability's tutorial starts from: a Redis Cloud database and the `iris` command-line interface (CLI) connected to your account. You can stop there and continue with one capability's tutorial, or create all the services, load the sample data, and send a request through them.
 
-The examples use Aisle, a sample online clothing shop with products, customers, orders, and shipments. Aisle has a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. A sample kit holds the shop's records and the commands that create the services behind that assistant, so every command in the series returns real records.
+The examples use one set of sample ecommerce data: a small online clothing shop with products, customers, orders, and shipments. The shop has a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. A sample kit holds the shop's data and the commands that create the services behind that assistant, so every command in the series returns real records.
 
 ## What's in Redis Iris
 
@@ -36,7 +36,7 @@ An agent without a context layer gets its context the expensive way. It asks a m
 
 ### How one request uses the capabilities
 
-When a shopper sends a request to Aisle's shopping assistant, the request flows through Redis Iris like this:
+When a shopper sends a request to the shop's assistant, the request flows through Redis Iris like this:
 
 ```mermaid
 graph TD
@@ -53,41 +53,29 @@ graph TD
 
 Intent Router classifies the request. Your app reads the match and sends the request to a published answer, to a tool over the shop's records, or to its own code. Agent Memory adds what the shop already knows about the shopper, and Lens records the turn.
 
-### Choose where to start
+### The getting-started tutorials
 
-Each capability works on its own, so you can adopt one and add the others later. Start with the capability that matches what your agent does today:
+Each capability works on its own, so you can adopt one and add the others later. Each one has its own tutorial with the same steps: install and set up, create the service, load the sample data, try it, and clean up. Start with the capability that matches what your agent does today:
 
-| If your agent                                                                    | Start with      |
-| -------------------------------------------------------------------------------- | --------------- |
-| Routes requests with keyword rules or an extra model call                        | Intent Router   |
-| Answers the same questions again, or follows one procedure differently each time | Agent Playbooks |
-| Forgets the user when a conversation ends                                        | Agent Memory    |
-| Connects to each data source and each MCP server separately                      | Context Gateway |
-| Gives answers you can't trace back to their context                              | Lens            |
-| Loses its progress updates when a client's connection drops                      | Agent Mesh      |
+| If your agent                                                                    | Start with                                                                                                          |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Routes requests with keyword rules or an extra model call                        | [Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/)     |
+| Answers the same questions again, or follows one procedure differently each time | [Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/) |
+| Forgets the user when a conversation ends                                        | [Getting started with Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/)       |
+| Connects to each data source and each MCP server separately                      | [Getting started with Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/) |
+| Gives answers you can't trace back to their context                              | [Getting started with Lens](https://redis.io/tutorials/getting-started-with-redis-iris-lens/)                       |
+| Loses its progress updates when a client's connection drops                      | [Getting started with Agent Mesh](https://redis.io/tutorials/getting-started-with-redis-iris-agent-mesh/)           |
 
-<!-- Future crosslink: link each capability in this table to its getting-started tutorial -->
+## The sample ecommerce data
 
-## The sample shop
+The series uses the data of a small online clothing shop. A shopping assistant needs the same four things from it that most customer-facing agents need: records to look up, questions to route, approved answers to reuse, and a customer to remember.
 
-The kit for this series holds a small copy of the Aisle shop and the scripts that load it:
-
-| File                             | What it holds                                                                                            |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `data/shop-data.json`            | The shop's records as JSON documents                                                                     |
-| `data/iris/context-surface.json` | The data model of those records. The CLI reads it to generate tools for Context Gateway.                 |
-| `data/iris/intents.json`         | Four intents for Intent Router, each with its example phrasings and its target                           |
-| `data/iris/faqs/`                | Six FAQs for Agent Playbooks, one JSON file each                                                         |
-| `data/iris/order-filter.json`    | The arguments of one Context Gateway tool call                                                           |
-| `setup.py`                       | Loads the records, creates the four services, and loads the intents and the FAQs                         |
-| `try_memory.py`                  | Saves a short conversation to Agent Memory and recalls what the service extracted from it                |
-| `ask.py`                         | Sends one shopper request through the Router, then Agent Playbooks or Context Gateway, then Agent Memory |
-| `iris.toml`                      | The CLI's profile for Redis Cloud                                                                        |
-| `.env.cloud.example`             | The two Redis Cloud keys the CLI signs in with                                                           |
-| `.env.example`                   | The connection values the scripts read                                                                   |
-| `AGENTS.md`                      | The setup steps for a coding agent                                                                       |
-
-The `data` folder holds the shop's own records. The `data/iris` folder holds the files that the Iris services are created from or called with.
+| Sample data                    | What it is                                                                 | Capability that uses it |
+| ------------------------------ | -------------------------------------------------------------------------- | ----------------------- |
+| The shop's records             | Products, customers, orders, order lines, and shipments, as JSON documents | Context Gateway         |
+| Intents                        | The kinds of request a shopper sends, each with example phrasings          | Intent Router           |
+| Frequently asked questions     | The shop's approved answers about returns, refunds, and shipping           | Agent Playbooks         |
+| A conversation with a customer | A short chat in which the customer states her preferences                  | Agent Memory            |
 
 The shop's records are stored at keys that start with `shop:`:
 
@@ -125,20 +113,41 @@ An order looks like this:
 
 The customers and the products' brand names are invented. The examples follow the first customer, Maya Patel, whose ID is `cust-001`.
 
+### What the kit holds
+
+The kit holds these files:
+
+| File                             | What it holds                                                                                            |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `data/shop-data.json`            | The shop's records as JSON documents                                                                     |
+| `data/iris/context-surface.json` | The data model of those records. The CLI reads it to generate tools for Context Gateway.                 |
+| `data/iris/intents.json`         | Four intents for Intent Router, each with its example phrasings and its target                           |
+| `data/iris/faqs/`                | Six FAQs for Agent Playbooks, one JSON file each                                                         |
+| `data/iris/order-filter.json`    | The arguments of one Context Gateway tool call                                                           |
+| `scripts/seed/setup.py`          | Loads the records, creates the four services, and loads the intents and the FAQs                         |
+| `scripts/try_memory.py`          | Saves a short conversation to Agent Memory and recalls what the service extracted from it                |
+| `scripts/ask.py`                 | Sends one shopper request through the Router, then Agent Playbooks or Context Gateway, then Agent Memory |
+| `iris.toml`                      | The CLI's profile for Redis Cloud                                                                        |
+| `.env.cloud.example`             | The two Redis Cloud keys the CLI signs in with                                                           |
+| `.env.example`                   | The connection values the scripts read                                                                   |
+| `AGENTS.md`                      | The setup steps for a coding agent                                                                       |
+
+The `data` folder holds the shop's own records. The `data/iris` folder holds the files that the Iris services are created from or called with.
+
 ### What the setup script does
 
-`setup.py` has four steps. You run the first one in this tutorial, and the other three when you create the services:
+`scripts/seed/setup.py` creates the services and loads the sample data, one step at a time:
 
-| Command                    | What it does                                                                                                                                                                  | Needs                                                                  |
-| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `python setup.py data`     | Writes the records in `data/shop-data.json` to your database as JSON documents                                                                                                | Your database's connection URL in `.env`                               |
-| `python setup.py services` | Creates Agent Memory, a playbook, a Gateway with a Context Surface, and a Router with the `iris` CLI. The CLI creates each service's API key and writes its values to `.env`. | Your database's ID in `.env`, and two Redis Cloud keys in `.env.cloud` |
-| `python setup.py intents`  | Defines the intents in `data/iris/intents.json` on the Router with the `iris` CLI                                                                                             | The Router from the `services` step                                    |
-| `python setup.py faqs`     | Creates the FAQs in `data/iris/faqs/` on the playbook and publishes them with the `iris` CLI                                                                                  | The playbook from the `services` step                                  |
+| Command                                 | What it does                                                                                                                                                                  | Needs                                                                  |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `python scripts/seed/setup.py data`     | Writes the records in `data/shop-data.json` to your database as JSON documents                                                                                                | Your database's connection URL in `.env`                               |
+| `python scripts/seed/setup.py services` | Creates Agent Memory, a playbook, a Gateway with a Context Surface, and a Router with the `iris` CLI. The CLI creates each service's API key and writes its values to `.env`. | Your database's ID in `.env`, and two Redis Cloud keys in `.env.cloud` |
+| `python scripts/seed/setup.py intents`  | Defines the intents in `data/iris/intents.json` on the Router with the `iris` CLI                                                                                             | The Router from the `services` step                                    |
+| `python scripts/seed/setup.py faqs`     | Creates the FAQs in `data/iris/faqs/` on the playbook and publishes them with the `iris` CLI                                                                                  | The playbook from the `services` step                                  |
 
 The script prints every `iris` command before it runs it, so you can run the same commands for your own project.
 
-Run without a step, `python setup.py` runs all four in order. Every step can run again safely: it replaces the records and the intents, it leaves an FAQ that didn't change as it is, and it skips a service whose values are already in `.env`.
+Run without a step, `python scripts/seed/setup.py` runs all four in order. Every step can run again safely: it replaces the records and the intents, it leaves an FAQ that didn't change as it is, and it skips a service whose values are already in `.env`.
 
 ## Prerequisites
 
@@ -147,21 +156,11 @@ Run without a step, `python setup.py` runs all four in order. Every step can run
 - Python 3.11 or later, for the `redis-iris` SDK and the `iris` CLI. JavaScript and TypeScript use per-service `@redis-iris/*` npm packages.
 - Git, to download the sample kit.
 
-## Set up your workspace
+## Install and set up
 
-Iris services store their data in a Redis Cloud database. This series uses one database for the shop's records and for every service, so create it first. Then you install the SDK and the CLI, load the shop's records, and connect the CLI to your account.
+Iris services store their data in a Redis Cloud database. This series uses one database for the shop's records and for every service, so create it first. Then you download the kit, install the SDK and the CLI, and connect the CLI to your account.
 
-> **Tip:** A coding agent can do this setup for you. See [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup).
-
-### Which capabilities need a database
-
-| Capability      | Database needed?           | How you choose the database                                                                                                      |
-| --------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Agent Memory    | Yes                        | A database ID with `--database-id`. `--database-id free` creates your account's free database first.                             |
-| Agent Playbooks | Yes                        | A database ID with `--database-id`                                                                                               |
-| Intent Router   | Yes                        | A database ID with `--database-id`                                                                                               |
-| Context Gateway | Only for a Context Surface | The ID of the database that holds your records, with `--surface-database-id`. A Gateway that serves only MCP servers needs none. |
-| Lens            | Yes                        | A Records database and a Content database, which you select in the console. You can select the same database for both.           |
+> **Tip:** A coding agent can do the steps from here to [Load the sample data](#load-the-sample-data) for you. See [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup).
 
 ### Create a database
 
@@ -215,24 +214,6 @@ On a system that has no `python3` command, use `python -m venv .venv`.
 
 Your app's code reads only `IRIS_*` environment variables, so the same code runs on Redis Cloud or a self-managed deployment. See [SDK and CLI setup](https://redis.io/docs/latest/develop/ai/context-engine/sdk-and-cli/) for profiles and other options.
 
-### Load the shop's records
-
-In `.env`, set `REDIS_URL` to the URL you copied from the database's **Connect** panel:
-
-```bash
-REDIS_URL='redis://default:<password>@<public-endpoint>:<port>'
-```
-
-Load the records:
-
-```bash
-python setup.py data
-```
-
-```text
-data: wrote 209 records (120 product, 12 customer, 20 order, 41 orderitem, 16 shipment)
-```
-
 ### Connect the CLI to Redis Cloud
 
 The CLI signs in to Redis Cloud with a pair of API keys from the console:
@@ -269,7 +250,7 @@ DATABASE ID  NAME                  ELIGIBLE  READY  PLAN  UNMET
 14826749     iris-getting-started  yes       yes    paid
 ```
 
-The parentheses run the command in a subshell, so the two keys don't stay in your terminal session. `python setup.py databases` runs the same command for you. The table has one row for each database, with its `DATABASE ID`, whether it is `ELIGIBLE` and `READY` for Agent Memory, and under `UNMET` any requirement it doesn't meet. A playbook also needs JSON and Search in the database, and a Router needs Search. A database you create with the steps above has both.
+The parentheses run the command in a subshell, so the two keys don't stay in your terminal session. `python scripts/seed/setup.py databases` runs the same command for you. The table has one row for each database, with its `DATABASE ID`, whether it is `ELIGIBLE` and `READY` for Agent Memory, and under `UNMET` any requirement it doesn't meet. A playbook also needs JSON and Search in the database, and a Router needs Search. A database you create with the steps above has both.
 
 Copy the `DATABASE ID` of the database you created to `.env`:
 
@@ -281,24 +262,32 @@ If the command fails, [Set up the CLI for Redis Cloud](https://redis.io/docs/lat
 
 ## Create the services
 
-Your workspace is now ready for any capability. You can create the four services that the CLI manages in three ways. All three run the same `iris` commands and end with the same values in `.env`:
+Your setup is now ready for any capability. You can create the four services that the CLI manages in three ways. All three run the same `iris` commands and end with the same values in `.env`:
 
-| Way                      | What you do                                                                   | Choose it when                                                             |
-| ------------------------ | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| One capability at a time | Follow the capability's tutorial, which explains its command and the options  | You want to learn a capability before you create it, or you need only some |
-| The setup script         | Run `python setup.py services`, as the next section shows                     | You want all four services running in a few minutes                        |
-| A coding agent           | Ask your agent to follow the kit's `AGENTS.md`, as the section after it shows | You already work in an agent such as Claude Code, Codex, or Cursor         |
+| Way                      | What you do                                                                                                                                   | Choose it when                                                             |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| One capability at a time | Follow the capability's tutorial, which explains its command and the options                                                                  | You want to learn a capability before you create it, or you need only some |
+| The setup script         | Run `python scripts/seed/setup.py services`, as [Create the services with the setup script](#create-the-services-with-the-setup-script) shows | You want all four services running in a few minutes                        |
+| A coding agent           | Ask your agent to follow the kit's `AGENTS.md`, as [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup) shows                | You already work in an agent such as Claude Code, Codex, or Cursor         |
 
-<!-- Future crosslink: link "the capability's tutorial" to the six getting-started tutorials -->
+You can mix the ways. `python scripts/seed/setup.py services` skips a service whose values are already in `.env`, so you can create one service from its tutorial and let the script create the rest. You create Lens in the Redis Cloud console, so the script leaves it out.
 
-You can mix the ways. `python setup.py services` skips a service whose values are already in `.env`, so you can create one service from its tutorial and let the script create the rest. You create Lens in the Redis Cloud console, so the script leaves it out.
+### Which capabilities need a database
 
-### Create every service with the setup script
+| Capability      | Database needed?           | How you choose the database                                                                                                      |
+| --------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Agent Memory    | Yes                        | A database ID with `--database-id`. `--database-id free` creates your account's free database first.                             |
+| Agent Playbooks | Yes                        | A database ID with `--database-id`                                                                                               |
+| Intent Router   | Yes                        | A database ID with `--database-id`                                                                                               |
+| Context Gateway | Only for a Context Surface | The ID of the database that holds your records, with `--surface-database-id`. A Gateway that serves only MCP servers needs none. |
+| Lens            | Yes                        | A Records database and a Content database, which you select in the console. You can select the same database for both.           |
+
+### Create the services with the setup script
 
 Create the four services with one command:
 
 ```bash
-python setup.py services
+python scripts/seed/setup.py services
 ```
 
 The script runs the `iris` commands in this order and prints each one before it runs:
@@ -347,17 +336,17 @@ A coding agent can do the setup for you, from installing the CLI to creating the
 Set up the Redis Iris sample shop in this folder. Follow AGENTS.md.
 ```
 
-`AGENTS.md` has the agent create and change things only through the kit's `setup.py`, and you supply the secrets and the choices:
+`AGENTS.md` has the agent create and change things only through the kit's `scripts/seed/setup.py`, and you supply the secrets and the choices:
 
-| Who       | What happens                                                                                                                          |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| The agent | Installs `redis-iris` in a virtual environment, creates `.env` and `.env.cloud` from the examples, and asks what to name the services |
-| You       | Type the two Redis Cloud keys into `.env.cloud` and your database's URL into `.env`, in your own editor                               |
-| The agent | Runs `python setup.py check`, which reports each value as set or missing and never prints a value                                     |
-| The agent | Lists your databases with `python setup.py databases`, and asks you which one holds the shop                                          |
-| The agent | Saves your answers with `python setup.py set`, runs `python setup.py`, and checks the result with `ask.py`                            |
+| Who       | What happens                                                                                                                                 |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| The agent | Installs `redis-iris` in a virtual environment, creates `.env` and `.env.cloud` from the examples, and asks what to name the services        |
+| You       | Type the two Redis Cloud keys into `.env.cloud` and your database's URL into `.env`, in your own editor                                      |
+| The agent | Runs `python scripts/seed/setup.py check`, which reports each value as set or missing and never prints a value                               |
+| The agent | Lists your databases with `python scripts/seed/setup.py databases`, and asks you which one holds the shop                                    |
+| The agent | Saves your answers with `python scripts/seed/setup.py set`, runs `python scripts/seed/setup.py`, and checks the result with `scripts/ask.py` |
 
-You still create the database yourself, and you get the two keys from the console as [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud) describes. When the agent has finished, continue at [Run a request end to end](#run-a-request-end-to-end).
+You still create the database yourself, and you get the two keys from the console as [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud) describes. The agent also loads the shop's records, the intents, and the FAQs. When it has finished, continue at [Test the services](#test-the-services).
 
 An agent that runs in a sandbox needs network access to `pypi.org` and `files.pythonhosted.org` for the install, to `cloud.redis.io` to create the services, and to your database and your Iris endpoints.
 
@@ -388,9 +377,52 @@ You manage all keys in one place, **Access & Identity** under **Redis Iris** in 
 
 > **Warning:** A key is written once and can't be read back from Redis Cloud. Keep your `.env` file out of source control. If you lose a key, create a new one and delete the old one.
 
-## Run a request end to end
+## Load the sample data
 
-When all four services exist, your `.env` file holds their values, and you can send a shopper's request through them. Check each connection with the CLI:
+Each service now needs its part of the sample data.
+
+### Load the shop's records
+
+Context Gateway reads the shop's records from your database.
+In `.env`, set `REDIS_URL` to the URL you copied from the database's **Connect** panel:
+
+```bash
+REDIS_URL='redis://default:<password>@<public-endpoint>:<port>'
+```
+
+Load the records:
+
+```bash
+python scripts/seed/setup.py data
+```
+
+```text
+data: wrote 209 records (120 product, 12 customer, 20 order, 41 orderitem, 16 shipment)
+```
+
+### Load the intents and the FAQs
+
+Define the shop's intents on the Router, and publish the shop's FAQs on the playbook:
+
+```bash
+python scripts/seed/setup.py intents
+python scripts/seed/setup.py faqs
+```
+
+### Save a sample conversation
+
+Save a short conversation with the shop's first customer to Agent Memory. The second command waits until the service has extracted long-term memories from the conversation:
+
+```bash
+python scripts/try_memory.py save
+python scripts/try_memory.py recall
+```
+
+## Test the services
+
+### Check each connection
+
+Your `.env` file holds the values of the four services. Check each connection with the CLI:
 
 ```bash
 set -a; source .env; set +a
@@ -402,19 +434,12 @@ iris context-gateway tools list
 
 The last command lists the tools an agent sees. The shop's Gateway shows the agent two tools: `search_tools` finds the tool for a task, and `run_tool` runs it.
 
-Give the services the shop's content. The first two commands load the Router's intents and publish the playbook's FAQs. The third saves a short conversation for Maya to Agent Memory, and the fourth waits until the service has extracted long-term memories from it:
+### Send a request through the services
+
+The kit's `scripts/ask.py` plays the part of your app for one request. It asks the Router for the intent, reads the target, calls Agent Playbooks or Context Gateway, and recalls what Agent Memory knows about Maya. It uses no model, so you see each service's answer as it is:
 
 ```bash
-python setup.py intents
-python setup.py faqs
-python try_memory.py save
-python try_memory.py recall
-```
-
-The kit's `ask.py` plays the part of your app for one request. It asks the Router for the intent, reads the target, calls Agent Playbooks or Context Gateway, and recalls what Agent Memory knows about Maya. It uses no model, so you see each service's answer as it is:
-
-```bash
-python ask.py "how long do refunds take"
+python scripts/ask.py "how long do refunds take"
 ```
 
 ```text
@@ -439,7 +464,7 @@ request: how long do refunds take
 A request about an order takes the other branch, to Context Gateway:
 
 ```bash
-python ask.py "where is my order"
+python scripts/ask.py "where is my order"
 ```
 
 ```text
@@ -471,7 +496,7 @@ The script shows the pattern your agent follows. Read the target in your app, ca
 Delete Maya's sessions and memories from Agent Memory:
 
 ```bash
-python try_memory.py forget
+python scripts/try_memory.py forget
 ```
 
 Delete the services with the CLI. Each command asks you to confirm, and a delete can't be undone:
@@ -491,17 +516,22 @@ Delete the services with the CLI. Each command asks you to confirm, and a delete
 - **Intent Router:** the Router finishes deleting after about two minutes. Until then, its name is still taken.
 - **API keys:** deleting a service keeps its keys. List a service's keys with `iris identity keys list --resource-id <service-id>`, and delete them with `iris identity keys revoke <key-id>`. You can also delete them in **Access & Identity** under **Redis Iris**.
 - **Lens:** if you created Lens, open the Lens actions menu in the console and select **Delete lens instance**. This removes the Lens data from both databases and can't be undone.
-- **The setup script:** it skips a service whose values are in `.env`. Remove the `IRIS_*` lines from `.env` before you run `python setup.py services` again.
+- **The setup script:** it skips a service whose values are in `.env`. Remove the `IRIS_*` lines from `.env` before you run `python scripts/seed/setup.py services` again.
 
 Then delete the API user key on the **API Keys** tab of **Access Management**, and delete the database if you created it for this tutorial.
 
 ## Next steps
 
-Continue with the capability you picked in [Choose where to start](#choose-where-to-start).
+### Getting-started tutorials
 
-<!-- Future crosslink: list the six getting-started tutorials here -->
+- [Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/)
+- [Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/)
+- [Getting started with Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/)
+- [Getting started with Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/)
+- [Getting started with Lens](https://redis.io/tutorials/getting-started-with-redis-iris-lens/)
+- [Getting started with Agent Mesh](https://redis.io/tutorials/getting-started-with-redis-iris-agent-mesh/)
 
-### Quickstarts
+### Product documentation
 
 - [Intent Router quickstart](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/quickstart/)
 - [Agent Playbooks quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/quickstart/)
@@ -510,7 +540,7 @@ Continue with the capability you picked in [Choose where to start](#choose-where
 - [Lens quickstart](https://redis.io/docs/latest/develop/ai/context-engine/lens/quickstart/)
 - [Agent Mesh quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-mesh/quickstart/)
 
-### Tutorials
+### More tutorials
 
 - [Build a smarter real-time AI agent with Redis Iris](https://redis.io/tutorials/redis-iris-call-agent/)
 - [Build agent memory with Redis Agent Memory and LangGraph](https://redis.io/tutorials/redis-agent-memory-with-langgraph/)

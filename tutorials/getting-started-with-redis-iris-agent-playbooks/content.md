@@ -1,6 +1,6 @@
 # Getting Started with Redis Iris Agent Playbooks
 
-> **TL;DR:** Agent Playbooks is the Redis Iris capability that holds the answers and the procedures your team has approved. You publish FAQs and skills to a playbook, and your agent finds the entry that fits a request by meaning. An FAQ returns an approved answer, and a skill returns the steps for a task. This tutorial explains how publishing and discovery work, then creates a playbook for a sample shop with the `iris` command-line interface (CLI), loads its FAQs and a skill, and retrieves them from the CLI and from Python.
+> **TL;DR:** Agent Playbooks is the Redis Iris capability that holds the answers and the procedures your team has approved. You publish FAQs and skills to a playbook, and your agent finds the entry that fits a request by meaning. An FAQ returns an approved answer, and a skill returns the steps for a task. This tutorial explains how publishing, versions, and discovery work, then creates a playbook for a sample shop, loads its FAQs and a skill, retrieves them, and publishes a new version of an answer. Every step is shown with the `iris` command-line interface (CLI) and with Python.
 
 Many of the questions an agent gets are questions your business has already answered, and many of its tasks are tasks your team already knows how to do. [Agent Playbooks](https://redis.io/agent-playbooks/) gives those answers and procedures one home. People review and publish each entry, and your agent receives only what was published.
 
@@ -79,11 +79,11 @@ The sample shop has six FAQs and one skill.
 | FAQ           | An entry that pairs a question with an approved answer                                                                                         | Six FAQs, such as `refund-timing`      |
 | Skill         | An entry that is an [Agent Skill](https://agentskills.io/home): a folder with a `SKILL.md` file of instructions, and optional supporting files | `delivery-issue-handling`              |
 | Entry key     | The readable name you give an entry when you create it. It stays the same across versions.                                                     | `refund-timing`                        |
-| Version       | An unchangeable snapshot of an entry's content. An edit adds a new version.                                                                    | Every entry is at version 1            |
+| Version       | An unchangeable snapshot of an entry's content. An edit adds a new version.                                                                    | Every entry starts at version 1        |
 | Publish       | Choosing the version that agents receive. Publishing an earlier version rolls an entry back.                                                   | The setup script publishes every entry |
 | Attributes    | Labels on an entry that a request can filter on                                                                                                | `topic: returns`, `audience: shopper`  |
 | Minimum score | The lowest score at which discovery returns an entry. A playbook has one for FAQs and one for skills.                                          | 0.70 for FAQs, and 0.68 for skills     |
-| Proposal      | A suggested entry that waits for a person to review it                                                                                         | You file one later in this tutorial    |
+| Proposal      | A suggested entry that waits for a person to review it                                                                                         | An FAQ about a student discount        |
 
 ## How publishing and discovery work
 
@@ -113,6 +113,41 @@ This design has four consequences for how you build with it:
 - **A skill's description decides its match.** Discovery matches a skill's name and description, so the description should say what the skill handles in the words a user would use.
 - **A draft can't reach an agent.** Versions that aren't published and open proposals aren't searchable.
 - **Agents can suggest, and people decide.** An agent's key can file a proposal. Accepting a proposal creates a version that isn't published, and publishing stays a separate step.
+
+## Why versions and publishing matter
+
+An approved answer changes over time: a policy is updated, a mistake is fixed, a procedure gains a step. A playbook keeps every change as a version, and a person chooses the one version that agents receive. Writing a change and serving a change are two separate steps, and that separation is what makes an approved answer safe to change:
+
+| Situation                      | With the answer in a prompt or in code           | With a playbook                                                                                                       |
+| ------------------------------ | ------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| A policy changes               | You edit the prompt and release your agent again | You add a version and publish it. Every agent that uses the playbook gets it on its next request.                     |
+| A change needs a review        | The edit is live as soon as it is saved          | The new version isn't served until a person publishes it, so a reviewer reads the exact text that agents will receive |
+| A change turns out to be wrong | You find the earlier text and release again      | You publish the earlier version again. A version never changes, so agents get the exact text they got before.         |
+| A user disputes an answer      | Nothing records which wording the user received  | Every result carries the entry key and the version, so your agent can log them with the answer                        |
+| An entry must stop for a while | You delete the text and lose it                  | You withdraw the entry. Agents stop receiving it, and its versions stay.                                              |
+
+```mermaid
+graph LR
+    V1["Version 1, published"] -->|Edit| V2["Version 2, not published. Agents still get version 1."]
+    V2 -->|Publish version 2| S2["Agents get version 2"]
+    S2 -->|Publish version 1 again| S1["Agents get version 1"]
+```
+
+The same rules hold for a skill. An edit to its instructions or to a supporting file adds a version, and agents load the published one. You add a version, publish it, and roll it back in [Change an answer with a new version](#change-an-answer-with-a-new-version).
+
+## Where new entries come from
+
+A playbook grows from three sources. All three end at the same step: a person publishes.
+
+| Source                        | How it works                                                                                                                                                                                                                                                                                                                                                        | What a person decides                                                            |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Your team                     | Your team writes FAQ files and skill folders, and the CLI or your content pipeline creates the entries                                                                                                                                                                                                                                                              | Which version to publish                                                         |
+| Your agent                    | When a request has no entry, your agent files a proposal with a suggested question and answer                                                                                                                                                                                                                                                                       | Whether to accept the proposal, and then whether to publish the entry it creates |
+| Conversations in Agent Memory | An administrator connects an [Agent Memory](https://redis.io/agent-memory/) service to the playbook. A background worker reads finished conversations, derives questions and answers from them, and compares them with the published FAQs and the open proposals. It files a proposal for a new question, or adds the conversation as evidence to an open proposal. | The same two decisions. Extraction suggests FAQs, and it never publishes.        |
+
+Evidence tells a reviewer where a suggestion came from and how often it came up. It doesn't make an answer correct, so the reviewer still checks the answer against its sources.
+
+This tutorial files one proposal from an agent and reviews it. It doesn't set up extraction, which [Automate proposal generation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#automate-proposal-generation) in the product documentation covers.
 
 ## Install and set up
 
@@ -189,11 +224,17 @@ This key can `read`, `write`, and `publish`. The CLI writes it to `.env` as `IRI
 
 In production, give your agent only the agent's key, and keep the content key with the people or the pipeline that publish.
 
-## Load the sample data (CLI)
+## Load the sample data
 
-The playbook's sample data is the shop's six FAQs and one skill.
+The playbook's sample data is the shop's six FAQs and one skill. Each step has a CLI variant and a Python variant that do the same work, so run either one.
 
-### Load the FAQs
+The `iris` commands and the Python snippets read the playbook's values from your shell. Load `.env` once in the terminal you use for the rest of this tutorial, and save each Python snippet to a file in the kit's top folder before you run it:
+
+```bash
+set -a; source .env; set +a
+```
+
+### Load the FAQs (CLI)
 
 Each file in `data/iris/faqs/` is one FAQ. The file's name is its entry key:
 
@@ -238,52 +279,10 @@ faqs: created and published the FAQs in data/iris/faqs/
 
 `faqs sync` compares the folder with the playbook. It creates an entry for each new file, adds a version for each file that changed, and with `--publish all` publishes the latest version of each. When you run the step again, every row shows `NOOP`, because nothing changed. To add an FAQ of your own, add a JSON file to the folder and run the step again.
 
-### Load the skill
-
-A skill is a folder. The shop's skill tells the assistant how to handle a late, stuck, or missing parcel:
-
-```text
-data/iris/skills/delivery-issue-handling/
-├── SKILL.md                  The skill's name, its description, and its instructions
-├── .iris-playbook.json       The entry's intents and attributes
-└── references/
-    └── next-steps.md         A supporting file: the approved next step for each situation
-```
-
-`SKILL.md` starts with the name and the description, which are the text that discovery matches. The instructions follow:
-
-```markdown
----
-name: delivery-issue-handling
-description: "Handle a late, stuck, or missing delivery: tell the shopper where the parcel is from live shipment records, and apply the shop's approved next step."
----
-
-# Delivery issue handling
-
-Use this skill when a shopper asks where an order is, or says a delivery is late, stuck, or missing.
-```
-
-Create and publish the skill:
+List what the playbook serves:
 
 ```bash
-python scripts/seed/setup.py skills
-```
-
-```text
-$ iris agent-playbooks skills sync data/iris/skills --publish all
-STATUS   ACTION   ENTRY KEY                VERSION  DETAIL
--------  -------  -----------------------  -------  ------
-APPLIED  CREATE   delivery-issue-handling  1
-APPLIED  PUBLISH  delivery-issue-handling  1
-skills: created and published the Skills in data/iris/skills/
-```
-
-Load `.env` into your shell so the `iris` CLI can read it, and list what the playbook serves:
-
-```bash
-set -a; source .env; set +a
 iris agent-playbooks faqs list
-iris agent-playbooks skills list
 ```
 
 ```text
@@ -295,14 +294,11 @@ exchanges        ent_bfd6ff5502f147e89139a2f8f204e0f1  1         version 1  2026
 delivery-times   ent_8ff793f9a06644fa9e0df8e99a057915  1         version 1  2026-12-10T13:06:35.508261+00:00
 payment-methods  ent_ee3a8364ce6940a688994c2250f9d916  1         version 1  2026-12-10T13:06:35.476714+00:00
 cancel-order     ent_acb2bd025c084a4086de4981f063f9f9  1         version 1  2026-12-10T13:06:35.022914+00:00
-ENTRY KEY                ENTRY ID                              VERSIONS  SERVING    UPDATED
------------------------  ------------------------------------  --------  ---------  --------------------------------
-delivery-issue-handling  ent_d243dde87b9446abaf26e52c2d11d53c  1         version 1  2026-12-10T13:03:19.083839+00:00
 ```
 
-The `SERVING` column shows the version that agents receive. Your entry IDs and times differ.
+`VERSIONS` counts an entry's versions, and `SERVING` shows the version that agents receive. Your entry IDs, your times, and the order of the rows differ.
 
-## Load the sample data (Python)
+### Load the FAQs (Python)
 
 Your content pipeline can create and publish the same FAQs with the SDK. `playbooks.client` is the SDK's client for the whole Agent Playbooks API, and authoring takes the content key, so the snippet passes that key to `from_env`:
 
@@ -342,15 +338,100 @@ refund-timing 1 published
 returns-policy 1 published
 ```
 
-Save the snippet to a file in the kit's top folder, and run it with `.env` loaded in your shell, as in the CLI section. `create_faq` makes version 1 of an entry, and nothing is served until `publish_faq` runs. The snippet skips an FAQ whose entry key the playbook already has, so on a playbook you loaded with the CLI it prints nothing.
+`create_faq` makes version 1 of an entry, and nothing is served until `publish_faq` runs. The snippet skips an FAQ whose entry key the playbook already has, so after the CLI variant it prints nothing.
 
-A skill is a folder of files, so load skills with `iris agent-playbooks skills sync`, which packages each folder for you.
+### Load the skill (CLI)
 
-## Try the playbook (CLI)
+A skill is a folder. The shop's skill tells the assistant how to handle a late, stuck, or missing parcel:
 
-`discover` is the call your agent makes: it returns the published FAQs and skills that match a request.
+```text
+data/iris/skills/delivery-issue-handling/
+├── SKILL.md                  The skill's name, its description, and its instructions
+├── .iris-playbook.json       The entry's intents and attributes
+└── references/
+    └── next-steps.md         A supporting file: the approved next step for each situation
+```
 
-### Find an approved answer
+`SKILL.md` starts with the name and the description, which are the text that discovery matches. The instructions follow:
+
+```markdown
+---
+name: delivery-issue-handling
+description: "Handle a late, stuck, or missing delivery: tell the shopper where the parcel is from live shipment records, and apply the shop's approved next step."
+---
+
+# Delivery issue handling
+
+Use this skill when a shopper asks where an order is, or says a delivery is late, stuck, or missing.
+```
+
+Create and publish the skill, and list the playbook's skills:
+
+```bash
+python scripts/seed/setup.py skills
+iris agent-playbooks skills list
+```
+
+```text
+$ iris agent-playbooks skills sync data/iris/skills --publish all
+STATUS   ACTION   ENTRY KEY                VERSION  DETAIL
+-------  -------  -----------------------  -------  ------
+APPLIED  CREATE   delivery-issue-handling  1
+APPLIED  PUBLISH  delivery-issue-handling  1
+skills: created and published the Skills in data/iris/skills/
+ENTRY KEY                ENTRY ID                              VERSIONS  SERVING    UPDATED
+-----------------------  ------------------------------------  --------  ---------  --------------------------------
+delivery-issue-handling  ent_d243dde87b9446abaf26e52c2d11d53c  1         version 1  2026-12-10T13:03:19.083839+00:00
+```
+
+`skills sync` packages each folder under `data/iris/skills/`, creates the entry, and publishes it.
+
+### Load the skill (Python)
+
+The API takes a skill as a ZIP archive that holds the skill's folder. The snippet builds the archive, creates the entry with the intents and attributes from `.iris-playbook.json`, and publishes it:
+
+```python
+import base64
+import io
+import json
+import os
+import zipfile
+from pathlib import Path
+
+from redis_iris.agent_playbooks import AgentPlaybooks
+
+content_key = os.environ["IRIS_AGENT_PLAYBOOKS_CONTENT_API_KEY"]
+playbooks = AgentPlaybooks.from_env({**os.environ, "IRIS_AGENT_PLAYBOOKS_API_KEY": content_key})
+existing = {entry.entry_key for entry in playbooks.client.list_skills().items}
+
+for folder in sorted(Path("data/iris/skills").iterdir()):
+    if not folder.is_dir() or folder.name in existing:
+        continue
+    package = io.BytesIO()
+    with zipfile.ZipFile(package, "w", zipfile.ZIP_DEFLATED) as archive:
+        for file in sorted(folder.rglob("*")):
+            if file.is_file() and file.name != ".iris-playbook.json":
+                archive.write(file, f"{folder.name}/{file.relative_to(folder).as_posix()}")
+    draft = playbooks.client.create_skill(
+        entry_key=folder.name,
+        package_base64=base64.b64encode(package.getvalue()).decode(),
+        content=json.loads((folder / ".iris-playbook.json").read_text(encoding="utf-8")),
+    )
+    playbooks.client.publish_skill(skill_id=draft.entry.entry_id, version=draft.version.version)
+    print(draft.entry.entry_key, draft.version.version, "published")
+```
+
+```text
+delivery-issue-handling 1 published
+```
+
+The snippet skips a skill the playbook already has, so after the CLI variant it prints nothing.
+
+## Try the playbook
+
+`discover` is the call your agent makes. It returns the published FAQs and skills that match a request.
+
+### Find an approved answer (CLI)
 
 Ask the playbook a question in words the FAQ doesn't use:
 
@@ -376,7 +457,42 @@ When will I get my refund?
 Refunds are issued within 5 business days of the returned item reaching our warehouse. Your bank may take a further 3 to 5 business days to show it. You can see the return status, including "received" and "refunded", in your Orders tab.
 ```
 
-### Find a skill and load it
+A request that no entry covers returns an empty table:
+
+```bash
+iris agent-playbooks discover "what's the weather in Paris"
+```
+
+```text
+ENTRY KEY  TYPE  VERSION  SCORE  PREVIEW  CLASS
+---------  ----  -------  -----  -------  -----
+```
+
+### Find an approved answer (Python)
+
+`AgentPlaybooks.from_env()` reads the playbook's endpoint, its ID, and the agent's key from the environment. `discover` returns the matching entries, best first, and `best_faq` is the best FAQ among them. When nothing matches, the result has no entries and its `best` is `None`:
+
+```python
+from redis_iris.agent_playbooks import AgentPlaybooks
+
+playbooks = AgentPlaybooks.from_env()
+
+found = playbooks.discover("how long until I get my money back")
+faq = found.best_faq
+print(faq.entry_key, faq.version, round(faq.score, 2))
+print(faq.faq.answer)
+
+nothing = playbooks.discover("what's the weather in Paris")
+print(nothing.best, len(nothing.entries))
+```
+
+```text
+refund-timing 1 0.83
+Refunds are issued within 5 business days of the returned item reaching our warehouse. Your bank may take a further 3 to 5 business days to show it. You can see the return status, including "received" and "refunded", in your Orders tab.
+None 0
+```
+
+### Find a skill and load it (CLI)
 
 A request about a task finds the skill:
 
@@ -440,6 +556,39 @@ iris agent-playbooks skills resource get delivery-issue-handling references/next
 
 The three calls load a little more each time: the preview for every request, the instructions for the skill your agent picks, and a supporting file for the step that needs it. A playbook with many skills adds only the previews to your agent's prompt.
 
+### Find a skill and load it (Python)
+
+`discover` returns the skill's preview. `skill` loads the instructions and lists the supporting files, and `skill_resource` reads one file by its resource ID:
+
+```python
+from redis_iris.agent_playbooks import AgentPlaybooks
+
+playbooks = AgentPlaybooks.from_env()
+
+found = playbooks.discover("my parcel is late")
+for entry in found.entries:
+    print(entry.entry_type, entry.entry_key, entry.version, round(entry.score, 2))
+
+skill = playbooks.skill(found.best_skill)
+print(skill.name, skill.version)
+print(skill.instructions.splitlines()[0])
+for resource in skill.resources:
+    print(resource.path, resource.size_bytes)
+
+next_steps = next(resource for resource in skill.resources if resource.path == "references/next-steps.md")
+file = playbooks.skill_resource(skill, next_steps.resource_id)
+print(file.text.splitlines()[0])
+```
+
+```text
+skill delivery-issue-handling 1 0.75
+delivery-issue-handling 1
+# Delivery issue handling
+SKILL.md 1266
+references/next-steps.md 719
+# Approved next steps for delivery issues
+```
+
 ### Compare more requests
 
 With the shop's entries, we got these results:
@@ -457,9 +606,9 @@ With the shop's entries, we got these results:
 
 None of these requests repeats an FAQ's question or the skill's description word for word. The playbook matches by meaning. Scores depend on the embedding model, so your numbers can differ.
 
-One request can return an FAQ and a skill. Your agent chooses: an FAQ's answer settles a general question, and the skill handles one shopper's parcel. When nothing matches, the result is empty, and your agent decides what happens next. A common choice is to hand the request to the model.
+One request can return an FAQ and a skill. Your agent chooses: an FAQ's answer settles a general question, and the skill handles one shopper's parcel. When nothing matches, your agent decides what happens next. A common choice is to hand the request to the model.
 
-### Narrow a request with a filter
+### Narrow a request with a filter (CLI)
 
 "When will my order arrive" is close to more than one entry, and the best match is about refunds:
 
@@ -491,66 +640,14 @@ delivery-issue-handling  SKILL  1        0.7005  Handle a late, stuck, or missin
 
 The filter keeps only the entries whose `topic` attribute is `delivery`. You can run the same searches in the console: the playbook's **Playground** tab shows what an agent receives for a request.
 
-## Try the playbook (Python)
+### Narrow a request with a filter (Python)
 
-`AgentPlaybooks.from_env()` reads the playbook's endpoint, its ID, and the agent's key from the environment. `discover` returns the matching entries, best first, and `best_faq` is the best FAQ among them:
-
-```python
-from redis_iris.agent_playbooks import AgentPlaybooks
-
-playbooks = AgentPlaybooks.from_env()
-
-found = playbooks.discover("how long until I get my money back")
-faq = found.best_faq
-print(faq.entry_key, faq.version, round(faq.score, 2))
-print(faq.faq.answer)
-```
-
-```text
-refund-timing 1 0.83
-Refunds are issued within 5 business days of the returned item reaching our warehouse. Your bank may take a further 3 to 5 business days to show it. You can see the return status, including "received" and "refunded", in your Orders tab.
-```
-
-For a skill, `discover` returns the preview. `skill` loads the instructions and lists the supporting files, and `skill_resource` reads one file by its resource ID:
-
-```python
-from redis_iris.agent_playbooks import AgentPlaybooks
-
-playbooks = AgentPlaybooks.from_env()
-
-found = playbooks.discover("my parcel is late")
-for entry in found.entries:
-    print(entry.entry_type, entry.entry_key, entry.version, round(entry.score, 2))
-
-skill = playbooks.skill(found.best_skill)
-print(skill.name, skill.version)
-print(skill.instructions.splitlines()[0])
-for resource in skill.resources:
-    print(resource.path, resource.size_bytes)
-
-next_steps = next(resource for resource in skill.resources if resource.path == "references/next-steps.md")
-file = playbooks.skill_resource(skill, next_steps.resource_id)
-print(file.text.splitlines()[0])
-```
-
-```text
-skill delivery-issue-handling 1 0.75
-delivery-issue-handling 1
-# Delivery issue handling
-SKILL.md 1266
-references/next-steps.md 719
-# Approved next steps for delivery issues
-```
-
-When nothing matches, the result has no entries and its `best` is `None`. A filter takes the same attribute as in the CLI, and `eq` builds it:
+`filter_` takes the same attribute filter, and `eq` builds it:
 
 ```python
 from redis_iris.agent_playbooks import AgentPlaybooks, eq
 
 playbooks = AgentPlaybooks.from_env()
-
-found = playbooks.discover("what's the weather in Paris")
-print(found.best, len(found.entries))
 
 found = playbooks.discover("when will my order arrive", filter_=eq("topic", "delivery"))
 for entry in found.entries:
@@ -558,16 +655,145 @@ for entry in found.entries:
 ```
 
 ```text
-None 0
 faq delivery-times 0.71
 skill delivery-issue-handling 0.7
 ```
 
-Save each snippet to a file in the kit's top folder, and run it with `.env` loaded in your shell.
+## Change an answer with a new version
+
+A policy changes: the shop now issues refunds within 3 business days, not 5. The new answer becomes version 2 of the same entry. Agents keep receiving version 1 until a person publishes version 2, and one more command brings version 1 back.
+
+### Add, publish, and roll back a version (CLI)
+
+Write the new answer to a file, and push it. `faqs push` adds a version when a file differs from the entry's latest version, and it doesn't publish:
+
+```bash
+sed 's/within 5 business days/within 3 business days/' data/iris/faqs/refund-timing.json > refund-timing-v2.json
+iris agent-playbooks faqs push refund-timing-v2.json
+```
+
+```text
+STATUS   ACTION  ENTRY KEY      VERSION  DETAIL
+-------  ------  -------------  -------  ------
+APPLIED  APPEND  refund-timing  2
+```
+
+The entry has two versions now, and agents still get version 1:
+
+```bash
+iris agent-playbooks faqs versions refund-timing
+iris agent-playbooks discover "how long until I get my money back"
+```
+
+```text
+refund-timing  version 2
+refund-timing  version 1
+ENTRY KEY      TYPE  VERSION  SCORE   PREVIEW                     CLASS
+-------------  ----  -------  ------  --------------------------  ----------
+refund-timing  FAQ   1        0.8254  When will I get my refund?  discovered
+```
+
+A reviewer reads the new version before any agent receives it:
+
+```bash
+iris agent-playbooks faqs show refund-timing --version 2
+```
+
+```text
+When will I get my refund?
+
+Refunds are issued within 3 business days of the returned item reaching our warehouse. Your bank may take a further 3 to 5 business days to show it. You can see the return status, including "received" and "refunded", in your Orders tab.
+```
+
+Publish version 2, and the next request gets it:
+
+```bash
+iris agent-playbooks faqs publish refund-timing --version 2
+iris agent-playbooks discover "how long until I get my money back"
+```
+
+```text
+published refund-timing version 2
+ENTRY KEY      TYPE  VERSION  SCORE   PREVIEW                     CLASS
+-------------  ----  -------  ------  --------------------------  ----------
+refund-timing  FAQ   2        0.8254  When will I get my refund?  discovered
+```
+
+No agent was changed or restarted. If the new answer turns out to be wrong, roll back by publishing version 1 again:
+
+```bash
+iris agent-playbooks faqs publish refund-timing --version 1
+iris agent-playbooks discover "how long until I get my money back"
+```
+
+```text
+published refund-timing version 1
+ENTRY KEY      TYPE  VERSION  SCORE   PREVIEW                     CLASS
+-------------  ----  -------  ------  --------------------------  ----------
+refund-timing  FAQ   1        0.8255  When will I get my refund?  discovered
+```
+
+Version 2 stays in the entry's history, so you can publish it again later. Remove the file you made with `rm refund-timing-v2.json`.
+
+### Add, publish, and roll back a version (Python)
+
+The snippet does the same for another FAQ, `delivery-times`: it adds a version with a shorter delivery time, publishes it, and rolls it back. After each step it asks the playbook what agents receive:
+
+```python
+import json
+import os
+from pathlib import Path
+
+from redis_iris.agent_playbooks import AgentPlaybooks
+
+content_key = os.environ["IRIS_AGENT_PLAYBOOKS_CONTENT_API_KEY"]
+playbooks = AgentPlaybooks.from_env({**os.environ, "IRIS_AGENT_PLAYBOOKS_API_KEY": content_key})
+question = "how long does delivery take"
+
+
+def served() -> str:
+    faq = playbooks.discover(question).best_faq
+    return f"version {faq.version}: {faq.faq.answer.split('.')[0]}."
+
+
+entry = next(faq for faq in playbooks.client.list_faqs().items if faq.entry_key == "delivery-times")
+faq = json.loads(Path("data/iris/faqs/delivery-times.json").read_text(encoding="utf-8"))
+answer = faq["answer"].replace("3 to 5 business days", "2 to 4 business days")
+
+draft = playbooks.client.append_faq_version(
+    faq_id=entry.entry_id,
+    content={
+        "intents": faq["intents"],
+        "attributes": faq["attributes"],
+        "payload": {"faq": {"question": faq["question"], "answer": answer}},
+    },
+)
+print("added version", draft.version.version)
+print("agents get", served())
+
+playbooks.client.publish_faq(faq_id=entry.entry_id, version=draft.version.version)
+print("after publishing, agents get", served())
+
+playbooks.client.publish_faq(faq_id=entry.entry_id, version=1)
+print("after rolling back, agents get", served())
+```
+
+```text
+added version 2
+agents get version 1: Standard delivery takes 3 to 5 business days from the day your order ships.
+after publishing, agents get version 2: Standard delivery takes 2 to 4 business days from the day your order ships.
+after rolling back, agents get version 1: Standard delivery takes 3 to 5 business days from the day your order ships.
+```
+
+`append_faq_version` adds the version, and `publish_faq` chooses the version that agents receive, for a new version and for a rollback alike.
 
 ## Propose, review, and publish an FAQ
 
-A shopper asks about a student discount, and the playbook has no entry for it. Your agent can't publish, but its key can file a proposal for a person to review:
+A shopper asks about a student discount, and the playbook has no entry for it. Your agent can't publish, but its key can file a proposal for a person to review.
+
+### Propose an FAQ (Python)
+
+Your agent files the proposal with the SDK and the agent's key:
 
 ```python
 from redis_iris.agent_playbooks import AgentPlaybooks
@@ -588,7 +814,11 @@ print(proposal.proposal_id, proposal.state)
 prp_ad7bb5dcf8b344ca9b9a7111490a4c38 OPEN
 ```
 
-Filing an identical proposal again returns the existing one, so an agent that proposes the same answer on many turns doesn't fill the inbox. The reviewer sees the proposal in the playbook's inbox:
+Filing an identical proposal again returns the existing one, so an agent that proposes the same answer on many turns doesn't fill the inbox.
+
+### Review and publish the proposal (CLI)
+
+The reviewer sees the proposal in the playbook's inbox:
 
 ```bash
 iris agent-playbooks proposals list
@@ -637,6 +867,39 @@ student-discount  FAQ   1        0.8941  Do you offer a student discount?  disco
 
 The answer reached agents only after two decisions by a person: accepting the proposal, and publishing the version. To stop serving an entry and keep its versions, withdraw it with `iris agent-playbooks faqs withdraw <entry-key>`. Publishing a version serves the entry again.
 
+### Review and publish the proposal (Python)
+
+A review tool of your own can do the same with the content key. The snippet reads each open proposal, accepts it, and publishes the version that the acceptance created:
+
+```python
+import os
+
+from redis_iris.agent_playbooks import AgentPlaybooks
+
+content_key = os.environ["IRIS_AGENT_PLAYBOOKS_CONTENT_API_KEY"]
+playbooks = AgentPlaybooks.from_env({**os.environ, "IRIS_AGENT_PLAYBOOKS_API_KEY": content_key})
+question = "is there a discount for students"
+
+for proposal in playbooks.client.list_proposals(view="INBOX").items:
+    candidate = playbooks.client.get_proposal(proposal_id=proposal.proposal_id).action.add.candidate
+    print("proposed:", candidate.content.payload.faq.question)
+
+    accepted = playbooks.client.accept_proposal(proposal_id=proposal.proposal_id, expected_revision=proposal.revision)
+    created = accepted.result.version_created
+    print("accepted as version", created.version, "| agents find:", playbooks.discover(question).best)
+
+    playbooks.client.publish_faq(faq_id=created.entry_id, version=created.version)
+    print("published | agents find:", playbooks.discover(question).best.entry_key)
+```
+
+```text
+proposed: Do you offer a student discount?
+accepted as version 1 | agents find: None
+published | agents find: student-discount
+```
+
+`expected_revision` is the revision the reviewer read, so the playbook refuses the acceptance if the proposal changed in between. After the CLI variant the inbox is empty, and the snippet prints nothing.
+
 ## Use the result in your agent
 
 Your agent branches on the kind of the best entry. The kit's `scripts/ask.py` does this for the shop's policy questions: it answers with the best FAQ, and prints the FAQ's entry key, version, and score with the answer.
@@ -646,6 +909,7 @@ A few habits keep a playbook reliable as it grows:
 - **Send an FAQ's answer as it is, or give it to the model.** Sending it as it is needs no model call. Giving it to the model lets the model fit the approved text to the shopper's situation.
 - **Load a skill only when your agent picks it.** The preview is enough to choose. The instructions and the supporting files enter the prompt only for the task that needs them.
 - **Record the entry key and the version with each answer.** They tell you later which version of a policy a user received.
+- **Change an answer with a new version.** Add the version, have a person read it, and publish it. Keep the earlier version for a rollback.
 - **Treat the score as similarity.** A score says how close the request is to an entry's text. It doesn't say that the entry is the right one, so test real requests before you change a minimum score.
 - **Keep the content key away from your agent.** The agent's key can read and propose. Only the people or the pipeline that publish need the key that can write.
 - **Handle a failed call apart from an empty result.** An empty result means the playbook has no entry for the request. A failed call means your agent doesn't know yet, so it shouldn't answer as if no approved answer exists.
@@ -705,6 +969,7 @@ The snippet keeps the playbook. Deleting the playbook takes the CLI, because a d
 
 - [Agent Playbooks quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/quickstart/)
 - [Agent Playbooks concepts](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/), for versions, publication, proposals, and extraction
+- [Proposals](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/), for reviewing proposals and for extraction from Agent Memory
 - [Integrate Agent Playbooks with an agent](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/agent-integration/)
 - [Getting started with Redis Iris Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/), the capability that decides when a request goes to the playbook
 - [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together

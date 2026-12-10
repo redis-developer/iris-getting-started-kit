@@ -32,12 +32,12 @@ Activate the virtual environment in every later command, so `python` and `iris` 
 
 The setup contacts these hosts. When you run in a sandbox that limits the network, ask the person to allow them before you start:
 
-| Step                                       | Hosts                                                        |
-| ------------------------------------------ | ------------------------------------------------------------ |
-| Installing the packages                    | `pypi.org` and `files.pythonhosted.org`                      |
+| Step                                                    | Hosts                                                        |
+| ------------------------------------------------------- | ------------------------------------------------------------ |
+| Installing the packages                                 | `pypi.org` and `files.pythonhosted.org`                      |
 | `python scripts/seed/setup.py databases` and `services` | `cloud.redis.io`                                             |
 | `python scripts/seed/setup.py data`                     | The database's public endpoint, which is in `REDIS_URL`      |
-| Every other command                        | The Iris endpoints that the `services` step writes to `.env` |
+| Every other command                                     | The Iris endpoints that the `services` step writes to `.env` |
 
 ### Ask the person for the secrets
 

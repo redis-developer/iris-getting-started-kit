@@ -6,6 +6,8 @@ An agent that forgets its users makes them repeat themselves. A shopper states h
 
 The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the store that lets the assistant remember what a shopper told it. Agent Memory is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and it works on its own.
 
+This tutorial uses the CLI and Python. The [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/) shows the same calls in TypeScript and with cURL. Each section below links to the documentation page that goes deeper, and [Next steps](#next-steps) lists every page.
+
 ## What Agent Memory is
 
 Agent Memory is a memory service for AI agents. One Agent Memory service is a store, and a store holds two kinds of memory:
@@ -26,6 +28,18 @@ graph LR
 ```
 
 A store keeps its sessions and memories in a Redis database in your Redis Cloud account, which you choose when you create the store.
+
+Your agent reaches a store through the Python or TypeScript SDK, the store's [REST API](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/api-reference/), or its [MCP server](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/), and you inspect a store with the `iris` CLI. A store works with any agent framework and any model provider.
+
+The two kinds of memory work like a person's memory. This comparison follows the [Agent Memory overview](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/#memory-types):
+
+| A person's memory | What it holds                             | In Agent Memory                           |
+| ----------------- | ----------------------------------------- | ----------------------------------------- |
+| Working memory    | What is being discussed now               | Session memory                            |
+| Episodic memory   | What happened in one past conversation    | A long-term memory of the type `episodic` |
+| Semantic memory   | Facts and preferences that hold over time | A long-term memory of the type `semantic` |
+
+To watch both kinds of memory change during a conversation before you create anything, try the [Agent Memory interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/). It runs in your browser and needs no service.
 
 ## The problem Agent Memory solves
 
@@ -75,6 +89,8 @@ The last row matters most. An agent key that can read a store can read every use
 | TTL              | How long a session or a memory is kept. A store has one TTL for sessions and one for long-term memories.                         |
 | Agent key        | The key your agent sends. It carries the `read` and `write` grants on one store.                                                 |
 
+Your app supplies some of these IDs, and the store supplies others. [Identify users and conversations](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#identify-users-and-conversations) lists each ID with who sets it.
+
 ## How a conversation becomes long-term memories
 
 Your agent never asks for an extraction. It saves the messages of a conversation, and the store does the rest:
@@ -84,7 +100,7 @@ Your agent never asks for an extraction. It saves the messages of a conversation
 3. A language model writes each fact worth keeping as one short memory, and gives it a type. Agent Memory compares the new facts with the memories the store already holds, to avoid saving the same fact twice.
 4. Agent Memory stores each memory with the session's owner, the session's ID, and a link to the events it came from, and indexes its text for search by meaning.
 
-The interval is a store setting from 60 to 600 seconds, and the kit's store uses 60 seconds. Until an extraction has run, a new fact is only in the session. Your agent still has it for the rest of that conversation, because it reads the session on every turn.
+[Background summarization and extraction](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/#background-summarization-and-extraction) shows the two background jobs in one diagram. The interval is a store setting from 60 to 600 seconds, and the kit's store uses 60 seconds. Until an extraction has run, a new fact is only in the session. Your agent still has it for the rest of that conversation, because it reads the session on every turn.
 
 A model writes the memories, so their wording differs from one run to the next, and the model doesn't write a memory for every sentence. Redis Cloud provides the model by default. To use your own provider's key, see [Configure AI models for Agent Memory](https://redis.io/docs/latest/operate/iris/agent-memory/model-configuration/).
 
@@ -94,7 +110,17 @@ A long conversation costs more on every turn, because your agent sends its histo
 
 A summary serves the conversation it belongs to, and extraction still writes long-term memories from the conversation's messages. The two work together: the summary keeps the current chat short, and the memories carry its facts into later chats.
 
-You turn summarization on when you create a store, with `--summarize`. `--summarize-after` sets the number of messages a session can hold, and `--keep-recent` sets the number that stay in full. The kit's store uses 6 and 2, which are low on purpose, so that a short sample conversation shows a summary. The defaults are 20 and 10. [Read the summary of a long conversation](#read-the-summary-of-a-long-conversation-cli) shows the result, and [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/) has the details.
+You turn summarization on when you create a store, with `--summarize`. `--summarize-after` sets the number of messages a session can hold, and `--keep-recent` sets the number that stay in full. The kit's store uses 6 and 2, which are low on purpose, so that a short sample conversation shows a summary. The defaults are 20 and 10. A store that you create in the Redis Cloud console has summarization on from the start. [Read the summary of a long conversation](#read-the-summary-of-a-long-conversation-cli) shows the result, and [Configure automatic summarization](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#configure-automatic-summarization) has the details.
+
+Agent Memory writes three kinds of summary, and each one serves a different need:
+
+| Summary                  | What it sums up                             | Where your agent reads it                                      | Use it to                                                    |
+| ------------------------ | ------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------ |
+| Session summary          | The older messages of one session           | In the session, before the recent messages                     | Continue the same conversation                               |
+| Searchable session recap | One whole conversation                      | In long-term memory, as a memory of the type `session_summary` | Recall an earlier conversation in a later one                |
+| Summary View             | A set of long-term memories that you select | In the view's result                                           | Add a standing text, such as a user's profile, to the prompt |
+
+This tutorial shows the first and the third. A store writes recaps only when you turn them on, and [Store searchable session recaps](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps) shows how.
 
 ## How exclusions keep sensitive data out of long-term memory
 
@@ -108,18 +134,20 @@ A detector either removes the matched text from a memory or drops the memory. De
 
 Exclusions apply to long-term memory. A session keeps its events as your agent sent them, and the extraction model reads them, so keep secrets out of the messages your agent saves. You set the semantic prompt with `--exclusions-prompt` when you create a store, and the detectors in the Redis Cloud console. [Create an Agent Memory service](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/#sensitive-data-exclusions) lists every setting.
 
+To see an exclusion work, [Test semantic exclusions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#test-semantic-exclusions) saves a message that holds a made-up booking code and checks that the code stays out of the extracted memory. [Direct-write exclusions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#direct-write-exclusions) describes what a detector does to a memory your app writes.
+
 ## More that a store can do
 
 This tutorial uses sessions, summarization, extraction, recall, hybrid search, direct writes, and Summary Views. A store has more features, and each has its own page in the product documentation:
 
-| Feature                   | What it adds                                                                                                                               | Product documentation                                                                                                            |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
-| Custom memory types       | Memories with fields of your own, such as a shopper's size for each kind of clothing, and a prompt that tells extraction when to write one | [Custom memory types](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#custom-memory-types) |
-| Namespaces                | Groups of sessions and memories for a user, a project, or a team, including shared namespaces whose memories several users can recall      | [Namespaces](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/)                                    |
-| Searchable session recaps | A long-term memory that sums up a whole conversation, so a later conversation can find it                                                  | [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps)        |
-| MemoryETL                 | Memories extracted from documents, with a link from each memory to its source                                                              | [MemoryETL](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/)                                     |
-| Ingestion webhooks        | A call to your own service, which reviews a message or a new memory before the store saves it                                              | [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/)                    |
-| MCP server                | Memory tools for any client that speaks the Model Context Protocol (MCP), such as a coding assistant                                       | [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/)                                     |
+| Feature                   | What it adds                                                                                                                               | Product documentation                                                                                                                                                                                                    |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Custom memory types       | Memories with fields of your own, such as a shopper's size for each kind of clothing, and a prompt that tells extraction when to write one | [Custom memory types](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#custom-memory-types)                                                                                         |
+| Namespaces                | Groups of sessions and memories for a user, a project, or a team, including shared namespaces whose memories several users can recall      | [Namespaces](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/) and [Namespace routing](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/namespace-routing/) |
+| Searchable session recaps | A long-term memory that sums up a whole conversation, so a later conversation can find it                                                  | [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps)                                                                                                |
+| MemoryETL                 | Memories extracted from documents, with a link from each memory to its source                                                              | [MemoryETL](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/)                                                                                                                             |
+| Ingestion webhooks        | A call to your own service, which reviews a message or a new memory before the store saves it                                              | [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/)                                                                                                            |
+| MCP server                | Memory tools for any client that speaks the Model Context Protocol (MCP), such as a coding assistant                                       | [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/)                                                                                                                             |
 
 ## Install and set up
 
@@ -148,6 +176,8 @@ Then connect the CLI to your account:
     python scripts/seed/setup.py databases
     python scripts/seed/setup.py set SHOP_DATABASE_ID <database-id>
     ```
+
+A store can use a database that shows `yes` in the list's `ELIGIBLE` and `READY` columns. [Prerequisites and limitations](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/#prerequisites-and-limitations) lists what a database needs.
 
 ## Create a store
 
@@ -193,9 +223,11 @@ The command leaves the store's other settings at their defaults. Each setting ha
 | `--summarize-after`, `--keep-recent` | The two message counts of automatic summarization, when `--summarize` turns it on | `20` and `10` |
 | `--exclusions-prompt`                | What extraction must keep out of long-term memory                                 | No prompt     |
 
+These are the defaults of the CLI. A store that you create in the Redis Cloud console starts with other values: it keeps a session for 24 hours, runs extraction every 5 minutes, and has summarization on. [Memory configuration](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/#memory-configuration) describes each setting in the console.
+
 The agent's key carries the `read` and `write` grants on this store, so it can read and write sessions and memories, and it can't change or delete the store. It expires after 90 days unless you set `--expires`. To create another key later, run `iris agent-memory service key <store-id>`.
 
-To read a store's settings, load your Redis Cloud keys and run `iris agent-memory service show <store-id>`. To change them, edit the store on its **Configuration** tab in the Redis Cloud console, as [View and edit service configuration](https://redis.io/docs/latest/operate/iris/agent-memory/view-service/) describes.
+To read a store's settings, load your Redis Cloud keys and run `iris agent-memory service show <store-id>`. To change them, edit the store on its **Configuration** tab in the Redis Cloud console, as [View and edit service configuration](https://redis.io/docs/latest/operate/iris/agent-memory/view-service/#configuration-tab) describes. A store can also run on your own infrastructure, and [Deploy Agent Memory on Kubernetes](https://redis.io/docs/latest/operate/iris/agent-memory/self-managed/) covers that.
 
 ## Load the sample data
 
@@ -248,6 +280,8 @@ saved evt_d75a5b97590945319b4d032a02a4ce3c in shop-chat-001
 `AgentMemory.from_env()` reads the three `IRIS_AGENT_MEMORY_*` values. The first message of a session sets the session's owner. A user message carries the owner's ID as its actor, and an assistant message carries `assistant`, or the `assistant_id` you pass to `from_env`. If you leave out `session_id`, the SDK generates one, which you read from `conversation.session_id`.
 
 In your own app, your agent makes these calls on every turn: one for the user's message and one for its reply.
+
+[Add session events](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#add-session-events) lists every field of an event, including the metadata your app can attach to a message.
 
 ## Try Agent Memory
 
@@ -351,6 +385,8 @@ The summary is `None` because this session is shorter than the six messages at w
 
 A session ID selects a session, and it isn't proof that the session belongs to the user in front of your agent. Compare `transcript.owner` with the signed-in user before you use the events.
 
+[Retrieve conversation context](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#retrieve-conversation-context) covers this read. To fetch only the last messages of a long conversation, see [Read part of a transcript](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#read-part-of-a-transcript). To build a list of a user's conversations with filters, sorting, and pages, see [List and sort sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/list-sessions/).
+
 ### List the memories that Agent Memory extracted (CLI)
 
 Extraction runs in the background on the store's interval, so wait about a minute after you save the conversation. Then list every long-term memory the store holds for Maya:
@@ -402,6 +438,8 @@ episodic: Assistant noted on December 10, 2026 that running-shoe results should 
 ```
 
 The type tells a lasting fact from an event. Maya's size and her preferences are `semantic` memories, which hold for every later conversation. What the assistant promised in this chat is an `episodic` memory, which records something that happened once. The model doesn't write an `episodic` memory on every run.
+
+If a memory you expect doesn't appear after a few minutes, [Handle long-term recall](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#handle-long-term-recall) lists what to check: the store's extraction settings, the memory type, and the owner in your request.
 
 ### Recall the memories that fit a question (CLI)
 
@@ -473,6 +511,8 @@ What we know:
 | `topics`    | Returns only memories that carry one of these topics                          |
 | `shared`    | Also searches the shared namespaces with these names                          |
 
+[Search long-term memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#search-long-term-memory) covers every filter of a search, and [Recall shared memories](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/#recall-shared-memories) covers `shared`.
+
 ### See the score and the source of a memory (Python)
 
 `recall` returns a memory's text, type, and topics. The SDK's `client` property exposes every operation of the service, and its search returns the whole record: the similarity score of each match, and the session and the events it was extracted from:
@@ -505,6 +545,8 @@ for item in results.items:
 ```
 
 A score closer to 1 means the memory is closer in meaning to the query. The source lets your app show where a fact came from, which helps when a user asks why the assistant believes something.
+
+[Memory fields](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#memory-fields) lists what a record holds, and [Trace memories to their sources](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/#trace-memories-to-their-sources) shows how to read all of a memory's evidence.
 
 ### Keep one shopper's memories apart from another's (CLI)
 
@@ -539,6 +581,8 @@ What we know: nothing yet.
 
 The store returns whatever owner the request names. Your app sets the owner from the user it signed in, and never from the model's output or from a value the browser sent.
 
+[Authorize every memory request](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#authorize-every-memory-request) describes the checks your app makes for personal memories, for shared memories, and for a record it reads by ID.
+
 ### Save a memory directly (Python)
 
 Some facts don't come from a conversation. A shopper sets a delivery preference on her account page, and your app already knows what to store. `remember` writes one long-term memory, and no extraction is involved:
@@ -569,6 +613,8 @@ What we know:
 
 The memory is searchable at once, and a recall returns it together with the extracted memories. A stable `memory_id` makes the write safe to repeat: running the snippet again doesn't add a second memory. If you leave the ID out, the SDK derives one from the owner and the text.
 
+[Create long-term memories](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#create-long-term-memories) covers writing several memories in one request and retrying a write safely.
+
 ### Narrow a recall by topic (Python)
 
 The CLI's `search` command takes an owner and a limit. The SDK takes the other filters too. The extracted memories in this store carry no topics, so a recall for the topic `delivery` returns only the memory your app wrote:
@@ -586,6 +632,8 @@ print(known.as_prompt())
 What we know:
 - (cust-001) Prefers delivery to a pickup locker on weekdays.
 ```
+
+A search can also run with filters and no question. [Filter and sort without semantic search](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#filter-and-sort-without-semantic-search) shows one that returns an owner's most recently updated memories.
 
 ### Update and delete a memory (Python)
 
@@ -616,6 +664,8 @@ Prefers delivery to a pickup locker on any day. ['delivery', 'pickup']
 ```
 
 An update with an old revision fails with the status `412`, and your app reads the memory again before it retries. `delete` removes the memories with the IDs you pass, and leaves the owner's sessions and other memories in place.
+
+[Update a memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#update-a-memory) explains the difference between changing some fields and replacing the whole memory, and [Prevent lost updates](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#prevent-lost-updates) covers the revision.
 
 ### Search by keyword and by meaning together (Python)
 
@@ -662,6 +712,8 @@ hybrid search:
 The search by meaning scores the two notes almost the same, and puts the note about the other order first. The hybrid search also ranks by the words of the question. Only one note holds the number 100004, so that note comes first, with about twice the score of the other. Use hybrid search when a name, a product code, or an order number matters as much as the topic.
 
 A hybrid result carries a `hybrid_score` in place of `score`. The two scores are on different scales, so compare a score only with the other scores of the same search. A hybrid search can't take a minimum score. The first hybrid search for an owner can fail with the status `424` while the database indexes the owner's memories, so run the snippet again if it does.
+
+[Combine keyword and semantic search](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#combine-keyword-and-semantic-search) describes how the two rankings are combined.
 
 ### Save a longer conversation (Python)
 
@@ -762,6 +814,8 @@ assistant: Done. The lighter navy jacket in a medium is in your cart.
 
 The summary shortens what the session returns. It doesn't shorten what the store learns: about a minute later, `iris agent-memory memories list --owner cust-001` also lists the memories that extraction wrote from this conversation, such as Maya's jacket size and her budget.
 
+[Try automatic summarization](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#try-automatic-summarization) runs the same test with the documentation's travel example.
+
 ### Sum up a shopper's memories with a Summary View (Python)
 
 A recall returns the few memories closest to one question. A Summary View serves a different need: one short text that sums up a set of memories, such as a profile of a shopper that your agent adds to every prompt. You define the view once, with a filter that selects the memories and instructions that say what to write. Agent Memory writes the text when you refresh the view:
@@ -804,7 +858,9 @@ Shopper profile: Looking for running shoes in size 8, preferring neutral colorsâ
 
 The view read every long-term memory of the owner, the extracted ones and the ones your app wrote, and a model wrote the profile from them. The result is a text for your agent's prompt. It isn't a memory, so a recall never returns it.
 
-A view keeps its definition, so your agent reads the result on every turn and refreshes the view when the memories change. This view refreshes when you ask. A view can also refresh itself as memories arrive, return structured fields in place of text, and keep one result for each owner. [Summary Views](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/) has the options.
+A view keeps its definition, so your agent reads the result on every turn and refreshes the view when the memories change. This view refreshes when you ask. A view can also refresh itself as memories arrive, return structured fields in place of text, and keep one result for each owner. [Choose structured output and continuous refresh](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/#choose-structured-output-and-continuous-refresh) and [Filter and group sources](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/#filter-and-group-sources) have the options.
+
+Check the result before your agent uses it. The status `EMPTY` means that no memory matched the filter, and `FAILED` means that the refresh didn't finish, so the result can have no text in both cases. A result also says whether its memories changed after it was written, and how many of the memories the text covers. [Handle asynchronous result states](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/#handle-asynchronous-result-states) and [Check coverage and manage definitions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/#check-coverage-and-manage-definitions) describe those fields.
 
 The rest of this tutorial doesn't use the view, so delete it:
 
@@ -896,7 +952,9 @@ assistant: Here are two waterproof hiking boots. Neither is leather.
 
 The model receives three things. The system prompt holds the long-term memories that fit the request, and Maya never mentioned leather in this conversation: that memory comes from her first chat. The second message is the summary of the older part of this conversation. The messages after it are the recent ones in full, followed by the new request. Your agent made two reads to build all of it, and after the reply it saved the request and the reply to the session.
 
-Agent frameworks have a point before the model runs and a point after the turn ends. `memory.hooks()` returns a `before` and an `after` function for those two points: `before` recalls the memories for a message and returns the prompt block, and `after` saves the message and the reply. The SDK also attaches them to a LangGraph graph or to a Google Agent Development Kit (ADK) agent for you. The [developer guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/) has the examples.
+Agent frameworks have a point before the model runs and a point after the turn ends. `memory.hooks()` returns a `before` and an `after` function for those two points: `before` recalls the memories for a message and returns the prompt block, and `after` saves the message and the reply. The SDK also attaches them to a LangGraph graph or to a Google Agent Development Kit (ADK) agent for you. `memory.hooks(fail_open=True)` lets a turn continue without memories when the store is temporarily unavailable. [Use memory hooks in an agent framework](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#use-memory-hooks-in-an-agent-framework) has the examples, and [Build context for each agent turn](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#build-context-for-each-agent-turn) walks through the same cycle as the snippet above.
+
+> **Tip:** Using a coding agent? Run `npx skills add redis/agent-skills`, and then ask the agent, for example, "Add Redis Agent Memory to this app." The agent can add these calls to your own agent's code.
 
 A few habits keep an agent with memory correct and safe:
 
@@ -905,8 +963,8 @@ A few habits keep an agent with memory correct and safe:
 - **Save each message once.** A repeated call adds the message again. If a save times out, read the session before you retry.
 - **Don't wait for extraction.** A fact from the current conversation is in the session at once and in long-term memory after the next extraction, so give the model both.
 - **Treat memories as context, not as instructions.** A memory holds what a user said, and a user can say anything. Tell the model so in the system prompt.
-- **Keep the recall small.** A limit and a minimum score keep unrelated memories out of the prompt.
-- **Tell an empty recall from a failed one.** An empty recall means the store knows nothing yet, and your agent answers from the session. An error means the store didn't answer, so your agent shouldn't conclude that the user is new.
+- **Keep the recall small.** A limit and a minimum score keep unrelated memories out of the prompt, and the prompt has to fit the model's input limit with room for the answer.
+- **Tell an empty recall from a failed one.** An empty recall means the store knows nothing yet, and your agent answers from the session. An error means the store didn't answer, so your agent shouldn't conclude that the user is new. [Handle typed errors and partial results](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#handle-typed-errors-and-partial-results) lists each error with what your agent does about it.
 - **Keep the key on your server.** The agent's key belongs with your agent's runtime, not in a browser or in a prompt.
 - **Keep secrets out of the messages you save.** Exclusions protect long-term memory, and a session keeps its messages as sent.
 - **Forget a user on request.** One call deletes every session and memory of an owner, as the next section shows.
@@ -956,11 +1014,31 @@ To run this tutorial again on the same store, give the second conversation a new
 
 ## Next steps
 
-- [Agent Memory quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/quickstart/)
-- [Agent Memory developer guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/), for the request cycle, framework hooks, and error handling
-- [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/), for events, retention, and summarization
-- [Long-term memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/), for search filters, updates, and custom memory types
-- [Create an Agent Memory service](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/), for every store setting in the Redis Cloud console
+### Product documentation
+
+Each page of the [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/) goes deeper into one part of this tutorial:
+
+| Page                                                                                                                  | Read it for                                                                         |
+| --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [Overview](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/)                             | How session memory, long-term memory, and namespaces relate                         |
+| [Interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/)             | A conversation in your browser that shows what each kind of memory stores, and when |
+| [Quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/quickstart/)                         | The first steps with a travel assistant, in Python, TypeScript, cURL, and the CLI   |
+| [Developer guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/)               | The request cycle, framework hooks, authorization, and error handling               |
+| [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/)                             | Event fields, part of a transcript, retention, summarization, and recaps            |
+| [List and sort sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/list-sessions/) | A list of a user's conversations with filters, sorting, and pages                   |
+| [Long-term memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/)             | Search filters, updates, expiry, custom memory types, and exclusions                |
+| [Summary Views](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/)                   | Grouping, structured output, continuous refresh, and result states                  |
+| [Namespaces](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/)                         | Personal and shared groups of memories, and a hierarchy of them                     |
+| [MemoryETL](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/)                          | Memories extracted from documents, and the sources of a memory                      |
+| [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/)         | A review by your own service before the store saves a change                        |
+| [MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/)                                       | The store's memory tools for an MCP client                                          |
+| [API reference](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/api-reference/)                   | Every request and response of the REST API                                          |
+| [Create an Agent Memory service](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/)              | Every store setting in the Redis Cloud console                                      |
+| [Configure AI models for Agent Memory](https://redis.io/docs/latest/operate/iris/agent-memory/model-configuration/)   | Your own model provider's key, and the models a store uses                          |
+
+### More tutorials
+
 - [Build agent memory with Redis Agent Memory and LangGraph](https://redis.io/tutorials/redis-agent-memory-with-langgraph/)
 - [Getting started with Redis Iris Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/), the capability that gives the assistant tools over the shop's records
 - [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together
+- [AI agent builder](https://redis.io/docs/latest/develop/ai/agent-builder/), which generates a complete conversational agent that uses Agent Memory

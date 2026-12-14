@@ -183,7 +183,7 @@ A playbook grows from three sources. All three end at the same step: a person pu
 
 Evidence tells a reviewer where a suggestion came from and how often it came up. It doesn't make an answer correct, so the reviewer still checks the answer against its sources.
 
-A proposal always suggests a new entry. To change an entry that exists, add a version to it.
+The proposal in this tutorial suggests a new entry. To change an entry that exists, add a version to it.
 
 This tutorial files one proposal from an agent and reviews it. It doesn't set up extraction. A few facts help you plan for it:
 
@@ -251,7 +251,7 @@ iris agent-playbooks service create \
 
 The command keeps the default embedding model, OpenAI's `text-embedding-3-small`. To choose another, add `--embedding-provider`, `--embedding-model`, and `--embedding-dimensions`. You can't change the database or the embedding model after you create the playbook. You can change the two minimum scores at any time with `iris agent-playbooks service update <playbook-id>`.
 
-Set both minimum scores when you create a playbook. When you leave the two options out, the CLI creates the playbook with 0.3 for each, and the product documentation lists 0.7 as the service's default. A playbook also has a maximum number of results for one discovery, which is 10 unless you set `--max-results`.
+Set both minimum scores when you create a playbook, as the command above does. A playbook also has a maximum number of results for one discovery, which is 10 unless you set `--max-results`.
 
 The two minimum scores differ because the two kinds of entry match on different text. An FAQ matches on its question, which reads like the request. A skill matches on its name and description, which describe a task, so a skill has its own range of scores. In our tests with the sample skill, questions about a delivery scored from 0.70 to 0.76, and questions about other topics scored 0.67 or lower, so the kit sets the minimum score for skills between the two. Measure the scores of your own entries before you choose your values.
 
@@ -1171,7 +1171,7 @@ The product documentation covers the rest of the review:
 - **Attach evidence.** A key with the `propose` action can add an observation to an open proposal, such as a passage from a policy document or a conversation in which the question came up. A proposal holds up to 100 evidence records. [Attach evidence](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#attach-evidence) lists the fields.
 - **Search before you propose.** An agent or a pipeline searches the open proposals first, and attaches evidence to one that covers the same need.
 - **Review a proposal in time.** By default, an open proposal leaves the inbox 30 days after its last change, and a dismissed proposal is deleted 30 days after it was dismissed. [Proposal and evidence limits](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/limits/#proposal-and-evidence-limits) has every deadline.
-- **Propose a skill.** A proposal can carry a skill package. [Review skill proposals](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#review-skill-proposals) shows how a reviewer reads its instructions and files.
+- **Propose a skill.** A proposal can carry a skill package. `iris agent-playbooks proposals create --entry-type skill <skill-folder>` files one from a skill's folder, and the commands in the table work on it too. [Review skill proposals](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#review-skill-proposals) shows how a reviewer reads its instructions and files.
 
 ## Use the result in your agent
 

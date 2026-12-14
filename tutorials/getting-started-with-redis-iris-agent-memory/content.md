@@ -1010,8 +1010,6 @@ What we know: nothing yet.
 
 The snippet keeps the store. Deleting it takes the CLI, because a delete needs your Redis Cloud keys, and your code holds only the agent's key.
 
-To run this tutorial again on the same store, give the second conversation a new session ID, such as `shop-chat-003`. In our test, a session ID that had been summarized and then forgotten didn't get a summary when we saved a conversation under it again.
-
 ## Next steps
 
 ### Product documentation

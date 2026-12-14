@@ -640,7 +640,7 @@ print(shipment["id"], shipment["status"], len(shipment["events"]), "scans")
 shp-0001 delivered 5 scans
 ```
 
-[Getting started with Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/) explains the generated tools and how an agent finds them.
+[Getting started with Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/) explains the generated tools and how an agent finds them, and shows how to inspect a Gateway, handle a failed call, and connect an agent framework or a coding assistant.
 
 ### Test Agent Memory (CLI)
 
@@ -803,7 +803,7 @@ Then delete the API user key on the **API Keys** tab of **Access Management**, a
 
 - [Intent Router quickstart](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/quickstart/)
 - [Agent Playbooks documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/), with its [concepts](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/), its [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/quickstart/), and its [retrieval guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/)
-- [Context Gateway quickstart](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/quickstart/)
+- [Context Gateway documentation](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/), with its [concepts](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/), its [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/quickstart/), and its guide to [connecting with MCP](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/)
 - [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/), with its [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/quickstart/), its [developer guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/), and its [interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/)
 - [Lens quickstart](https://redis.io/docs/latest/develop/ai/context-engine/lens/quickstart/)
 - [Agent Mesh quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-mesh/quickstart/)

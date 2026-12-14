@@ -1,10 +1,12 @@
 # Getting Started with Redis Iris Context Gateway
 
-> **TL;DR:** Context Gateway is the Redis Iris capability that gives your agent one endpoint and one key for all its tools. You connect sources of tools to a Gateway: Model Context Protocol (MCP) servers, and Context Surfaces, which generate read-only tools from records you already keep in Redis. This tutorial explains Gateways, Upstreams, Context Surfaces, and the two ways an agent finds tools, then creates a Gateway for a sample shop, generates 30 tools from the shop's records, and reads orders, shipments, and products through them. Every step is shown with the `iris` command-line interface (CLI) and with Python.
+> **TL;DR:** Context Gateway is the Redis Iris capability that gives your agent one endpoint and one key for all its tools. You connect sources of tools to a Gateway: Model Context Protocol (MCP) servers, and Context Surfaces, which generate read-only tools from records you already keep in Redis. This tutorial explains Gateways, Upstreams, Context Surfaces, and the two ways an agent finds tools, then creates a Gateway for a sample shop, generates 30 tools from the shop's records, and reads orders, shipments, and products through them. It also inspects the Gateway, handles a failed call, and calls the Gateway over a plain MCP session. Every step is shown with the `iris` command-line interface (CLI) and with Python.
 
 An agent is only as useful as the facts it can reach, and those facts sit in many places: a database, an internal service, a third-party server. [Context Gateway](https://redis.io/context-gateway/) puts them behind one MCP endpoint. Your agent connects once, with one key, and finds the tool it needs for the task in front of it.
 
 The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the Gateway that lets the assistant read the shop's orders, shipments, and products. Context Gateway is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and it works on its own.
+
+The tutorial uses the CLI and Python. Context Gateway also has a TypeScript SDK, works with any MCP client, and can be managed in the Redis Cloud console. The [Context Gateway documentation](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/) covers each of them, and each section of this tutorial links to the page that goes deeper.
 
 ## What Context Gateway is
 
@@ -16,6 +18,7 @@ Context Gateway is an MCP gateway. A Gateway is one MCP endpoint for your agent,
 | Context Surface | Read-only tools that the Gateway generates from records in a Redis database | The database and a data model that describes them |
 
 Your agent sends one agent key to the Gateway. The Gateway checks the key, finds the tool, and calls the Upstream that owns it with that Upstream's own credential.
+The Gateway never forwards your agent's key to an Upstream. An MCP server that you connect has to support the Streamable HTTP transport, and the Gateway has to be able to reach it.
 
 ```mermaid
 graph LR
@@ -26,6 +29,18 @@ graph LR
 ```
 
 In this tutorial, the Gateway has one Upstream: a Context Surface over the shop's records.
+
+You and your agent reach a Gateway in several ways:
+
+| Way to reach a Gateway                            | Who uses it                            | What it's for                                                                       |
+| ------------------------------------------------- | -------------------------------------- | ----------------------------------------------------------------------------------- |
+| The `iris` CLI                                    | You and your team                      | Creating and changing Gateways and Upstreams, and trying the tools as an agent does |
+| The Python SDK, `redis-iris`                      | Your agent and your own tools          | Finding and calling tools, and opening an MCP session                               |
+| The TypeScript SDK, `@redis-iris/context-gateway` | An agent that runs on Node.js          | Opening an MCP session to the Gateway                                               |
+| Any MCP client                                    | Agent frameworks and coding assistants | Connecting with the Gateway's endpoint and the agent's key, without a Redis SDK     |
+| The Redis Cloud console                           | Your team                              | Creating Gateways, adding Upstreams, and setting tool policies in a browser         |
+
+[Gateways and Upstreams](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/#gateways) describes the two kinds of Upstream, and [Choose a client](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#choose-a-client) compares the clients.
 
 ## The problem Context Gateway solves
 
@@ -55,6 +70,8 @@ The Gateway serves tools. It never calls a model, and it doesn't decide which to
 
 The last row matters most when the tools read customer data. Every agent that can use a Gateway can read every record of every Context Surface on it. The Gateway doesn't know which shopper your agent is talking to, so your app puts the signed-in customer's ID into the tool's arguments. [Use the tools in your agent](#use-the-tools-in-your-agent) shows the pattern.
 
+A tool's annotations, such as read-only or destructive, describe the tool. They don't restrict who can call it. [Access and credentials](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/#access-and-credentials) explains how access to a Gateway is granted.
+
 ## Core concepts
 
 | Concept            | What it means                                                                                                                                    |
@@ -69,6 +86,11 @@ The last row matters most when the tools read customer data. Every agent that ca
 | Agent key          | The key your agent sends. It carries the `use` grant on one Gateway.                                                                             |
 | Tool policy        | A setting for one tool of one Upstream: how long its results are cached, and how its large results are stored                                    |
 | Handle             | A reference to a large result that the Gateway stored, which your agent reads in pages, counts, or totals                                        |
+| Gateway database   | A second Redis database where a Gateway keeps cached results and stored results. A Gateway without one does neither.                             |
+| Refresh            | Discovering an Upstream's tools again, which stores a new catalog                                                                                |
+| Disabled Upstream  | An Upstream whose tools agents don't see. Its registration stays, so you can enable it again.                                                    |
+
+[Context Gateway concepts](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/) describes each of these in more detail.
 
 ## How a Context Surface turns records into tools
 
@@ -100,6 +122,16 @@ The sample data model has five entities, and the Gateway generates 30 tools from
 
 Every generated tool is read-only. The tool descriptions come from your data model: the Gateway writes each entity's description, each field's description, and each field's allowed values into the tool's text, so a clear data model gives your agent tools it can find and use.
 
+A few rules shape a data model and the records behind it:
+
+- **A field takes one index.** To filter on a value and also search it by its words, store the value in two fields and index each one.
+- **A data model is one JSON document of up to 1 MiB.**
+- **Text fields need clean text.** Replace the line breaks in a text-indexed value with spaces before you load the record, because a line break doesn't always separate two words for the search.
+- **Indexing runs in the background.** The tools exist as soon as the Gateway generates them, and a search can miss records until the indexes catch up.
+- **A Surface doesn't filter by user.** Every agent with access to the Gateway can read every record of the Surface, and Gateways whose Surfaces share a database can read each other's records. Keep records that must stay apart in separate databases.
+
+[Describe your records](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#describe-your-records) covers the data model and its limits, and [Choose a source database](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#choose-a-source-database) covers these access boundaries.
+
 ## How full mode and search mode differ
 
 The tool exposure mode of a Gateway decides what your agent receives when it lists the tools:
@@ -111,6 +143,8 @@ The tool exposure mode of a Gateway decides what your agent receives when it lis
 
 Search compares the words of the query with each tool's name, title, and description. It matches words, not meaning, so the names and descriptions in your data model decide what your agent finds.
 
+A search takes a query of up to 200 characters. It returns the five best matches unless your agent asks for more, up to 100, and it ranks a match in a tool's name ahead of a match in its title or description. [Tool discovery](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/#tool-exposure-modes) explains the two modes, and [Discover and call tools](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#use-the-tools) shows the steps an agent follows in each.
+
 The kit creates the Gateway in search mode. In our test, the 30 tool definitions of the sample Surface came to about 50 KB of JSON, and the two search-mode tools came to about 1 KB. [Compare search mode with full mode](#compare-search-mode-with-full-mode) switches the Gateway so you can see both.
 
 ## How caching and compression handle results
@@ -120,7 +154,26 @@ A Gateway can do two more things with a tool's result. Both are off on the Gatew
 - **Caching** reuses a result. You set a tool policy with a time to live (TTL) for a tool, and for that long the Gateway answers a matching call from its stored result and doesn't call the Upstream. Every caller of the Gateway shares the cached results, so cache a tool only when its result is the same for every caller and can be a little old.
 - **Compression** keeps a large result out of your agent's context. The Gateway stores the result and returns a handle, and your agent reads a page of it, selects part of it, or counts and totals it.
 
-Both store their data in a Gateway database, which must be a different database from the one a Context Surface reads. You choose it with `--database-id` when you create or update a Gateway, and turn each feature on with `--cache enabled` and `--compression enabled`. [Manage Gateways and Upstreams](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-gateways/) has the steps, and [Context Gateway concepts](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/) explains what a handle holds.
+With compression on, your agent gets seven more tools, in full mode and in search mode:
+
+| Tool                 | What it does                                                              |
+| -------------------- | ------------------------------------------------------------------------- |
+| `run_tool_as_handle` | Calls a tool and stores its result, whatever its size                     |
+| `describe_result`    | Shows a stored result's shape, size, fields, and expiry                   |
+| `page_results`       | Reads a stored result in order, one page at a time                        |
+| `query_results`      | Selects part of a stored JSON result with a JSONPath expression           |
+| `count_results`      | Counts the items, in total or grouped by a field                          |
+| `aggregate_results`  | Returns the count, sum, minimum, maximum, and average of selected numbers |
+| `release_results`    | Deletes a stored result before it expires                                 |
+
+A few facts help you plan for both features:
+
+- **A cache policy belongs to one tool.** Turning the cache on for a Gateway caches nothing by itself. You set a TTL of 1 second to 24 hours for each tool you want cached, with `iris context-gateway policy set` or on the Upstream's **Tools** tab in the console. A tool that declares that it changes or destroys data can't take a cache policy.
+- **Compression stores large results by default.** With the default settings, the Gateway stores a result of more than 32 KiB and keeps it for 15 minutes. A tool policy can change the lifetime or turn storing off for one tool.
+- **A handle belongs to the caller that created it.** Another caller can't read it.
+- **A stored result can be partial.** Limits on size and time can stop the Gateway before it has the whole result, so your agent reads the result's `completeness` and `warning` fields before it treats a count as a total.
+
+Both store their data in a Gateway database, which must be a different database from the one a Context Surface reads. You choose it with `--database-id` when you create or update a Gateway, and turn each feature on with `--cache enabled` and `--compression enabled`. [Configure caching and compression](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-gateways/#turn-the-cache-and-compression-on-or-off) has the steps and the requirements for the database, [Set tool policies](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-gateways/#set-tool-policies) covers the policies, and [Work with stored results](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#read-handles) shows an agent reading a handle. In the console, both features are on the Gateway's [Cache and compression](https://redis.io/docs/latest/operate/iris/context-gateway/manage-gateway/#cache-and-compression) settings.
 
 ## Install and set up
 
@@ -182,6 +235,8 @@ note: IRIS_CONTEXT_GATEWAY_API_KEY written to .env; keys are shown once and neve
 
 The agent's key carries the `use` grant on this Gateway, so it can list and call the Gateway's tools, and it can't change the Gateway. It expires after 90 days unless you set `--expires`. To create another key later, run `iris context-gateway service key <gateway-id>`.
 
+A Gateway's name has up to 128 characters. To create a Gateway in a browser, follow [Create a Context Gateway](https://redis.io/docs/latest/operate/iris/context-gateway/create-gateway/) for the Redis Cloud console. To run Context Gateway on your own Kubernetes cluster, see the [self-managed guide](https://redis.io/docs/latest/operate/iris/context-gateway/self-managed/).
+
 ### Add a Context Surface
 
 A new Gateway has no tools. The script's second command adds the Context Surface as an Upstream:
@@ -209,6 +264,8 @@ contextSurface: dataModel "Shop records", 5 entities
 | `--namespace`           | The prefix of every tool of this Upstream, so the tools are named `shop__…` |
 | `--surface-database-id` | The database that holds the records                                         |
 | `--data-model`          | The file that describes the records                                         |
+
+A namespace has up to 32 lowercase letters and digits, with single hyphens between them. You can't change an Upstream's namespace or a Surface's database after you create it.
 
 The data model is the kit's `data/iris/context-surface.json`. It describes five entities: Product, Customer, Order, OrderItem, and Shipment. This is the Order entity, shortened to four of its eight fields:
 
@@ -271,6 +328,67 @@ The data model is the kit's `data/iris/context-surface.json`. It describes five 
 
 To change the tools later, edit the data model and send it again with `iris context-gateway upstream update shop --data-model data/iris/context-surface.json`. The Gateway generates the tools again and rebuilds the indexes.
 
+If the Gateway can't generate the tools, for example because it can't reach the database, it still registers the Upstream, and the output holds an `initialCatalogFailure` that says why. Fix the cause, then refresh the Upstream as [Check the Gateway and its Upstream](#check-the-gateway-and-its-upstream) shows. Don't add the Upstream a second time.
+
+[Write the data model](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#write-a-data-model) explains each part of a model, [Check the creation result](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#check-the-creation-result) lists the causes of a failure, and [Create a Context Surface](https://redis.io/docs/latest/operate/iris/context-gateway/create-gateway/#create-a-context-surface) builds the same model in a form in the console.
+
+### Check the Gateway and its Upstream
+
+The commands that manage a Gateway take your Redis Cloud keys, so each one loads `.env.cloud` in a subshell. List the Gateway's Upstreams:
+
+```bash
+(set -a; source .env.cloud; source .env; set +a; iris context-gateway upstream list)
+```
+
+```text
+UPSTREAM ID                          NAMESPACE  NAME          ENABLED
+up_9ea5ce67b25a4334a8252210744910a3  shop       Shop records  yes
+```
+
+Then list the first tools of the Surface's catalog:
+
+```bash
+(set -a; source .env.cloud; source .env; set +a; iris context-gateway upstream tools shop | head -4)
+```
+
+```text
+TOOL                      CACHEABLE  CACHE  COMPRESSION
+count_customer            yes        -      -
+count_order               yes        -      -
+count_orderitem           yes        -      -
+```
+
+The catalog lists each tool by its name in the Upstream, without the namespace. `CACHEABLE` says whether the tool can take a cache policy, and the last two columns show the tool's policies, which are empty on this Gateway.
+
+One command checks every hop between you and a tool call:
+
+```bash
+(set -a; source .env.cloud; source .env; set +a; iris context-gateway service check "$IRIS_CONTEXT_GATEWAY_ID" | cut -d: -f1)
+```
+
+```text
+PASS    token accepted (service)
+PASS    gateway (service)
+PASS    identity service (identity)
+PASS    agent key (identity)
+PASS    data read (data)
+```
+
+The check tests your Redis Cloud keys, the Gateway, the service that issues keys, the agent's key, and one request to list the tools with that key. It stops at the first step that fails. Without `cut`, each line adds a detail, such as the date the agent's key expires.
+
+A few more commands manage an Upstream. Run each one in the same subshell:
+
+| Task                                                   | Command                                      |
+| ------------------------------------------------------ | -------------------------------------------- |
+| Show an Upstream's settings                            | `iris context-gateway upstream show shop`    |
+| Hide an Upstream's tools from agents                   | `iris context-gateway upstream disable shop` |
+| Show its tools to agents again                         | `iris context-gateway upstream enable shop`  |
+| Generate the tools again, and recreate a missing index | `iris context-gateway upstream refresh shop` |
+
+While an Upstream is disabled, a search finds none of its tools, and a call to one of them fails with the reason `unknown_tool`. A refresh stores a new catalog, so the `catalogRevision` in a tool's metadata changes.
+
+[Verify the available tools](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-gateways/#inspect-the-tool-catalog) and [Refresh or disable an Upstream](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-gateways/#refresh-or-disable-an-upstream) describe these commands, and [Refresh the tools](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#refresh-the-tools) says when a Surface needs a refresh and when it needs a new data model.
+
 ## Load the sample data
 
 The Gateway's sample data is the shop's records: 120 products, 12 customers, 20 orders, 41 order lines, and 16 shipments, each a JSON document at a key that starts with `shop:`. The Context Surface reads the records from your database, so loading them is a write to Redis, not a call to the Gateway. The step has a CLI variant and a Python variant that do the same work, so run either one.
@@ -320,6 +438,8 @@ print(len(records), "records")
 ```
 
 The Surface's indexes pick up the records in the background, which takes a moment for data of this size. In your own app, the records arrive the way they do today, from your app's own writes or from a data pipeline, and the tools read whatever is in the database at the time of the call.
+
+[Allow indexing to finish](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#allow-indexing-to-finish) explains what to check when a search returns fewer records than you loaded.
 
 ## Try the Gateway
 
@@ -407,6 +527,8 @@ shop__count_orderitem
 
 `from_env` reads `IRIS_CONTEXT_GATEWAY_URL` and `IRIS_CONTEXT_GATEWAY_API_KEY`. The SDK opens the MCP session for you.
 
+The [Context Gateway quickstart](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/quickstart/) runs the same two steps against a sample clinic directory, in Python, TypeScript, and the CLI.
+
 ### Find a tool for a task (CLI)
 
 Your agent doesn't list 30 tools. It searches for the ones that fit its task:
@@ -439,7 +561,7 @@ iris --json context-gateway tools search "get order by id" --limit 1 | python -m
         {
             "_meta": {
                 "com.redis.context-gateway/tool": {
-                    "catalogRevision": "c3ff5d0aa1ce47bda83a4f6620de8a8c",
+                    "catalogRevision": "10d5ec23a7ba49d2aa935bc3c2437793",
                     "originalName": "get_order_by_id",
                     "upstreamId": "up_9ea5ce67b25a4334a8252210744910a3"
                 }
@@ -508,6 +630,8 @@ Filter Order by one or MORE field conditions in a single call; a record is retur
 
 The description names every field your agent can filter on, with the field descriptions and the allowed values from the data model. A model that reads this definition knows that `status` takes `processing`, `shipped`, `delivered`, or `cancelled`.
 
+When a search is truncated and it returned as many tools as its limit, raise the limit or narrow the query. [Handle truncated discovery results](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#handle-truncated-discovery-results) covers the other case, and the [MCP API Reference](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/api-reference/) lists the arguments and the result of `search_tools`.
+
 ### Read one record by its ID (CLI)
 
 Call a tool by the name your agent sees. `--arg` passes one argument:
@@ -574,6 +698,8 @@ False None
 ```
 
 The Gateway is in search mode, so the SDK finds the tool and calls it through `run_tool`. The same line works on a Gateway in full mode.
+
+`as_text()` returns the result as text, for a prompt or a log. [Read tool results](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#read-client-results) compares the fields of the SDK's result with the fields of a plain MCP result.
 
 ### Filter and sort records (CLI)
 
@@ -659,6 +785,8 @@ for order in page["results"]:
 1 of 2 matching orders, more: True
 SHOP-100003 shipped 72.97
 ```
+
+[Verify the generated tools](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#verify-the-generated-tools) shows which part of a data model supports each kind of query.
 
 ### Count and total records (CLI)
 
@@ -818,7 +946,7 @@ iris --json context-gateway tools call shop__count_order --arg function=count | 
 {
     "_meta": {
         "com.redis.context-gateway/invocation": {
-            "catalogRevision": "c3ff5d0aa1ce47bda83a4f6620de8a8c",
+            "catalogRevision": "10d5ec23a7ba49d2aa935bc3c2437793",
             "schemaVersion": 1,
             "spanId": "c30468687fd6ebb6",
             "tool": {
@@ -875,6 +1003,8 @@ print(invocation["tool"]["originalName"], sorted(invocation))
 count_order ['catalogRevision', 'schemaVersion', 'spanId', 'tool', 'traceId', 'upstreamDurationMs']
 ```
 
+[Metadata keys](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/api-reference/#metadata-keys) lists every entry the Gateway adds to a tool definition and to a result.
+
 ### See a call that the Gateway refuses (CLI)
 
 The Gateway checks the arguments of every call against the tool's input schema before it runs the tool. Sort the orders by a field that the tool doesn't sort on:
@@ -908,6 +1038,54 @@ except ToolError as error:
 ```text
 Context Gateway didn't call the tool (invalid_arguments): Context Gateway: the arguments do not match the input schema of the tool. validating root: validating /properties/sort_by: enum: color does not equal any of: [itemCount total placedAt]. The tool was not called.
 ```
+
+### Handle each kind of failure (Python)
+
+A call can fail in three ways, and your code sees each one differently:
+
+| What happens                                                | What your code sees                                                             | What to do                                           |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| The endpoint or the key is wrong                            | A `ConfigurationError`                                                          | Check `IRIS_CONTEXT_GATEWAY_URL` and the agent's key |
+| The Gateway refuses the call before it reaches the Upstream | A `ToolError` with a `reason`, such as `invalid_arguments` or `unknown_tool`    | Correct the arguments, or search for the tool again  |
+| The tool or its Upstream fails                              | A result with `is_error` set, and a `reason` and a `completion` in its metadata | Read `completion` before you call the tool again     |
+
+This snippet makes one call that works and two that the Gateway refuses:
+
+```python
+from redis_iris import ContextGateway
+from redis_iris.errors import ConfigurationError, ToolError
+
+gateway = ContextGateway.from_env()
+
+calls = [
+    ("shop__count_order", {"function": "count"}),
+    ("shop__list_order", {"sort_by": "color"}),
+    ("shop__no_such_tool", {}),
+]
+for name, arguments in calls:
+    try:
+        result = gateway.call(name, arguments)
+    except ConfigurationError as error:
+        print(name, "-> check the endpoint and the key:", error)
+    except ToolError as error:
+        print(name, "-> not called:", error.reason)
+    else:
+        if result.is_error:
+            failure = result.meta.get("com.redis.context-gateway/failure", {})
+            print(name, "-> failed:", failure.get("reason"), failure.get("completion"))
+        else:
+            print(name, "->", result.data)
+```
+
+```text
+shop__count_order -> {'function': 'count', 'value': 20}
+shop__list_order -> not called: invalid_arguments
+shop__no_such_tool -> not called: unknown_tool
+```
+
+`call` takes the arguments as keyword arguments or as one dictionary. Act on `reason`, which is a fixed value, and not on the message, which can change between releases.
+
+When a tool fails, `completion` tells your agent whether the call reached the Upstream: `not_dispatched` means it didn't, `dispatched` means the tool ran, and `unknown` means it might have. A tool of a Context Surface only reads, so your agent can repeat it. For a tool of an MCP server that changes data, read the state at the source before you call again. [MCP failures and safe retries](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/limits/#tool-call-failures) lists every reason, and [Python client error handling](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/limits/#python-client-errors) describes the exceptions.
 
 ## Compare search mode with full mode
 
@@ -1002,6 +1180,8 @@ The rest of the series expects the Gateway in search mode, so switch it back:
 (set -a; source .env.cloud; source .env; set +a; iris context-gateway service update "$IRIS_CONTEXT_GATEWAY_ID" --tool-exposure-mode search)
 ```
 
+An agent gets the new mode the next time it lists the tools. A client that keeps the tool definitions it loaded may need to load them again. [Change a Gateway](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-gateways/#change-a-gateway) covers the other settings you can update.
+
 ## Use the tools in your agent
 
 A Gateway speaks MCP, so any agent framework or coding assistant that connects to an MCP server over Streamable HTTP can use it. The client needs the Gateway's endpoint and the agent's key as a bearer token. The CLI prints the configuration for a client:
@@ -1022,9 +1202,80 @@ A Gateway speaks MCP, so any agent framework or coding assistant that connects t
 }
 ```
 
-Use `--client claude-code`, `--client cursor`, or `--client adk` for those clients. [Integrate with an agent](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/agent-integration/) has complete examples for the OpenAI Agents SDK, LangGraph, and Google ADK.
+Use `--client claude-code`, `--client cursor`, or `--client adk` for those clients. For Claude Code and Cursor, `--write .mcp.json` or `--write .cursor/mcp.json` merges the entry into the client's project file. The entry reads the key from `IRIS_CONTEXT_GATEWAY_API_KEY` when the client starts, so the file holds no secret.
+
+A client that you configure by hand needs these settings:
+
+| Setting    | Value                                                                       |
+| ---------- | --------------------------------------------------------------------------- |
+| Transport  | Streamable HTTP                                                             |
+| Endpoint   | The value of `IRIS_CONTEXT_GATEWAY_URL`                                     |
+| Credential | The header `Authorization: Bearer <agent-key>`, or `X-Api-Key: <agent-key>` |
+
+[Connect a coding assistant](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#connect-a-coding-assistant) has the steps for Claude Code, Cursor, and Codex, and [Integrate with an agent](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/agent-integration/) has complete examples for the OpenAI Agents SDK, LangChain with LangGraph, and Google ADK. A deployment can also let people sign in through an identity provider in place of an agent key, as [Sign in with your identity provider](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#sign-in-with-your-identity-provider) describes.
 
 The kit's `scripts/ask.py` shows the other way to use the tools: your app calls them and gives the model the facts. For "where is my order", the script calls `shop__filter_order` and `shop__filter_shipment` with the customer's ID, and prints one sentence from the two results.
+
+### Call the Gateway over a plain MCP session (Python)
+
+An agent framework doesn't use the Redis SDK. It opens an MCP session and calls the Gateway's own tools. This snippet does the same, so you can see the steps that `gateway.call` runs for you in search mode:
+
+```python
+import asyncio
+
+from redis_iris import ContextGateway
+
+TOOL_META = "com.redis.context-gateway/tool"
+
+
+async def main():
+    gateway = ContextGateway.from_env()
+    async with gateway.client.connect() as session:
+        listed = await session.list_tools()
+        print([tool.name for tool in listed.tools])
+
+        found = await session.call_tool("search_tools", {"query": "count order", "limit": 1})
+        tool = found.structured_content["tools"][0]
+        identity = tool["_meta"][TOOL_META]
+        print(tool["name"], sorted(identity))
+
+        result = await session.call_tool(
+            "run_tool",
+            {
+                "tool": {"upstreamId": identity["upstreamId"], "originalName": identity["originalName"]},
+                "toolArgs": {"function": "count"},
+            },
+        )
+        print(result.is_error, result.content[0].text)
+
+
+asyncio.run(main())
+```
+
+```text
+['search_tools', 'run_tool']
+shop__count_order ['catalogRevision', 'originalName', 'upstreamId']
+False {"function":"count","value":20}
+```
+
+The session lists the two search-mode tools. `search_tools` returns the definition of the tool that fits, and the definition's metadata holds the tool's identity. `run_tool` takes two fields of that identity, `upstreamId` and `originalName`, and the tool's arguments in `toolArgs`. Copy only those two fields: `run_tool` refuses any other field, including `catalogRevision`. On a Gateway in full mode, the session calls `shop__count_order` by its name.
+
+[Open a Python MCP session](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#connect-a-client) and [Discover and call tools](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#use-the-tools) describe the session and the sequence.
+
+### When a connection fails
+
+The Gateway answers a request that it can't accept with an HTTP status, before any tool runs:
+
+| Status | What it means                                                           | What to do                                         |
+| ------ | ----------------------------------------------------------------------- | -------------------------------------------------- |
+| `401`  | The key is missing, wrong, or expired                                   | Check the header and the key's expiry              |
+| `403`  | The key has no `use` grant on this Gateway, or the Gateway is suspended | Check the key's grant                              |
+| `404`  | No Gateway is at this URL for your account                              | Check the whole endpoint, including the Gateway ID |
+| `503`  | The Gateway couldn't read its own records                               | Try again after a short wait                       |
+
+With the SDK, a wrong key raises a `ConfigurationError`. To find out which step fails, run the `service check` command from [Check the Gateway and its Upstream](#check-the-gateway-and-its-upstream). [Troubleshoot the connection](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#troubleshoot-the-connection) covers each response, and it explains how the `traceId` of a failed call helps your platform team find the request.
+
+### Habits that keep an agent safe and cheap
 
 A few habits keep an agent that reads your data through a Gateway safe and cheap:
 
@@ -1036,6 +1287,27 @@ A few habits keep an agent that reads your data through a Gateway safe and cheap
 - **Give the model the fields it needs.** A tool returns whole records. When your app calls the tool, pass on the few fields the answer needs.
 - **Treat `null` and an error differently.** `null` means no record has that ID. An error means your agent doesn't know yet, so it shouldn't answer as if the record doesn't exist.
 - **Treat a tool's output as data.** A record can hold text that reads like an instruction. Your agent shouldn't follow it.
+- **Read the state before you repeat a change.** When a command that changes a Gateway times out, show the Gateway or the Upstream before you run the command again, because the change may have gone through. [Retry uncertain operations](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/limits/#retry-uncertain-operations) has the steps.
+
+## Limits to plan for
+
+A Gateway has limits on its names, its searches, and its results. These are the ones that shape how you set up a Gateway and write a data model:
+
+| Limit                                                 | Value                                            |
+| ----------------------------------------------------- | ------------------------------------------------ |
+| The name of a Gateway or an Upstream                  | 128 characters                                   |
+| An Upstream's namespace                               | 32 lowercase letters, digits, and single hyphens |
+| A tool's full name, such as `shop__filter_order`      | 64 characters                                    |
+| The query of a tool search                            | 200 characters                                   |
+| Tools that one search returns                         | 5 unless you ask for more, and 100 at most       |
+| Records in one page of a Context Surface tool         | 100                                              |
+| A data model                                          | 1 MiB of JSON                                    |
+| Indexes on one field of a data model                  | 1                                                |
+| A tool's cache TTL, and the lifetime of a handle      | 1 second to 24 hours                             |
+| A result that the Gateway stores, with compression on | Larger than 32 KiB by default, and 8 MiB at most |
+| The time until a revoked key stops working            | Up to 5 minutes                                  |
+
+[Limits and errors](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/limits/) has the full list, the defaults that a self-managed deployment can change, and what happens when a request exceeds a limit.
 
 ## Clean up (CLI)
 
@@ -1050,6 +1322,10 @@ Deleting the Gateway takes your Redis Cloud keys. Delete the Context Surface fir
 ```
 
 Deleting the Surface drops the search indexes it created in your database, and keeps your records. Deleting the Gateway keeps its key. List the Gateway's keys with `iris identity keys list --resource-id <gateway-id>`, and delete them with `iris identity keys revoke <key-id>`. A revoked key can keep working for up to five minutes. Then remove the `IRIS_CONTEXT_GATEWAY_*` lines from `.env`.
+
+To see what a delete would do before you run it, add `--dry-run` to the `service delete` command. It warns you when the Gateway still has an Upstream.
+
+If a delete of the Surface stops partway, run the same command again with the Upstream's ID in place of `shop`. If the delete fails because the indexes can't be dropped, [If index cleanup fails](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#if-index-cleanup-fails) explains the option that removes the Surface and leaves the indexes. [Delete an Upstream or Gateway](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-gateways/#delete-an-upstream-or-a-gateway) covers both deletes, and the console has the same actions under each resource's [Danger zone](https://redis.io/docs/latest/operate/iris/context-gateway/manage-gateway/#delete-a-gateway).
 
 ## Clean up (Python)
 
@@ -1076,10 +1352,28 @@ The snippet keeps the Gateway and the Surface, whose tools now find no records. 
 
 ## Next steps
 
-- [Context Gateway quickstart](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/quickstart/)
-- [Context Gateway concepts](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/), for Upstreams, tool discovery, caching, and compression
-- [Manage Context Surfaces](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/), for data models, updates, and refreshes
-- [Manage Gateways and Upstreams](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-gateways/), for MCP servers, their credentials, and tool policies
-- [Integrate with an agent](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/agent-integration/)
+### Product documentation
+
+The product documentation covers each part of Context Gateway in more depth, with examples in Python, TypeScript, the CLI, and cURL:
+
+| Page                                                                                                                       | What it covers                                                                                 |
+| -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [Context Gateway](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/)                                 | What Context Gateway is, and where to start                                                    |
+| [Concepts](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/)                               | Gateways, Upstreams, tool names and catalogs, access, tool discovery, caching, and compression |
+| [Quickstart](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/quickstart/)                           | Finding and calling a first tool in search mode and in full mode                               |
+| [Manage Gateways and Upstreams](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-gateways/)   | MCP servers and their credentials, caching, compression, tool policies, refreshes, and deletes |
+| [Manage Context Surfaces](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/) | Source databases, data models, generated tools, indexing, updates, and refreshes               |
+| [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/)                            | Connection settings, coding assistants, sign-in, stored results, and troubleshooting           |
+| [Integrate with an agent](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/agent-integration/)       | Complete agents with the OpenAI Agents SDK, LangChain with LangGraph, and Google ADK           |
+| [MCP API Reference](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/api-reference/)                 | `search_tools`, `run_tool`, the handle tools, and the metadata keys                            |
+| [Limits and errors](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/limits/)                        | Limits, failure reasons, and which calls are safe to repeat                                    |
+| [Create a Context Gateway](https://redis.io/docs/latest/operate/iris/context-gateway/create-gateway/)                      | Creating a Gateway, an MCP server Upstream, and a Context Surface in the Redis Cloud console   |
+| [View and manage a Context Gateway](https://redis.io/docs/latest/operate/iris/context-gateway/manage-gateway/)             | Changing a Gateway, its Upstreams, and its tool policies in the Redis Cloud console            |
+| [Self-managed Context Gateway](https://redis.io/docs/latest/operate/iris/context-gateway/self-managed/)                    | Running Context Gateway on your own Kubernetes cluster                                         |
+
+### More tutorials
+
 - [Getting started with Redis Iris Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/), the capability that holds the shop's approved answers and procedures
+- [Getting started with Redis Iris Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/), the capability that remembers each shopper across conversations
+- [Getting started with Redis Iris Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/), the capability that decides what a shopper's message is about
 - [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together

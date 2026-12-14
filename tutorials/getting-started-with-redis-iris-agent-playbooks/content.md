@@ -1,10 +1,12 @@
 # Getting Started with Redis Iris Agent Playbooks
 
-> **TL;DR:** Agent Playbooks is the Redis Iris capability that holds the answers and the procedures your team has approved. You publish FAQs and skills to a playbook, and your agent finds the entry that fits a request by meaning. An FAQ returns an approved answer, and a skill returns the steps for a task. This tutorial explains how publishing, versions, and discovery work, then creates a playbook for a sample shop, loads its FAQs and a skill, retrieves them, and publishes a new version of an answer. Every step is shown with the `iris` command-line interface (CLI) and with Python.
+> **TL;DR:** Agent Playbooks is the Redis Iris capability that holds the answers and the procedures your team has approved. You publish FAQs and skills to a playbook, and your agent finds the entry that fits a request by meaning. An FAQ returns an approved answer, and a skill returns the steps for a task. This tutorial explains how publishing, versions, and discovery work, then creates a playbook for a sample shop, loads its FAQs and a skill, retrieves them with discovery, search, and pins, publishes a new version of an answer, and reviews a proposal. Every step is shown with the `iris` command-line interface (CLI) and with Python.
 
 Many of the questions an agent gets are questions your business has already answered, and many of its tasks are tasks your team already knows how to do. [Agent Playbooks](https://redis.io/agent-playbooks/) gives those answers and procedures one home. People review and publish each entry, and your agent receives only what was published.
 
 The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the playbook that holds the shop's approved answers and its procedure for a late parcel. Agent Playbooks is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and it works on its own.
+
+This tutorial uses the CLI and Python. The [Agent Playbooks documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/) shows the same calls with cURL, and describes the Model Context Protocol (MCP) endpoint that an agent can use in place of the SDK. Each section below links to the documentation page that goes deeper, and [Next steps](#next-steps) lists every page.
 
 ## What Agent Playbooks is
 
@@ -26,6 +28,20 @@ graph LR
     C --> D["Your agent answers with the approved text"]
     F --> G["Your agent loads the steps and follows them"]
 ```
+
+A playbook keeps its entries and their search index in a Redis database in your Redis Cloud account, which you choose when you create the playbook.
+
+Your team and your agent reach a playbook in five ways:
+
+| Way                          | Who uses it                          | What it is for                                                                                                                                         |
+| ---------------------------- | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| The `iris` CLI               | Your team and your content pipeline  | Creating a playbook, loading and publishing entries, reviewing proposals, and testing a request from a terminal                                        |
+| The Python SDK, `redis-iris` | Your agent and your own tools        | Discovering entries, loading skills, and filing proposals from code, and the authoring calls too                                                       |
+| The HTTP API                 | An app in any language               | The same operations as the SDK. The [API reference](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/api-reference/) lists them. |
+| The MCP endpoint             | An agent or a client that speaks MCP | Read-only tools that discover entries, load a skill, and fetch a skill's file                                                                          |
+| The Redis Cloud console      | Your team                            | Adding and publishing entries, reviewing proposals, and testing a request in the **Playground** tab                                                    |
+
+This tutorial uses the CLI and the SDK. [Connect an agent over MCP](#connect-an-agent-over-mcp) describes the MCP endpoint, and [View and manage a playbook](https://redis.io/docs/latest/operate/iris/agent-playbook/manage-playbook/) describes the console.
 
 ## The problem Agent Playbooks solves
 
@@ -81,9 +97,19 @@ The sample shop has six FAQs and one skill.
 | Entry key     | The readable name you give an entry when you create it. It stays the same across versions.                                                     | `refund-timing`                        |
 | Version       | An unchangeable snapshot of an entry's content. An edit adds a new version.                                                                    | Every entry starts at version 1        |
 | Publish       | Choosing the version that agents receive. Publishing an earlier version rolls an entry back.                                                   | The setup script publishes every entry |
+| Withdraw      | Stopping an entry from being served. Its versions stay, and publishing one serves the entry again.                                             | `faqs withdraw <entry-key>`            |
 | Attributes    | Labels on an entry that a request can filter on                                                                                                | `topic: returns`, `audience: shopper`  |
+| Intents       | Up to five paraphrases of the task. They come back with a match to help your agent read the entry, and discovery doesn't match on them.        | `how long do refunds take`             |
+| Metadata      | Other context for your app, such as a reference to a source document. A filter can't search it.                                                | Not used                               |
+| Discovery     | One request that returns the matching FAQs and skill previews together                                                                         | `discover "my parcel is late"`         |
+| Search        | A request for one kind of entry, with its own minimum score and result count                                                                   | `faqs search`, `skills search`         |
+| Pin           | An entry that a discovery request names, so it comes back whatever it scores                                                                   | `--pin-key delivery-times`             |
 | Minimum score | The lowest score at which discovery returns an entry. A playbook has one for FAQs and one for skills.                                          | 0.70 for FAQs, and 0.68 for skills     |
 | Proposal      | A suggested entry that waits for a person to review it                                                                                         | An FAQ about a student discount        |
+| Evidence      | An observation attached to a proposal, which tells the reviewer where the suggestion came from                                                 | Not used                               |
+| Action        | What a key may do on a playbook: `read`, `write`, `publish`, or `propose`                                                                      | The agent's key has `read`, `propose`  |
+
+[Agent Playbooks concepts](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/) defines each term in more detail.
 
 ## How publishing and discovery work
 
@@ -106,6 +132,8 @@ An entry has two sides. On the authoring side, every create or edit makes a new 
 5. The playbook returns the remaining entries, best first. An FAQ comes back with its whole answer. A skill comes back as a preview, and your agent loads the instructions only for the skill it picks.
 
 No large language model (LLM) reads the request. The only model involved is the embedding model, so a discovery costs one embedding call and one vector search.
+
+A discovery returns at most the playbook's maximum number of results, which is 10 unless you change it. The SDK's `discover` asks for 5 unless you pass `limit`. Discovery always uses the playbook's two minimum scores, and a request can't override them. To set a minimum score for one request, search one kind of entry, as [Search one kind of entry](#search-one-kind-of-entry-cli) shows. [How discovery selects entries](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/#how-discovery-selects-entries) describes each step, and [Configure discovery](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/#configure-discovery) lists every setting, including a token budget for the previews of one response.
 
 This design has four consequences for how you build with it:
 
@@ -135,6 +163,14 @@ graph LR
 
 The same rules hold for a skill. An edit to its instructions or to a supporting file adds a version, and agents load the published one. You add a version, publish it, and roll it back in [Change an answer with a new version](#change-an-answer-with-a-new-version).
 
+A few rules are worth knowing before you build a publishing step:
+
+- **A new version replaces the whole content.** It carries its own question, answer, intents, and attributes, so include the ones you want to keep.
+- **The last publish wins.** When two people publish different versions of one entry at about the same time, agents get the version that was published last. Publishing the version that is already published changes nothing.
+- **Versions stay until you delete the entry.** An entry holds up to 100 versions by default. You can't delete one version, and withdrawing an entry doesn't free its space.
+
+[Versions](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/#versions) and [Publication](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/#publication) in the product documentation describe the model.
+
 ## Where new entries come from
 
 A playbook grows from three sources. All three end at the same step: a person publishes.
@@ -147,7 +183,16 @@ A playbook grows from three sources. All three end at the same step: a person pu
 
 Evidence tells a reviewer where a suggestion came from and how often it came up. It doesn't make an answer correct, so the reviewer still checks the answer against its sources.
 
-This tutorial files one proposal from an agent and reviews it. It doesn't set up extraction, which [Automate proposal generation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#automate-proposal-generation) in the product documentation covers.
+A proposal always suggests a new entry. To change an entry that exists, add a version to it.
+
+This tutorial files one proposal from an agent and reviews it. It doesn't set up extraction. A few facts help you plan for it:
+
+- **Extraction reads one Agent Memory service.** A playbook connects to one whole service in the same account, and you can't select some of its namespaces.
+- **Extraction suggests FAQs, and never skills.** A skill proposal comes from your team, your agent, or your own pipeline.
+- **A conversation has to be saved and idle.** Your agent saves each conversation to Agent Memory, as [Getting started with Redis Iris Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/) shows. Retrieving from the playbook doesn't record a conversation. Extraction reads a conversation after it has been idle for a set time, which is 30 minutes by default.
+- **Not every conversation produces a proposal.** A conversation with no reusable answer, or one that a published FAQ already covers, adds nothing.
+
+[Automate proposal generation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#automate-proposal-generation) covers extraction and proposals from your own sources, and [Automatic FAQ extraction](https://redis.io/docs/latest/operate/iris/agent-playbook/manage-playbook/#automatic-faq-extraction) covers the setup in the Redis Cloud console.
 
 ## Install and set up
 
@@ -206,7 +251,11 @@ iris agent-playbooks service create \
 
 The command keeps the default embedding model, OpenAI's `text-embedding-3-small`. To choose another, add `--embedding-provider`, `--embedding-model`, and `--embedding-dimensions`. You can't change the database or the embedding model after you create the playbook. You can change the two minimum scores at any time with `iris agent-playbooks service update <playbook-id>`.
 
+Set both minimum scores when you create a playbook. When you leave the two options out, the CLI creates the playbook with 0.3 for each, and the product documentation lists 0.7 as the service's default. A playbook also has a maximum number of results for one discovery, which is 10 unless you set `--max-results`.
+
 The two minimum scores differ because the two kinds of entry match on different text. An FAQ matches on its question, which reads like the request. A skill matches on its name and description, which describe a task, so a skill has its own range of scores. In our tests with the sample skill, questions about a delivery scored from 0.70 to 0.76, and questions about other topics scored 0.67 or lower, so the kit sets the minimum score for skills between the two. Measure the scores of your own entries before you choose your values.
+
+[Control relevance and result count](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/#control-relevance-and-result-count) explains how to compare requests before you choose a value.
 
 The agent's key can `read` and `propose`, so your agent can retrieve published entries and suggest new ones, and it can't change what is published. Authoring takes a second key, which the script's second command creates:
 
@@ -223,6 +272,21 @@ This key can `read`, `write`, and `publish`. The CLI writes it to `.env` as `IRI
 | Author and publish entries                 | `read`, `write`, `publish` | `service key <playbook-id> --role content`     |
 
 In production, give your agent only the agent's key, and keep the content key with the people or the pipeline that publish.
+
+A key carries one or more of four actions:
+
+| Action    | What it allows                                                                                                       |
+| --------- | -------------------------------------------------------------------------------------------------------------------- |
+| `read`    | Retrieving published entries, listing entries, and reading proposals                                                 |
+| `write`   | Creating entries, adding versions, reading versions that aren't published, deleting entries, and reviewing proposals |
+| `publish` | Publishing and withdrawing entries, and reading their versions                                                       |
+| `propose` | Filing proposals and attaching evidence                                                                              |
+
+`write`, `publish`, and `propose` each include `read`. `write` doesn't include `publish`, so you can give authoring to one person or pipeline and publishing to another. A key's actions apply to the whole playbook. Attributes only filter a request, so content that some agents must not see belongs in a playbook of its own.
+
+Each key expires 90 days after you create it. To choose another lifetime, add `--expires` to `service create` or `service key`, for example `--expires 30d`.
+
+The database you name with `--database-id` has to support the JSON data type and the Redis Query Engine, and it needs a default user with a password and a public endpoint. [Create a playbook](https://redis.io/docs/latest/operate/iris/agent-playbook/create-playbook/) lists the requirements and shows the same steps in the Redis Cloud console, and [Playbooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/#playbooks) describes the four actions. To run Agent Playbooks on your own Kubernetes cluster, see [Self-managed Redis Agent Playbooks](https://redis.io/docs/latest/operate/iris/agent-playbook/self-managed/).
 
 ## Load the sample data
 
@@ -252,7 +316,33 @@ Each file in `data/iris/faqs/` is one FAQ. The file's name is its entry key:
 }
 ```
 
-Discovery matches the `question`. The `intents` are paraphrases that come back with a match, to help your agent read the entry, and the `attributes` are labels that a request can filter on. Create and publish the six FAQs:
+Discovery matches the `question`. The `intents` are paraphrases that come back with a match, to help your agent read the entry, and the `attributes` are labels that a request can filter on.
+
+A few habits make an FAQ easy to find and safe to send:
+
+- **Write the question the way a user asks it, with the condition that sets it apart.** "When will I get my refund?" is easier to match than "Refund help."
+- **Keep one answer in one FAQ.** "When will I get my refund?" and "How do I return an item?" need different answers, so they are two entries.
+- **Make the answer complete on its own.** Your agent receives the answer without the document or the conversation it came from.
+
+A question can have up to 2,048 characters, and an answer up to 32,768. An entry can have five intents and 32 attributes, and an entry key can have 64 characters. [Write an answer](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-faqs/#write-an-answer) describes each field, including `metadata`.
+
+Check the files before you load them. The command reads the files and contacts nothing:
+
+```bash
+iris agent-playbooks faqs validate data/iris/faqs
+```
+
+```text
+VALID  cancel-order  digest=e3794857f761f56acea3eff334b218e309551f7c42cc59b7235e3ea90fc75d7c
+VALID  delivery-times  digest=aa82ec3dca0eaba4baba69c4a06c61f33819b2e5c2393482f0dfd13062695fe6
+VALID  exchanges  digest=60bef9a5e2f298edffabbdd47697f63d0bb1a8986ed41062ae5f89c772da907b
+VALID  payment-methods  digest=31427c2a57367101298805b92feaf9a62b07ac33a48efe7b99e8d9fdaeb0ff43
+VALID  refund-timing  digest=907969e2e4f34aa884ac86b468cef0b7f672243c90565e33656f58088ed952c3
+VALID  returns-policy  digest=7e710a97a09541b0bbb374320fd6545fd14dd3300ad8ecb6335666920f354947
+summary: 6 valid, 0 error(s)
+```
+
+Create and publish the six FAQs:
 
 ```bash
 python scripts/seed/setup.py faqs
@@ -298,6 +388,8 @@ cancel-order     ent_acb2bd025c084a4086de4981f063f9f9  1         version 1  2026
 
 `VERSIONS` counts an entry's versions, and `SERVING` shows the version that agents receive. Your entry IDs, your times, and the order of the rows differ.
 
+[Manage FAQs](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-faqs/) covers the same steps with the API's own calls, and [Add a FAQ](https://redis.io/docs/latest/operate/iris/agent-playbook/manage-playbook/#add-a-faq) shows how to add one in the Redis Cloud console.
+
 ### Load the FAQs (Python)
 
 Your content pipeline can create and publish the same FAQs with the SDK. `playbooks.client` is the SDK's client for the whole Agent Playbooks API, and authoring takes the content key, so the snippet passes that key to `from_env`:
@@ -340,6 +432,8 @@ returns-policy 1 published
 
 `create_faq` makes version 1 of an entry, and nothing is served until `publish_faq` runs. The snippet skips an FAQ whose entry key the playbook already has, so after the CLI variant it prints nothing.
 
+[Create a draft FAQ](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-faqs/#create-a-draft-faq) and [Publish a version](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-faqs/#publish-a-version) describe the two calls.
+
 ### Load the skill (CLI)
 
 A skill is a folder. The shop's skill tells the assistant how to handle a late, stuck, or missing parcel:
@@ -365,6 +459,19 @@ description: "Handle a late, stuck, or missing delivery: tell the shopper where 
 Use this skill when a shopper asks where an order is, or says a delivery is late, stuck, or missing.
 ```
 
+The folder follows the [Agent Skills specification](https://agentskills.io/specification). The `name` has to match the folder's name. The `description` is the text that discovery matches, so it names the task and the situations the skill handles, in up to 1,024 characters. "Help with deliveries" would match too many requests. The instructions say what the skill needs as input, what it decides, and when it is complete, and they name each supporting file by its path inside the folder. A skill can have up to 64 files, and its compressed archive can be up to 5 MiB.
+
+Check the folder before you load it. This command also contacts nothing:
+
+```bash
+iris agent-playbooks skills validate data/iris/skills
+```
+
+```text
+VALID  delivery-issue-handling  digest=93f3114670c910b8e2f3ae4b36065f0c02ddce696b67bd959c223a190b5e6d0a  resources=2
+summary: 1 valid, 0 error(s)
+```
+
 Create and publish the skill, and list the playbook's skills:
 
 ```bash
@@ -385,6 +492,8 @@ delivery-issue-handling  ent_d243dde87b9446abaf26e52c2d11d53c  1         version
 ```
 
 `skills sync` packages each folder under `data/iris/skills/`, creates the entry, and publishes it.
+
+The playbook checks a skill's structure and size when you load it. It doesn't check that the procedure is right, so a person reads a skill before publishing it. [Prepare a skill package](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-skills/#prepare-a-skill-package) and [Upload and validate a skill](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-skills/#upload-and-validate-a-skill) describe the package and the checks.
 
 ### Load the skill (Python)
 
@@ -427,9 +536,46 @@ delivery-issue-handling 1 published
 
 The snippet skips a skill the playbook already has, so after the CLI variant it prints nothing.
 
+[Review and publish a version](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-skills/#review-and-publish-a-version) lists what a reviewer reads before publishing a skill.
+
 ## Try the playbook
 
 `discover` is the call your agent makes. It returns the published FAQs and skills that match a request.
+
+### Check the playbook (CLI)
+
+Check that the playbook is ready before you send it a request:
+
+```bash
+iris agent-playbooks health
+```
+
+```text
+status: READY
+metadataRedis: READY
+contentRedis: READY
+inference: READY
+license: READY
+```
+
+The first line is the playbook's own status, and the other lines are the parts that it depends on.
+
+### Check the playbook (Python)
+
+`get_playbook_health` returns the same fields:
+
+```python
+from redis_iris.agent_playbooks import AgentPlaybooks
+
+playbooks = AgentPlaybooks.from_env()
+
+health = playbooks.client.get_playbook_health()
+print(health.status.value, health.content_redis.value, health.inference.value)
+```
+
+```text
+READY READY READY
+```
 
 ### Find an approved answer (CLI)
 
@@ -468,6 +614,8 @@ ENTRY KEY  TYPE  VERSION  SCORE  PREVIEW  CLASS
 ---------  ----  -------  -----  -------  -----
 ```
 
+To print a whole result as JSON, including each FAQ's answer, put `--json` before `agent-playbooks`, as in `iris --json agent-playbooks discover "how long until I get my money back"`.
+
 ### Find an approved answer (Python)
 
 `AgentPlaybooks.from_env()` reads the playbook's endpoint, its ID, and the agent's key from the environment. `discover` returns the matching entries, best first, and `best_faq` is the best FAQ among them. When nothing matches, the result has no entries and its `best` is `None`:
@@ -491,6 +639,8 @@ refund-timing 1 0.83
 Refunds are issued within 5 business days of the returned item reaching our warehouse. Your bank may take a further 3 to 5 business days to show it. You can see the return status, including "received" and "refunded", in your Orders tab.
 None 0
 ```
+
+[Discovery](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/#discovery) describes the request and the result.
 
 ### Find a skill and load it (CLI)
 
@@ -556,6 +706,8 @@ iris agent-playbooks skills resource get delivery-issue-handling references/next
 
 The three calls load a little more each time: the preview for every request, the instructions for the skill your agent picks, and a supporting file for the step that needs it. A playbook with many skills adds only the previews to your agent's prompt.
 
+The product documentation calls this progressive disclosure, and [Load skills with progressive disclosure](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/#load-skills-with-progressive-disclosure) describes each step.
+
 ### Find a skill and load it (Python)
 
 `discover` returns the skill's preview. `skill` loads the instructions and lists the supporting files, and `skill_resource` reads one file by its resource ID:
@@ -588,6 +740,8 @@ SKILL.md 1266
 references/next-steps.md 719
 # Approved next steps for delivery issues
 ```
+
+Pass `skill` the preview that discovery returned, as the snippet does, so the entry and its version stay together. The agent's key loads only the published version. If someone publishes a new version between the two calls, the load fails, and your agent discovers again and loads what the new result names. `skill_resource` returns a file's bytes as `data`, its `mime_type`, and its `text` when the file is text. [Load instructions and files](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-skills/#load-instructions-and-files) has more.
 
 ### Compare more requests
 
@@ -640,6 +794,8 @@ delivery-issue-handling  SKILL  1        0.7005  Handle a late, stuck, or missin
 
 The filter keeps only the entries whose `topic` attribute is `delivery`. You can run the same searches in the console: the playbook's **Playground** tab shows what an agent receives for a request.
 
+A filter can combine conditions with `and` and `or`, for example `{"and": [{"eq": {"name": "topic", "value": "delivery"}}, {"eq": {"name": "audience", "value": "shopper"}}]}`. A comparison is exact and typed, so the string `"true"` doesn't match the boolean `true`. [Select an audience with filters](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/#select-an-audience-with-filters) lists the rules, and [Playground tab](https://redis.io/docs/latest/operate/iris/agent-playbook/manage-playbook/#playground-tab) describes the console's test.
+
 ### Narrow a request with a filter (Python)
 
 `filter_` takes the same attribute filter, and `eq` builds it:
@@ -658,6 +814,95 @@ for entry in found.entries:
 faq delivery-times 0.71
 skill delivery-issue-handling 0.7
 ```
+
+In a Python dictionary, write the two combining operators as `and_` and `or_`.
+
+### Search one kind of entry (CLI)
+
+Discovery returns FAQs and skills together, and it always uses the playbook's minimum scores. Search returns one kind of entry, and each request can set its own minimum score and result count. That makes search the right call for two jobs: an app that wants only answers or only procedures, and a look at how far a request falls below a minimum score.
+
+The shop has no FAQ about shipping to other countries, so discovery returns nothing for "do you ship abroad". A search with a lower minimum score shows the closest FAQs and their scores:
+
+```bash
+iris agent-playbooks discover "do you ship abroad"
+iris agent-playbooks faqs search "do you ship abroad" --min-score 0.5 --limit 2
+```
+
+```text
+ENTRY KEY  TYPE  VERSION  SCORE  PREVIEW  CLASS
+---------  ----  -------  -----  -------  -----
+ENTRY KEY        TYPE  VERSION  SCORE   PREVIEW                                            CLASS
+---------------  ----  -------  ------  -------------------------------------------------  ----------
+delivery-times   FAQ   1        0.6575  How long does delivery take and is shipping free?  discovered
+payment-methods  FAQ   1        0.6167  What payment methods do you accept?                discovered
+```
+
+The closest FAQ scores 0.66, which is under the playbook's 0.70, and it doesn't answer the question. The playbook is right to return nothing. Run a search like this for the requests you care about before you change a playbook's minimum score, because a lower score also returns entries that don't fit. `iris agent-playbooks skills search` does the same for skills.
+
+### Search one kind of entry (Python)
+
+`search_faqs` and `search_skills` are calls on `playbooks.client`:
+
+```python
+from redis_iris.agent_playbooks import AgentPlaybooks
+
+playbooks = AgentPlaybooks.from_env()
+question = "do you ship abroad"
+
+print("discovery returns", len(playbooks.discover(question).entries), "entries")
+
+found = playbooks.client.search_faqs(query=question, min_score=0.5, limit=2)
+for match in found.items:
+    print(match.entry_key, match.version, round(match.score, 2), match.faq.question)
+```
+
+```text
+discovery returns 0 entries
+delivery-times 1 0.66 How long does delivery take and is shipping free?
+payment-methods 1 0.62 What payment methods do you accept?
+```
+
+Without `min_score`, a search uses the playbook's minimum score for that kind of entry. [Search](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/#search) and [Control relevance and result count](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/#control-relevance-and-result-count) describe each option.
+
+### Pin an entry your agent must receive (CLI)
+
+Sometimes your app knows that a turn needs a certain entry, whatever it scores. A late parcel is an example. The skill handles the shopper's parcel, and the shop also wants its standard delivery times in front of the model. "My parcel is late" doesn't return the `delivery-times` FAQ by itself, so the request pins it:
+
+```bash
+iris agent-playbooks discover "my parcel is late" --pin-key delivery-times
+```
+
+```text
+ENTRY KEY                TYPE   VERSION  SCORE   PREVIEW                                                                                                                                               CLASS
+-----------------------  -----  -------  ------  ----------------------------------------------------------------------------------------------------------------------------------------------------  ----------
+delivery-times           FAQ    1        -       How long does delivery take and is shipping free?                                                                                                     pinned
+delivery-issue-handling  SKILL  1        0.7528  Handle a late, stuck, or missing delivery: tell the shopper where the parcel is from live shipment records, and apply the shop's approved next step.  discovered
+```
+
+The pinned entry comes first, with `pinned` in the `CLASS` column and no score. A pin skips the minimum score and the filter, and it still takes one of the request's result slots. A pin has to name a published entry, so a request that pins a missing or a withdrawn entry fails.
+
+### Pin an entry your agent must receive (Python)
+
+`pin` takes entry keys or entry IDs. The result keeps the pinned entries apart from the matches:
+
+```python
+from redis_iris.agent_playbooks import AgentPlaybooks
+
+playbooks = AgentPlaybooks.from_env()
+
+found = playbooks.discover("my parcel is late", pin=["delivery-times"])
+for entry in found.pinned:
+    print("pinned:", entry.entry_type, entry.entry_key, entry.version)
+for entry in found.discovered:
+    print("discovered:", entry.entry_type, entry.entry_key, entry.version, round(entry.score, 2))
+```
+
+```text
+pinned: faq delivery-times 1
+discovered: skill delivery-issue-handling 1 0.75
+```
+
+`found.entries` lists the pinned entries first, so `found.best` is the first pin. [Pin required knowledge](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/#pin-required-knowledge) covers pins in more detail.
 
 ## Change an answer with a new version
 
@@ -735,6 +980,8 @@ refund-timing  FAQ   1        0.8255  When will I get my refund?  discovered
 
 Version 2 stays in the entry's history, so you can publish it again later. Remove the file you made with `rm refund-timing-v2.json`.
 
+[Update an answer](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-faqs/#update-an-answer) describes the same steps with the API. [Publish a version](https://redis.io/docs/latest/operate/iris/agent-playbook/manage-playbook/#publish-a-version) shows them in the Redis Cloud console, where **Compare versions** shows what changed between two versions.
+
 ### Add, publish, and roll back a version (Python)
 
 The snippet does the same for another FAQ, `delivery-times`: it adds a version with a shorter delivery time, publishes it, and rolls it back. After each step it asks the playbook what agents receive:
@@ -787,6 +1034,8 @@ after rolling back, agents get version 1: Standard delivery takes 3 to 5 busines
 
 `append_faq_version` adds the version, and `publish_faq` chooses the version that agents receive, for a new version and for a rollback alike.
 
+A skill changes the same way, with `append_skill_version` and `publish_skill`. [Update a skill](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-skills/#update-a-skill) has the example.
+
 ## Propose, review, and publish an FAQ
 
 A shopper asks about a student discount, and the playbook has no entry for it. Your agent can't publish, but its key can file a proposal for a person to review.
@@ -815,6 +1064,8 @@ prp_ad7bb5dcf8b344ca9b9a7111490a4c38 OPEN
 ```
 
 Filing an identical proposal again returns the existing one, so an agent that proposes the same answer on many turns doesn't fill the inbox.
+
+[Create a proposal](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#create-a-proposal) describes the request, and [Handle an existing candidate](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#handle-an-existing-candidate) describes what the API returns for a duplicate.
 
 ### Review and publish the proposal (CLI)
 
@@ -867,6 +1118,8 @@ student-discount  FAQ   1        0.8941  Do you offer a student discount?  disco
 
 The answer reached agents only after two decisions by a person: accepting the proposal, and publishing the version. To stop serving an entry and keep its versions, withdraw it with `iris agent-playbooks faqs withdraw <entry-key>`. Publishing a version serves the entry again.
 
+[Accept and publish](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#accept-and-publish) describes both steps, and [Proposals tab](https://redis.io/docs/latest/operate/iris/agent-playbook/manage-playbook/#proposals-tab) shows the same review in the Redis Cloud console.
+
 ### Review and publish the proposal (Python)
 
 A review tool of your own can do the same with the content key. The snippet reads each open proposal, accepts it, and publishes the version that the acceptance created:
@@ -900,19 +1153,111 @@ published | agents find: student-discount
 
 `expected_revision` is the revision the reviewer read, so the playbook refuses the acceptance if the proposal changed in between. After the CLI variant the inbox is empty, and the snippet prints nothing.
 
+### More that a reviewer can do
+
+Accepting is one of several things a reviewer can do with a proposal. Each command takes the proposal's ID from `proposals list`:
+
+| Task                                           | Command                                                |
+| ---------------------------------------------- | ------------------------------------------------------ |
+| Find the open proposals closest to a question  | `iris agent-playbooks proposals search "<question>"`   |
+| Read a proposal's question and answer          | `iris agent-playbooks proposals show <proposal-id>`    |
+| Reject a proposal, which moves it to the trash | `iris agent-playbooks proposals dismiss <proposal-id>` |
+| Bring a dismissed proposal back to the inbox   | `iris agent-playbooks proposals restore <proposal-id>` |
+| Delete a dismissed proposal for good           | `iris agent-playbooks proposals purge <proposal-id>`   |
+
+The product documentation covers the rest of the review:
+
+- **Edit a proposal before you accept it.** A reviewer replaces the proposed question or answer and names the revision they read, so two reviewers can't overwrite each other. [Review and edit a candidate](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#review-and-edit-a-candidate) has the steps.
+- **Attach evidence.** A key with the `propose` action can add an observation to an open proposal, such as a passage from a policy document or a conversation in which the question came up. A proposal holds up to 100 evidence records. [Attach evidence](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#attach-evidence) lists the fields.
+- **Search before you propose.** An agent or a pipeline searches the open proposals first, and attaches evidence to one that covers the same need.
+- **Review a proposal in time.** By default, an open proposal leaves the inbox 30 days after its last change, and a dismissed proposal is deleted 30 days after it was dismissed. [Proposal and evidence limits](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/limits/#proposal-and-evidence-limits) has every deadline.
+- **Propose a skill.** A proposal can carry a skill package. [Review skill proposals](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#review-skill-proposals) shows how a reviewer reads its instructions and files.
+
 ## Use the result in your agent
 
 Your agent branches on the kind of the best entry. The kit's `scripts/ask.py` does this for the shop's policy questions: it answers with the best FAQ, and prints the FAQ's entry key, version, and score with the answer.
+
+### Give the result to a model (Python)
+
+When a model writes the reply, your app discovers first and gives the model the result with the user's request. `as_prompt()` writes a discovery result as text for that purpose:
+
+```python
+from redis_iris.agent_playbooks import AgentPlaybooks
+
+playbooks = AgentPlaybooks.from_env()
+
+found = playbooks.discover("how long does delivery take")
+print(found.as_prompt())
+```
+
+```text
+Playbook (published), best first:
+- FAQ [delivery-times v1] (0.82) How long does delivery take and is shipping free? Standard delivery takes 3 to 5 business days from the day your order ships. Shipping is free on orders of 50 dollars or more; otherwise it is 4.99. Orders placed before 2 pm local time usually ship the same day. You can track every parcel from the Orders tab.
+- Skill [delivery-issue-handling v1] (0.72) delivery-issue-handling: Handle a late, stuck, or missing delivery: tell the shopper where the parcel is from live shipment records, and apply the shop's approved next step.
+```
+
+Each line has the entry's key, its version, and its score. An FAQ comes with its answer, and a skill comes with its description only. Add the text to the turn as knowledge for that request. The model answers from the FAQ, or asks for the skill's instructions.
+
+The product documentation builds a complete agent on this pattern. The app discovers with the SDK before the first model call, and stops without a model call when the discovery fails or returns nothing. The model then loads the skill it picks through MCP. [Integrate with an agent](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/agent-integration/) has the programs for the OpenAI Agents SDK and for LangGraph.
+
+The SDK has an async form of each call: `adiscover`, `askill`, and `askill_resource` on `AgentPlaybooks`, and an `_async` suffix on the calls of `playbooks.client`. [Use Python asynchronously](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/quickstart/#use-python-asynchronously) has an example.
+
+> **Tip:** Using a coding agent? Run `npx skills add redis/agent-skills`, and then ask the agent, for example, "Add Redis Agent Playbooks to this app." The agent can add these calls to your own agent's code.
+
+### Connect an agent over MCP
+
+A playbook also has an MCP endpoint, so an agent or a client that speaks MCP can use it without the SDK. The connection has three settings:
+
+| Setting   | Value                                                                     |
+| --------- | ------------------------------------------------------------------------- |
+| Transport | Streamable HTTP                                                           |
+| Endpoint  | `<playbook-url>/iris/data/v1/agent-playbooks/playbooks/<playbook-id>/mcp` |
+| Header    | `Authorization: Bearer <agent-key>`                                       |
+
+`<playbook-url>` and `<playbook-id>` are the values of `IRIS_AGENT_PLAYBOOKS_URL` and `IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID` in your `.env`, and the key needs the `read` action. The endpoint offers three tools, which match the three steps of [Find a skill and load it](#find-a-skill-and-load-it-cli):
+
+| Tool               | What it returns                                            |
+| ------------------ | ---------------------------------------------------------- |
+| `discover_entries` | The published FAQ answers and skill previews for a request |
+| `load_skill`       | The instructions of one skill, and the list of its files   |
+| `fetch_resource`   | One of a skill's files                                     |
+
+The tools only read. Authoring, publishing, and proposals go through the CLI, the SDK, or the HTTP API. [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/mcp/) has a client you can run, and it shows how to read a skill's files as MCP resources.
+
+### Habits that keep a playbook reliable
 
 A few habits keep a playbook reliable as it grows:
 
 - **Send an FAQ's answer as it is, or give it to the model.** Sending it as it is needs no model call. Giving it to the model lets the model fit the approved text to the shopper's situation.
 - **Load a skill only when your agent picks it.** The preview is enough to choose. The instructions and the supporting files enter the prompt only for the task that needs them.
+- **Keep an entry's ID and its version together.** Load a skill with the pair that one discovery returned. If the load fails because a new version was published in between, discover again once, and load what the new result names.
 - **Record the entry key and the version with each answer.** They tell you later which version of a policy a user received.
 - **Change an answer with a new version.** Add the version, have a person read it, and publish it. Keep the earlier version for a rollback.
 - **Treat the score as similarity.** A score says how close the request is to an entry's text. It doesn't say that the entry is the right one, so test real requests before you change a minimum score.
 - **Keep the content key away from your agent.** The agent's key can read and propose. Only the people or the pipeline that publish need the key that can write.
-- **Handle a failed call apart from an empty result.** An empty result means the playbook has no entry for the request. A failed call means your agent doesn't know yet, so it shouldn't answer as if no approved answer exists.
+- **Handle a failed call apart from an empty result.** An empty result means the playbook has no entry for the request. A failed call means your agent doesn't know yet, so it shouldn't answer as if no approved answer exists. [Handle request errors](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/limits/#handle-request-errors) lists each error with what your agent does about it. For example, a `403` means the key lacks an action, and a `429` asks your agent to wait before it retries.
+- **Read the state before you repeat a write.** A timeout doesn't prove that a create or a new version failed, and a repeated call can add a second entry or version. List the entry first.
+
+## Limits to plan for
+
+A playbook has limits on its content and its requests. These are the defaults that shape how you write entries:
+
+| Limit                                       | Default           |
+| ------------------------------------------- | ----------------- |
+| Entries in a playbook                       | 10,000            |
+| Versions of an entry                        | 100               |
+| An FAQ's question                           | 2,048 characters  |
+| An FAQ's answer                             | 32,768 characters |
+| Intents of an entry                         | 5                 |
+| Attributes of an entry                      | 32                |
+| A skill's description                       | 1,024 characters  |
+| Files in a skill, with `SKILL.md`           | 64                |
+| A skill's compressed archive                | 5 MiB             |
+| The text of a discovery or a search request | 4,096 characters  |
+| Results of one discovery or search          | 50                |
+| Open proposals in a playbook                | 5,000             |
+
+A deployment can set lower values. [Service limits and errors](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/limits/) has the full list, with the errors a request can return and the ones that are safe to retry.
 
 ## Clean up (CLI)
 
@@ -938,6 +1283,8 @@ To delete the playbook itself, use the two Redis Cloud keys in `.env.cloud`. A d
 ```
 
 Deleting a playbook keeps its two keys. List the playbook's keys with `iris identity keys list --resource-id <playbook-id>`, and delete them with `iris identity keys revoke <key-id>`. Then remove the `IRIS_AGENT_PLAYBOOKS_*` lines from `.env`.
+
+A revoked key can keep working for a short time, until the service's cached authorization expires. The Redis Cloud console has the same actions in the playbook's **Configuration** tab, under [Danger zone](https://redis.io/docs/latest/operate/iris/agent-playbook/manage-playbook/#danger-zone): one clears every entry, one clears every proposal, and one deletes the playbook.
 
 ## Clean up (Python)
 
@@ -965,11 +1312,33 @@ print(len(playbooks.client.list_faqs().items), len(playbooks.client.list_skills(
 
 The snippet keeps the playbook. Deleting the playbook takes the CLI, because a delete needs your Redis Cloud keys, and your code holds only the playbook's own keys.
 
+`delete_faqs` and `delete_skills` on `playbooks.client` delete up to 100 entries in one call. [Remove content in bulk](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/limits/#remove-content-in-bulk) describes them, and [Withdraw or delete an FAQ](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-faqs/#withdraw-or-delete-an-faq) compares a withdrawal with a delete.
+
 ## Next steps
 
-- [Agent Playbooks quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/quickstart/)
-- [Agent Playbooks concepts](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/), for versions, publication, proposals, and extraction
-- [Proposals](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/), for reviewing proposals and for extraction from Agent Memory
-- [Integrate Agent Playbooks with an agent](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/agent-integration/)
+### Product documentation
+
+Each page of the [Agent Playbooks documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/) goes deeper into one part of this tutorial:
+
+| Page                                                                                                           | Read it for                                                                                                      |
+| -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| [Overview](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/)                            | What a playbook holds, and a first request                                                                       |
+| [Concepts](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/)                   | Playbooks, actions, entries, versions, publication, discovery, proposals, evidence, and extraction               |
+| [Quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/quickstart/)               | One FAQ from draft to published to updated, in Python, with cURL, and with the CLI                               |
+| [Manage FAQs](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-faqs/)             | Writing an answer, publishing, updating, listing, an entry's state, withdrawing, and deleting                    |
+| [Manage skills](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/manage-skills/)         | Packaging a skill, uploading, publishing, updating, and loading instructions and files                           |
+| [Proposals](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/)                 | Finding, creating, editing, and accepting proposals, evidence, skill proposals, and extraction from Agent Memory |
+| [Retrieval](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/)                 | Discovery, pins, the preview budget, search, minimum scores, and filters                                         |
+| [MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/mcp/)                             | The playbook's tools and skill files for an MCP client                                                           |
+| [Agent integration](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/agent-integration/) | Complete agents with the OpenAI Agents SDK and with LangGraph                                                    |
+| [API reference](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/api-reference/)         | Every operation of the HTTP API, and its OpenAPI contract                                                        |
+| [Limits and errors](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/limits/)            | Content and request limits, proposal deadlines, error types, and safe retries                                    |
+| [Create a playbook](https://redis.io/docs/latest/operate/iris/agent-playbook/create-playbook/)                 | The steps in the Redis Cloud console, the database requirements, and keys                                        |
+| [View and manage a playbook](https://redis.io/docs/latest/operate/iris/agent-playbook/manage-playbook/)        | The console's Registry, Proposals, Playground, and Configuration tabs                                            |
+| [Self-managed Redis Agent Playbooks](https://redis.io/docs/latest/operate/iris/agent-playbook/self-managed/)   | Agent Playbooks on your own Kubernetes cluster                                                                   |
+
+### More tutorials
+
 - [Getting started with Redis Iris Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/), the capability that decides when a request goes to the playbook
+- [Getting started with Redis Iris Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/), the capability whose saved conversations a playbook can turn into FAQ proposals
 - [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together

@@ -8,9 +8,14 @@
     python scripts/seed/setup.py faqs        # only the Agent Playbooks FAQs
     python scripts/seed/setup.py skills      # only the Agent Playbooks Skills
 
+    python scripts/seed/setup.py memory --reuse   # finishes a service that exists and has no key in .env
+
+    python scripts/seed/setup.py plan        # what every step would do, with its iris commands
+    python scripts/seed/setup.py plan router # the same for the steps you name
     python scripts/seed/setup.py check       # which values are set and which are missing
     python scripts/seed/setup.py databases   # the databases of your Redis Cloud account
     python scripts/seed/setup.py set SHOP_DATABASE_ID 12345678   # writes one setting to .env
+    python scripts/seed/setup.py unset memory   # removes a deleted service's values from .env
 
 What each step does:
 
@@ -41,12 +46,26 @@ Skill that did not change is left as it is, and a service whose values are
 already in .env is not created again. For a playbook that already exists, the
 playbook step sets its two minimum scores again.
 
-The other commands create nothing. `check` reports each value as set or
+A step can stop after Redis Cloud created the service and before the CLI wrote
+its key to .env, for example when the network fails. Running the step again
+then reports that the name already exists. Add --reuse to finish it:
+`python scripts/seed/setup.py memory --reuse` creates a key for the existing
+service and writes its values to .env. Use --reuse only for a service that
+this setup created, because it takes any service that has the name.
+
+The other commands create nothing. `plan` prints what each step would do and
+the iris commands it would run, with your service names and your database's
+ID in them. It contacts nothing and reads no key, so you can read the commands
+before anything is created. `check` reports each value as set or
 missing and never prints a value, so its output is safe to share. `databases`
 lists the databases of your account with their IDs, which is where the value
 of SHOP_DATABASE_ID comes from. `set` writes SHOP_DATABASE_ID or
 SHOP_NAME_PREFIX to .env without showing the rest of the file, so a coding
 agent can record your choices without opening the file that holds your keys.
+`unset` removes the values of the services you name from .env: memory,
+playbook, gateway, or router. Run it after you deleted a service, so the
+services step creates that service again. It removes the service's key from
+.env, and Redis Cloud can't show a key again.
 
 The Redis Cloud keys in .env.cloud are passed only to the iris commands of the
 services step. They are never written to .env, so the scripts that play the
@@ -58,6 +77,7 @@ import os
 import re
 import shlex
 import shutil
+import ssl
 import subprocess
 import sys
 from pathlib import Path
@@ -96,9 +116,30 @@ def read_env(path: Path) -> dict[str, str]:
     return values
 
 
+def python_has_certificates() -> bool:
+    """False when this Python has no certificate bundle to verify HTTPS with, as a python.org build on macOS has none until its certificates are installed."""
+    if os.environ.get("SSL_CERT_FILE") or os.environ.get("SSL_CERT_DIR"):
+        return True
+    paths = ssl.get_default_verify_paths()
+    return bool(paths.cafile or paths.capath)
+
+
+# True once load_env has pointed this Python at certifi's certificate bundle. `check` reports it.
+USES_CERTIFI = False
+
+
 def load_env() -> None:
     """Reads .env into the environment. Values in .env win, so a step sees what an earlier step wrote."""
+    global USES_CERTIFI
     os.environ.update(read_env(ENV_FILE))
+    if not python_has_certificates():
+        # Without a bundle, every HTTPS call fails with CERTIFICATE_VERIFY_FAILED. certifi is installed with redis-iris.
+        try:
+            import certifi
+        except ImportError:
+            return
+        os.environ["SSL_CERT_FILE"] = certifi.where()
+        USES_CERTIFI = True
 
 
 def is_filled(value: str | None) -> bool:
@@ -129,12 +170,25 @@ def service_names() -> dict[str, str]:
     }
 
 
+def as_typed(arguments: tuple[str, ...]) -> str:
+    """One iris command as a person would type it: quoted only where the shell needs it."""
+
+    def quote(argument: str) -> str:
+        if re.fullmatch(r"<[a-z][a-z-]*>", argument):
+            return argument  # a placeholder that `plan` prints, such as <database-id>
+        if "'" in argument and not re.search(r'["$`\\!]', argument):
+            return f'"{argument}"'
+        return shlex.quote(argument)
+
+    return "$ iris " + " ".join(quote(argument) for argument in arguments)
+
+
 def iris(*arguments: str, env: dict[str, str] | None = None, capture: bool = False) -> str:
     """Prints and runs one iris CLI command, and stops the script if it fails."""
     executable = shutil.which("iris")
     if not executable:
         sys.exit("The iris CLI is not on your PATH. Activate the virtual environment where you installed redis-iris.")
-    print(f"$ iris {shlex.join(arguments)}", flush=True)
+    print(as_typed(arguments), flush=True)
     result = subprocess.run(
         [executable, *arguments],
         cwd=KIT,
@@ -214,52 +268,117 @@ def service_inputs() -> tuple[str, dict[str, str], dict[str, str]]:
     return os.environ["SHOP_DATABASE_ID"], service_names(), cloud_env()
 
 
+# Set by --reuse on the command line. The create commands of memory, playbook, and gateway then take
+# the service that already has the name, in place of failing, and create a key for it.
+REUSE = False
+
+
+def reuse_option() -> tuple[str, ...]:
+    return ("--reuse",) if REUSE else ()
+
+
+# The iris commands of the steps. Each function returns the arguments of one command, so the
+# step that runs the command and `plan`, which only prints it, can't drift apart.
+
+
+def memory_command(name: str, database: str) -> tuple[str, ...]:
+    return (
+        "agent-memory", "service", "create",
+        "--name", name,
+        "--database-id", database,
+        # A low count, so a short sample conversation shows a summary. The default is 20 and 10.
+        "--summarize", "--summarize-after", "6", "--keep-recent", "2",
+        "--write-env", ".env",
+    )
+
+
+# An FAQ matches on its question and a Skill on its name and description, so each has its own floor.
+PLAYBOOK_MINIMUM_SCORES = ("--faq-min-score", "0.7", "--skill-min-score", "0.68")
+
+
+def playbook_command(name: str, database: str) -> tuple[str, ...]:
+    return (
+        "agent-playbooks", "service", "create",
+        "--name", name,
+        "--database-id", database,
+        *PLAYBOOK_MINIMUM_SCORES,
+        "--write-env", ".env",
+    )
+
+
+def playbook_update_command(playbook: str) -> tuple[str, ...]:
+    return ("agent-playbooks", "service", "update", playbook, *PLAYBOOK_MINIMUM_SCORES)
+
+
+def playbook_content_key_command(playbook: str) -> tuple[str, ...]:
+    # The agent's key can read and propose. Publishing FAQs and Skills needs a second key.
+    return ("agent-playbooks", "service", "key", playbook, "--role", "content", "--write", ".env")
+
+
+def gateway_command(name: str) -> tuple[str, ...]:
+    return (
+        "context-gateway", "service", "create",
+        "--name", name,
+        "--description", "Tools over the sample shop's records",
+        "--tool-exposure-mode", "search",
+        "--write-env", ".env",
+    )
+
+
+def surface_command(gateway: str, database: str) -> tuple[str, ...]:
+    return (
+        "context-gateway", "--gateway-id", gateway, "upstream", "add",
+        "--kind", "context-surface",
+        "--name", "Shop records",
+        "--namespace", SURFACE_NAMESPACE,
+        "--surface-database-id", database,
+        "--data-model", DATA_MODEL,
+    )
+
+
+def router_command(name: str, database: str, url: str, wait: bool) -> tuple[str, ...]:
+    settings = (
+        "intent-router", "service", "create",
+        "--name", name,
+        "--database-id", database,
+        "--provider", "openai",
+        "--model", "text-embedding-3-small",
+        "--dimensions", "1536",
+        "--template", "custom",
+        "--min-score", "0.7",
+        "--url", url,
+    )
+    if not wait:
+        return settings
+    # A new Router can take a few minutes to be ready. --reuse picks up the Router
+    # that the first command created, or one from an earlier run that stopped while it was waiting.
+    return (*settings, "--wait", "--wait-timeout", "600", "--reuse", "--write-env", ".env")
+
+
+INTENTS_COMMAND = ("intent-router", "intents", "add", "--file", INTENTS)
+FAQS_COMMAND = ("agent-playbooks", "faqs", "sync", FAQS, "--publish", "all")
+SKILLS_COMMAND = ("agent-playbooks", "skills", "sync", SKILLS, "--publish", "all")
+
+
 def create_memory() -> None:
     database, names, env = service_inputs()
     if is_set("IRIS_AGENT_MEMORY_STORE_ID"):
         print(f"services: {names['memory']} is already in .env", flush=True)
     else:
-        iris(
-            "agent-memory", "service", "create",
-            "--name", names["memory"],
-            "--database-id", database,
-            # A low count, so a short sample conversation shows a summary. The default is 20 and 10.
-            "--summarize", "--summarize-after", "6", "--keep-recent", "2",
-            "--write-env", ".env",
-            env=env,
-        )
+        iris(*memory_command(names["memory"], database), *reuse_option(), env=env)
         load_env()
 
 
 def create_playbook() -> None:
     database, names, env = service_inputs()
-    # An FAQ matches on its question and a Skill on its name and description, so each has its own floor.
-    minimum_scores = ("--faq-min-score", "0.7", "--skill-min-score", "0.68")
     if is_set("IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID"):
         print(f"services: {names['playbook']} is already in .env", flush=True)
-        iris(
-            "agent-playbooks", "service", "update", os.environ["IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID"],
-            *minimum_scores,
-            env=env,
-        )
+        iris(*playbook_update_command(os.environ["IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID"]), env=env)
     else:
-        iris(
-            "agent-playbooks", "service", "create",
-            "--name", names["playbook"],
-            "--database-id", database,
-            *minimum_scores,
-            "--write-env", ".env",
-            env=env,
-        )
+        iris(*playbook_command(names["playbook"], database), *reuse_option(), env=env)
         load_env()
     if not is_set("IRIS_AGENT_PLAYBOOKS_CONTENT_API_KEY"):
-        # The agent's key can read and propose. Publishing FAQs and Skills needs a second key.
-        iris(
-            "agent-playbooks", "service", "key", os.environ["IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID"],
-            "--role", "content",
-            "--write", ".env",
-            env=env,
-        )
+        iris(*playbook_content_key_command(os.environ["IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID"]), env=env)
         load_env()
 
 
@@ -268,14 +387,7 @@ def create_gateway() -> None:
     if is_set("IRIS_CONTEXT_GATEWAY_ID"):
         print(f"services: {names['gateway']} is already in .env", flush=True)
     else:
-        iris(
-            "context-gateway", "service", "create",
-            "--name", names["gateway"],
-            "--description", "Tools over the sample shop's records",
-            "--tool-exposure-mode", "search",
-            "--write-env", ".env",
-            env=env,
-        )
+        iris(*gateway_command(names["gateway"]), *reuse_option(), env=env)
         load_env()
     gateway = os.environ["IRIS_CONTEXT_GATEWAY_ID"]
     listed = iris("--json", "context-gateway", "--gateway-id", gateway, "upstream", "list", env=env, capture=True)
@@ -283,15 +395,7 @@ def create_gateway() -> None:
     if any(item.get("namespace") == SURFACE_NAMESPACE for item in upstreams):
         print(f"services: the Context Surface {SURFACE_NAMESPACE} is already on {names['gateway']}", flush=True)
     else:
-        iris(
-            "context-gateway", "--gateway-id", gateway, "upstream", "add",
-            "--kind", "context-surface",
-            "--name", "Shop records",
-            "--namespace", SURFACE_NAMESPACE,
-            "--surface-database-id", database,
-            "--data-model", DATA_MODEL,
-            env=env,
-        )
+        iris(*surface_command(gateway, database), env=env)
 
 
 def create_router() -> None:
@@ -299,34 +403,16 @@ def create_router() -> None:
     if is_set("IRIS_INTENT_ROUTER_ID"):
         print(f"services: {names['router']} is already in .env", flush=True)
         return
-    settings = (
-        "--name", names["router"],
-        "--database-id", database,
-        "--provider", "openai",
-        "--model", "text-embedding-3-small",
-        "--dimensions", "1536",
-        "--template", "custom",
-        "--min-score", "0.7",
-    )
     # The CLI asks for the Router's endpoint, but Redis Cloud assigns the endpoint
     # only when it creates the Router. So when the account has no Router with this
     # name yet, the Router is created first, and its endpoint is read back.
     url = router_endpoint(names["router"], env)
     if not url:
-        iris("intent-router", "service", "create", *settings, "--url", ENDPOINT_NOT_ASSIGNED_YET, env=env)
+        iris(*router_command(names["router"], database, ENDPOINT_NOT_ASSIGNED_YET, wait=False), env=env)
         url = router_endpoint(names["router"], env)
     if not url:
         sys.exit("Redis Cloud has not given the Router an endpoint yet. Run this step again in a minute.")
-    iris(
-        "intent-router", "service", "create", *settings,
-        "--url", url,
-        # A new Router can take a few minutes to be ready. --reuse picks up the Router
-        # created above, or one from an earlier run that stopped while it was waiting.
-        "--wait", "--wait-timeout", "600",
-        "--reuse",
-        "--write-env", ".env",
-        env=env,
-    )
+    iris(*router_command(names["router"], database, url, wait=True), env=env)
     load_env()
 
 
@@ -340,20 +426,96 @@ def create_services() -> None:
 
 def load_intents() -> None:
     require("IRIS_INTENT_ROUTER_URL", "IRIS_INTENT_ROUTER_ID", "IRIS_INTENT_ROUTER_API_KEY")
-    iris("intent-router", "intents", "add", "--file", INTENTS)
+    iris(*INTENTS_COMMAND)
     print(f"intents: defined the intents in {INTENTS}", flush=True)
 
 
 def load_faqs() -> None:
     require("IRIS_AGENT_PLAYBOOKS_URL", "IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID", "IRIS_AGENT_PLAYBOOKS_CONTENT_API_KEY")
-    iris("agent-playbooks", "faqs", "sync", FAQS, "--publish", "all")
+    iris(*FAQS_COMMAND)
     print(f"faqs: created and published the FAQs in {FAQS}/", flush=True)
 
 
 def load_skills() -> None:
     require("IRIS_AGENT_PLAYBOOKS_URL", "IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID", "IRIS_AGENT_PLAYBOOKS_CONTENT_API_KEY")
-    iris("agent-playbooks", "skills", "sync", SKILLS, "--publish", "all")
+    iris(*SKILLS_COMMAND)
     print(f"skills: created and published the Skills in {SKILLS}/", flush=True)
+
+
+def plan(chosen: list[str]) -> None:
+    """Prints what each chosen step would do, with its iris commands. Runs nothing and reads no key."""
+    names = service_names()
+    database = os.environ["SHOP_DATABASE_ID"] if is_set("SHOP_DATABASE_ID") else "<database-id>"
+
+    def value(name: str, placeholder: str) -> str:
+        return os.environ[name] if is_set(name) else placeholder
+
+    def show(step: str, what: str, *commands: tuple[str, ...]) -> None:
+        print(f"\n{step}: {what}")
+        for command in commands:
+            print(as_typed(command))
+
+    def plan_data() -> None:
+        records = json.loads((KIT / SHOP_DATA).read_text(encoding="utf-8"))
+        show("data", f"writes the {len(records)} records in {SHOP_DATA} to the database in REDIS_URL as JSON documents. It runs no iris command.")
+
+    def plan_memory() -> None:
+        if is_set("IRIS_AGENT_MEMORY_STORE_ID"):
+            show("memory", f"{names['memory']} is already in .env, so this step creates nothing.")
+        else:
+            show("memory", f"creates the Agent Memory service {names['memory']} and its key.", memory_command(names["memory"], database))
+
+    def plan_playbook() -> None:
+        playbook = value("IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID", "<playbook-id>")
+        if is_set("IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID"):
+            what = f"{names['playbook']} is already in .env, so this step only sets its two minimum scores again."
+            commands = [playbook_update_command(playbook)]
+        else:
+            what = f"creates the playbook {names['playbook']} and its agent key."
+            commands = [playbook_command(names["playbook"], database)]
+        if not is_set("IRIS_AGENT_PLAYBOOKS_CONTENT_API_KEY"):
+            what += " It also creates a second key, which can publish FAQs and Skills."
+            commands.append(playbook_content_key_command(playbook))
+        show("playbook", what, *commands)
+
+    def plan_gateway() -> None:
+        gateway = value("IRIS_CONTEXT_GATEWAY_ID", "<gateway-id>")
+        surface = surface_command(gateway, database)
+        if is_set("IRIS_CONTEXT_GATEWAY_ID"):
+            show("gateway", f"{names['gateway']} is already in .env. This step adds the Context Surface over the shop's records when the Gateway has none.", surface)
+        else:
+            show("gateway", f"creates the Gateway {names['gateway']} and its key, then a Context Surface that generates tools from the shop's records.", gateway_command(names["gateway"]), surface)
+
+    def plan_router() -> None:
+        if is_set("IRIS_INTENT_ROUTER_ID"):
+            show("router", f"{names['router']} is already in .env, so this step creates nothing.")
+        else:
+            show(
+                "router",
+                f"creates the Router {names['router']} and its key. Redis Cloud assigns the Router's endpoint when it creates the Router, "
+                "so the first command creates it and the second passes the assigned endpoint and waits until the Router is ready, which takes about three minutes.",
+                router_command(names["router"], database, ENDPOINT_NOT_ASSIGNED_YET, wait=False),
+                router_command(names["router"], database, "<router-endpoint>", wait=True),
+            )
+
+    steps = {
+        "data": plan_data,
+        "memory": plan_memory,
+        "playbook": plan_playbook,
+        "gateway": plan_gateway,
+        "router": plan_router,
+        "intents": lambda: show("intents", f"defines the intents in {INTENTS} on the Router, each with its examples and its target.", INTENTS_COMMAND),
+        "faqs": lambda: show("faqs", f"creates the FAQs in {FAQS}/ on the playbook and publishes them.", FAQS_COMMAND),
+        "skills": lambda: show("skills", f"creates the Skills in {SKILLS}/ on the playbook and publishes them.", SKILLS_COMMAND),
+    }
+    if "services" in chosen:
+        chosen = [*chosen, *SERVICE_STEPS]
+    print("plan: nothing has run. Each line that starts with $ is an iris command that the step runs to create or load something.")
+    print("plan: the gateway and router steps also run iris list commands, to read an ID or an endpoint back.")
+    for step, show_step in steps.items():
+        if step in chosen:
+            show_step()
+    print(f"\nplan: run these steps with `python scripts/seed/setup.py{''.join(' ' + step for step in sys.argv[2:])}`.")
 
 
 def check() -> None:
@@ -362,6 +524,9 @@ def check() -> None:
     yours = [(".env.cloud", name, is_filled(cloud.get(name))) for name in CLOUD_KEYS]
     yours += [(".env", name, is_set(name)) for name in ("REDIS_URL", "SHOP_DATABASE_ID")]
     print(f"check: the iris CLI is {'on your PATH' if shutil.which('iris') else 'missing: install redis-iris'}")
+    if USES_CERTIFI:
+        print("check: this Python has no certificate bundle, so the kit's scripts use certifi's.")
+        print("       Before an iris command that you run yourself, run: export SSL_CERT_FILE=$(python -m certifi)")
     print("check: values you provide")
     for where, name, filled in yours:
         print(f"  {where:<11} {name:<24} {'set' if filled else 'missing'}")
@@ -400,17 +565,50 @@ def set_value(name: str, value: str) -> None:
     print(f"set: {name} is {value} in .env", flush=True)
 
 
+# The step that creates each service, and the service's name in SERVICE_VALUES.
+SERVICE_OF_STEP = {"memory": "Agent Memory", "playbook": "Agent Playbooks", "gateway": "Context Gateway", "router": "Intent Router"}
+
+
+def unset_services(steps: list[str]) -> None:
+    """Removes the values of the named services from .env. Prints names only, never a value."""
+    unknown = [step for step in steps if step not in SERVICE_OF_STEP]
+    if unknown or not steps:
+        sys.exit(f"Usage: python scripts/seed/setup.py unset <service> ... Choose from: {', '.join(SERVICE_OF_STEP)}")
+    if not ENV_FILE.exists():
+        sys.exit("There is no .env.")
+    lines = ENV_FILE.read_text(encoding="utf-8").splitlines()
+    for step in steps:
+        service = SERVICE_OF_STEP[step]
+        names = SERVICE_VALUES[service]
+        kept = [line for line in lines if line.split("=", 1)[0].strip() not in names]
+        print(f"unset: removed {len(lines) - len(kept)} values of {service} from .env", flush=True)
+        lines = kept
+    ENV_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main() -> None:
+    global REUSE
+    if "--reuse" in sys.argv:
+        REUSE = True
+        sys.argv.remove("--reuse")
     if sys.argv[1:2] == ["set"]:
         if len(sys.argv) != 4:
             sys.exit("Usage: python scripts/seed/setup.py set SHOP_DATABASE_ID <database-id>")
         set_value(sys.argv[2], sys.argv[3])
         return
-    chosen = sys.argv[1:] or list(STEPS)
-    known = STEPS + SERVICE_STEPS + HELPERS
+    if sys.argv[1:2] == ["unset"]:
+        unset_services(sys.argv[2:])
+        return
+    planning = sys.argv[1:2] == ["plan"]
+    chosen = sys.argv[2 if planning else 1:] or list(STEPS)
+    known = STEPS + SERVICE_STEPS + (() if planning else HELPERS)
     unknown = [step for step in chosen if step not in known]
     if unknown:
         sys.exit(f"Unknown step: {', '.join(unknown)}. Choose from: {', '.join(known)}")
+    if planning:
+        load_env()
+        plan(chosen)
+        return
     if "services" in chosen:
         # `services` already creates all four, so a service named beside it is not created twice.
         chosen = [step for step in chosen if step not in SERVICE_STEPS]

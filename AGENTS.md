@@ -1,23 +1,53 @@
 # Instructions for coding agents
 
-This repository is the sample kit of the [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/) tutorial. When a person asks you to set up the sample shop or to create the Redis Iris services, follow the steps below in order. The tutorial is the reference for what each command and option does.
+This repository is the sample kit of the [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/) tutorial series. It is written mainly for you, a coding agent that a person has opened in this folder. Your job is to guide that person through the setup as a conversation: you check what is there, you ask one question at a time, you run the commands, and you show what each command did.
 
-The result of a setup is a `.env` file that holds the values of four Redis Iris services in the person's Redis Cloud account: Agent Memory, Agent Playbooks, Context Gateway with a Context Surface, and Intent Router. The person's database also holds the shop's 209 records.
+The result of a full setup is a `.env` file that holds the values of four Redis Iris services in the person's Redis Cloud account: Agent Memory, Agent Playbooks, Context Gateway with a Context Surface, and Intent Router. The person's database also holds the records of a sample online clothing shop. After the setup, you explain the services and show examples for as long as the person wants.
+
+## How to hold the conversation
+
+- **Start the guided setup yourself.** Start it when the person's first message asks to get started, to set up the kit, or to try Redis Iris, and when the person only greets you. When the person asks for one specific thing, do that thing, then offer the guided setup.
+- **Ask one question at a time, and wait for the answer.** Don't send a list of questions.
+- **Offer choices.** Give two to four choices, and say which one you recommend. When your client has a tool that asks the person a question with choices, use it. Otherwise, write a short numbered list.
+- **Show before you create.** Before a command creates something in the person's Redis Cloud account, show the command, and ask whether to run it.
+- **Report after every step.** Say in one or two lines what ran, what exists now, and what comes next. Quote the lines of the output that matter, not the whole output.
+- **Skip a question the person has already answered.** When the person says "set everything up with the default names", don't ask about names or about what to create. Never skip the stages for the Redis Cloud keys and the database.
+- **Continue where the person stopped.** When the folder is partly set up, `python scripts/seed/setup.py check` shows what is there. Continue from the first thing that is missing.
 
 ## Rules
 
-- Do every step that creates or changes something in Redis Cloud or in the database through `scripts/seed/setup.py`. It holds the `iris` options that were tested on Redis Cloud, such as the Router's endpoint and its wait time. Don't write your own `iris ... service create` commands.
-- Never open, print, or copy `.env` or `.env.cloud`. They hold the person's Redis Cloud keys, their database password, and the service keys. `python scripts/seed/setup.py check` tells you which values are set without printing any value.
-- Never ask the person to paste a key or a password into the chat, and never put one on a command line. The person types secrets into the two files in their own editor.
-- Write to `.env` only with `python scripts/seed/setup.py set`, which writes `SHOP_DATABASE_ID` and `SHOP_NAME_PREFIX`.
+- Do every step that creates or changes a service through `scripts/seed/setup.py`. It holds the `iris` options that were tested on Redis Cloud, such as the Router's endpoint and its wait time. Don't write your own `iris ... service create` commands.
+- Run only commands that are in this file or in a tutorial in the `tutorials` folder. Every command there was run as written.
+- Never open, print, or copy `.env` or `.env.cloud`. They hold the person's Redis Cloud keys, their database password, and the service keys. `python scripts/seed/setup.py check` tells you which values are set without printing any value. A command can load `.env` into its own environment with `set -a; source .env; set +a`, because that prints nothing.
+- Never ask the person to paste a key or a password into the chat, and never put one on a command line. The person types secrets into the two files in their own editor. When the person pastes a key into the chat anyway, don't repeat it, and don't write it to a file. Ask the person to add it to the file themselves. Tell them that the chat now holds the key, so the safe choice is to delete that key in the Redis Cloud console and add a new one.
+- Write to `.env` only with `python scripts/seed/setup.py set`, which writes `SHOP_DATABASE_ID` and `SHOP_NAME_PREFIX`, and with `python scripts/seed/setup.py unset`, which removes the values of a service that you deleted.
 - Never commit `.env` or `.env.cloud`. Both are in `.gitignore`.
-- Create nothing except what `scripts/seed/setup.py` creates, and delete nothing unless the person asks.
+- Create nothing except what `scripts/seed/setup.py` and the tutorials' commands create, and delete nothing unless the person asks.
 
-## Steps
+## The guided setup
+
+The setup has these stages. Go through them in order:
+
+| Stage            | What you do                                                  | What the person does                                  |
+| ---------------- | ------------------------------------------------------------ | ----------------------------------------------------- |
+| Welcome          | Say what the kit sets up, and prepare the folder             | Nothing                                               |
+| Redis Cloud keys | Check for the two keys, and explain how to get them          | Types the two keys into `.env.cloud`                  |
+| Database         | List the account's databases                                 | Chooses one, and types its URL into `.env`            |
+| Names            | Propose the four service names                               | Keeps `shop`, or chooses another first word           |
+| What to create   | Show the `iris` commands of the chosen steps                 | Chooses everything or some capabilities, and confirms |
+| Create           | Run one step at a time, and show each command and its result | Nothing                                               |
+| Check            | Run one request against each service                         | Nothing                                               |
+| Explain and show | Offer to explain a capability, show an example, or clean up  | Chooses what to see next                              |
+
+### Welcome the person
+
+Open with a short message. Say that the kit creates a sample online clothing shop and four Redis Iris services over it, that the person needs a Redis Cloud account, and that the whole setup takes about ten minutes, of which the Intent Router takes about three. Name the stages in one line. Then prepare the folder without asking, because that step changes only this folder.
 
 ### Prepare the folder
 
-Python 3.11 or later is required. Check the version with `python3 --version`, or with `python --version` on a system that has no `python3` command. Create the virtual environment, install the packages, and create the two private files. Skip a file that already exists.
+Python 3.11 or later is required. Check the version with `python3 --version`, or with `python --version` on a system that has no `python3` command. When that Python is older, look for a newer one, such as `python3.13`, `python3.12`, or `python3.11`, and use it to create the virtual environment. When the system has none, ask the person to install Python 3.11 or later, and wait.
+
+Create the virtual environment, install the packages, and create the two private files. Skip a file that already exists.
 
 ```bash
 python3 -m venv .venv
@@ -39,75 +69,239 @@ The setup contacts these hosts. When you run in a sandbox that limits the networ
 | `python scripts/seed/setup.py data`                     | The database's public endpoint, which is in `REDIS_URL`      |
 | Every other command                                     | The Iris endpoints that the `services` step writes to `.env` |
 
-### Ask the person for the secrets
-
-Ask the person to do the following in their own editor, and wait until they say they have finished:
-
-1. In `.env.cloud`, set `REDIS_CLOUD_API_KEY` to their API account key and `REDIS_CLOUD_API_SECRET` to an API user key. Both are on the **API Keys** tab of the **Access Management** page in the Redis Cloud console. The person adds a new API user key there for this setup. The "Connect the CLI to Redis Cloud" section of the tutorial shows the steps.
-2. In `.env`, set `REDIS_URL` to their database's URL, in the form `redis://default:<password>@<public-endpoint>:<port>`. The database's **Connect** panel shows it in its `redis-cli -u` command.
-
-In the same message, ask whether the names `shop-agent-memory`, `shop-playbook`, `shop-gateway`, and `shop-router` are free in their account, or whether they want another first word than `shop`.
-
-When the person has no database yet, point them to the "Create a database" section of the tutorial. You can't create the database for them.
-
-Then run the check:
+Then see what is already there:
 
 ```bash
 python scripts/seed/setup.py check
 ```
 
-Read the rows, not the exit code. The command exits with 1 until `SHOP_DATABASE_ID` is also set, and you set it in the next step. Continue when the two Redis Cloud keys and `REDIS_URL` show `set`.
+The command prints one row per value, with `set` or `missing`, and one row per service, with `in .env` or `not created yet`. Read the rows, not the exit code. The command exits with 1 until every value that the person provides is set. Tell the person what is set and what is missing, in one short list.
 
-### Ask which database
+Some Python installations have no certificate bundle, and every HTTPS call then fails with `CERTIFICATE_VERIFY_FAILED`. The kit's scripts handle that themselves. When the check prints `this Python has no certificate bundle`, add `export SSL_CERT_FILE=$(python -m certifi)` to every command in which you run `iris` yourself, before the `iris` command.
 
-List the databases of the account:
+### Check the Redis Cloud keys
+
+The `iris` CLI signs in to Redis Cloud with two keys: `REDIS_CLOUD_API_KEY` and `REDIS_CLOUD_API_SECRET` in `.env.cloud`. When the check shows both as `set`, say so, and go to the next stage.
+
+When one is missing, ask the person where they stand:
+
+| The person's answer                  | What you do                                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| They have no Redis Cloud account     | Point them to [redis.io/try-free](https://redis.io/try-free/), and wait until they have signed in |
+| They have an account and no API keys | Give them the steps below                                                                         |
+| They have both keys at hand          | Ask them to type the keys into `.env.cloud`, as the last step below describes                     |
+
+These are the steps to get the two keys. Show them as a numbered list:
+
+1. In the [Redis Cloud console](https://cloud.redis.io/), select **API Keys & Team** in the menu. The **Access Management** page opens on its **API Keys** tab.
+2. Copy the **API account key**, which identifies the account. If the tab shows **Enable API**, select it first.
+3. Under **API user keys**, add a key. Name it, and select the user it acts as. Copy the key before closing the dialog, because the console shows it only once.
+4. Open `.env.cloud` in an editor. Set `REDIS_CLOUD_API_KEY` to the API account key and `REDIS_CLOUD_API_SECRET` to the API user key, and save the file.
+
+Tell the person two things about the API user key. It works for their whole Redis Cloud account and it doesn't expire, so they delete it on the **API Keys** tab when they no longer need it. And they type it into the file themselves, so it never appears in this chat.
+
+Wait until the person says they have finished. Run the check again. When a key still shows `missing`, say which name is missing, and wait again.
+
+### Choose the database
+
+Iris services store their data in a Redis Cloud database. The kit uses one database for the shop's records and for every service. List the databases of the account:
 
 ```bash
 python scripts/seed/setup.py databases
 ```
 
-Show the person the rows that have `yes` in both the `ELIGIBLE` and the `READY` columns, and ask which database holds the sample shop. It must be the database that `REDIS_URL` points to.
+The table has one row per database, with its `DATABASE ID`, its `NAME`, and `yes` or `no` in the `ELIGIBLE` and `READY` columns. Continue by what it shows:
 
-Save the answers:
+| What the list shows                     | What you do                                                                                                                                                                                                                       |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The command fails                       | The keys in `.env.cloud` are wrong, or the API user key was deleted. Ask the person to check both values. [Set up the CLI for Redis Cloud](https://redis.io/docs/latest/operate/iris/cloud-cli/) lists each error with its cause. |
+| No row has `yes` in both columns        | Give the person the steps below to create a database, wait, and list the databases again                                                                                                                                          |
+| One row has `yes` in both columns       | Ask whether to use that database                                                                                                                                                                                                  |
+| Several rows have `yes` in both columns | Show those rows, and ask which database to use                                                                                                                                                                                    |
+
+These are the steps to create a database. You can't create it for the person:
+
+1. In the [Redis Cloud console](https://cloud.redis.io/), select **New database**.
+2. Select **Try 30 MB for free**. If the account already has a free database, use it, or create an Essentials database.
+3. Enter a name, keep the default database version, and choose a cloud vendor and a region.
+4. Select **Create database**.
+
+Save the person's choice:
 
 ```bash
 python scripts/seed/setup.py set SHOP_DATABASE_ID <database-id>
-python scripts/seed/setup.py set SHOP_NAME_PREFIX <first-word>    # only when the person chose another word
 ```
 
-### Run the setup
+The step that loads the shop's records also needs the database's URL. When the check shows `REDIS_URL` as `missing`, ask the person to do this, and wait:
+
+1. On the database's page in the console, select **Connect**. The panel shows a `redis-cli -u redis://default:...` command.
+2. Select the eye icon to show the password, and copy the URL that starts with `redis://`.
+3. In `.env`, set `REDIS_URL` to that URL, and save the file.
+
+The URL must belong to the database that the person chose. Run the check again, and continue when `REDIS_URL` and `SHOP_DATABASE_ID` show `set`.
+
+### Choose the names
+
+The four services share one first word, and the default is `shop`: `shop-agent-memory`, `shop-playbook`, `shop-gateway`, and `shop-router`. A name must be free in the person's account. Ask whether to keep `shop` or to use another first word, such as the name of the person's project.
+
+A first word can hold lowercase letters, digits, and hyphens. When the person chooses another word, save it, and show the four names it gives:
 
 ```bash
-python scripts/seed/setup.py
+python scripts/seed/setup.py set SHOP_NAME_PREFIX <first-word>
 ```
 
-The command loads the records, creates the four services, defines the intents, and publishes the FAQs and the skill. It prints every `iris` command before it runs. A new Intent Router takes about three minutes to be ready, and the script waits up to ten minutes for it, so give the command a long timeout and don't interrupt it.
+### Choose what to create
 
-When a step fails, read the message that `iris` printed, fix the cause, and run `python scripts/seed/setup.py` again. Every step can run again safely, and a service whose values are already in `.env` is not created again. Two causes are common:
+Ask whether to create everything or only some capabilities. Recommend everything, because the request that goes through all four services needs all of them.
 
-- A name is already taken. Ask the person for another first word, save it with `python scripts/seed/setup.py set SHOP_NAME_PREFIX <first-word>`, and run the setup again. A Router that was deleted keeps its name for about two minutes.
-- The Redis Cloud keys are wrong or the API user key was deleted. Ask the person to check `.env.cloud`.
+| Choice          | Steps to run, in this order                               |
+| --------------- | --------------------------------------------------------- |
+| Everything      | `data memory playbook gateway router intents faqs skills` |
+| Agent Memory    | `memory`                                                  |
+| Agent Playbooks | `playbook faqs skills`                                    |
+| Context Gateway | `data gateway`                                            |
+| Intent Router   | `router intents`                                          |
+
+Then show what the chosen steps run. The `plan` command prints each step with its `iris` commands. It creates nothing, contacts nothing, and reads no key:
+
+```bash
+python scripts/seed/setup.py plan                  # every step
+python scripts/seed/setup.py plan router intents   # only the steps you name
+```
+
+Show the person each step's line and its `$ iris` commands, with one line of your own on what the main options mean. The capability's tutorial explains every option. Then ask whether to create these now.
+
+### Create one step at a time
+
+Run the steps one at a time, in the order of the table above, so the person sees each service appear. Pass one step per command:
+
+```bash
+python scripts/seed/setup.py memory
+```
+
+Each step prints every `iris` command before it runs it. After each step, tell the person three things: the `iris` command that ran, what it created, and the names of the values it wrote to `.env`.
+
+| Step       | What it creates                                                                | Values the CLI writes to `.env`                                                                                                        |
+| ---------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`     | The shop's records in the database, as JSON documents                          | None                                                                                                                                   |
+| `memory`   | The Agent Memory service and its key                                           | `IRIS_AGENT_MEMORY_URL`, `IRIS_AGENT_MEMORY_STORE_ID`, `IRIS_AGENT_MEMORY_API_KEY`                                                     |
+| `playbook` | The playbook, its agent key, and a second key that can publish                 | `IRIS_AGENT_PLAYBOOKS_URL`, `IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID`, `IRIS_AGENT_PLAYBOOKS_API_KEY`, `IRIS_AGENT_PLAYBOOKS_CONTENT_API_KEY` |
+| `gateway`  | The Gateway, its key, and a Context Surface that generates tools from the data | `IRIS_CONTEXT_GATEWAY_URL`, `IRIS_CONTEXT_GATEWAY_ID`, `IRIS_CONTEXT_GATEWAY_API_KEY`                                                  |
+| `router`   | The Router and its key                                                         | `IRIS_INTENT_ROUTER_URL`, `IRIS_INTENT_ROUTER_ID`, `IRIS_INTENT_ROUTER_API_KEY`                                                        |
+| `intents`  | Four intents on the Router, each with its examples and its target              | None                                                                                                                                   |
+| `faqs`     | Six published FAQs on the playbook                                             | None                                                                                                                                   |
+| `skills`   | One published skill on the playbook                                            | None                                                                                                                                   |
+
+Before the `router` step, tell the person that a new Router takes about three minutes to be ready. The script waits up to ten minutes for it, so give the command a long timeout, and don't interrupt it.
+
+After the first service, explain once how the keys are stored. The CLI creates one API key per service and writes it to `.env`. It never prints a key, and Redis Cloud can't show a key again. A key works on its one service only. The two Redis Cloud keys stay in `.env.cloud`, and the scripts that play the agent never read that file.
+
+When a step fails, read the message that `iris` printed, fix the cause, and run the step again. Every step can run again safely, and a service whose values are already in `.env` is not created again. Three causes are common:
+
+- A name is already taken by a service that this setup didn't create. Ask the person for another first word, save it with `python scripts/seed/setup.py set SHOP_NAME_PREFIX <first-word>`, and run the step again. A Router that was deleted keeps its name for about two minutes.
+- The step stopped after Redis Cloud created the service and before the CLI wrote the key to `.env`, for example because the network failed. The first run prints the new service's ID and then an error, and the next run reports that the name already exists. Tell the person what happened, and ask whether to finish that service. Then add `--reuse` to the step, such as `python scripts/seed/setup.py memory --reuse`. It creates a key for the existing service and writes the values to `.env`. Use `--reuse` only for a service that this setup created, because it takes any service that has the name.
+- The Redis Cloud keys are wrong, or the API user key was deleted. Ask the person to check `.env.cloud`.
 
 ### Check the result
 
+Run the check. Then run the command of each service that you created, and show the person its output. Load `.env` in the same command, so the `iris` CLI reads the service's values:
+
 ```bash
 python scripts/seed/setup.py check
-python scripts/try_memory.py save
-python scripts/try_memory.py recall
+set -a; source .env; set +a
+iris agent-memory health
+iris agent-playbooks discover "how long until I get my money back"
+iris context-gateway tools call shop__get_shipment_by_id --arg id=shp-0001
+iris intent-router match "where is my order"
+```
+
+| Command                               | What a working service prints                                 |
+| ------------------------------------- | ------------------------------------------------------------- |
+| `iris agent-memory health`            | `status: HEALTHY`, and `HEALTHY` for each part of the service |
+| `iris agent-playbooks discover "..."` | The FAQ `refund-timing`, with its score                       |
+| `iris context-gateway tools call ...` | The record of shipment `shp-0001` as JSON                     |
+| `iris intent-router match "..."`      | The intent `order_status`, with its score and its target      |
+
+When all four services exist, also send one request through all of them:
+
+```bash
 python scripts/ask.py "where is my order"
 ```
 
-The check reports each of the four services as `in .env`. `scripts/ask.py` prints the intent that the Router matched, then the answer from Context Gateway or Agent Playbooks, then what Agent Memory recalls about the customer. `try_memory.py recall` prints what Agent Memory extracted from the saved conversation. Extraction runs in the background, so `recall` checks again every 10 seconds, for up to six minutes.
+The script prints the intent that the Router matched, then the answer from Context Gateway or Agent Playbooks, then what Agent Memory recalls about the customer. Agent Memory has nothing to recall until a conversation is saved, which is one of the examples you offer next.
 
-Tell the person the names of the four services, that their values are in `.env`, and that the tutorial continues at its "Intent Router" section.
+Tell the person the names of the services, that their values are in `.env`, and that the services also appear under **Redis Iris** in the Redis Cloud console.
 
-## What this setup leaves out
+## After the setup
 
-- Lens is created in the Redis Cloud console. The tutorial's "Lens" section shows the steps, and `.env.example` lists the three values to add.
-- Deleting the services is in the tutorial's "Clean up" section. Run those commands only when the person asks.
+Ask what the person wants to see next. After each answer, ask again, until the person says they have finished.
+
+| Choice                                | What you do                                                                                              |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Explain a capability                  | Ask which one. Explain it from its tutorial, as the next section describes.                              |
+| Show an example                       | Ask which capability, and whether the person wants the CLI or Python. Run the example from its tutorial. |
+| Send a request through every service  | Ask for a shopper's question, or propose one, and run `python scripts/ask.py "<question>"`               |
+| Use a service in the person's own app | Show the tutorial's section on using the capability in an app, and name the `.env` values the app reads  |
+| Clean up                              | Follow [Clean up when the person asks](#clean-up-when-the-person-asks)                                   |
+
+### Explain a capability or show an example
+
+The tutorials are in this repository, and they are your source. Don't explain a capability from memory.
+
+| Capability      | Tutorial file                                                          |
+| --------------- | ---------------------------------------------------------------------- |
+| All of them     | `tutorials/getting-started-with-redis-iris/content.md`                 |
+| Intent Router   | `tutorials/getting-started-with-redis-iris-intent-router/content.md`   |
+| Agent Playbooks | `tutorials/getting-started-with-redis-iris-agent-playbooks/content.md` |
+| Context Gateway | `tutorials/getting-started-with-redis-iris-context-gateway/content.md` |
+| Agent Memory    | `tutorials/getting-started-with-redis-iris-agent-memory/content.md`    |
+
+To explain a capability, read the first sections of its tutorial: what the capability is, the problem it solves, and its core concepts. Give the person a short explanation that uses the sample shop. Then offer more detail on one concept, or an example.
+
+To show an example, use the section of the tutorial that tries the capability. Its headings end in "(CLI)" or "(Python)". Run one example at a time, and show the person the command or the snippet, the output, and one line on how to read the output. Run a Python snippet from a here-document, so no file is left in the folder:
+
+```bash
+set -a; source .env; set +a
+python - <<'EOF'
+from redis_iris.agent_memory import AgentMemory
+
+memory = AgentMemory.from_env()
+
+health = memory.health()
+print(health.status)
+for name, status in health.features.items():
+    print(f"  {name}: {status}")
+EOF
+```
+
+Some examples need the tutorial's own sample data first. The section of the tutorial that loads the sample data shows the commands. For Agent Memory, save the sample conversation, and then recall what the service extracted from it:
+
+```bash
+python scripts/try_memory.py save
+python scripts/try_memory.py recall
+```
+
+Agent Memory extracts long-term memories in the background, so `recall` checks again every 10 seconds, for up to six minutes. Tell the person about the wait before you run it.
+
+The kit has no steps for the two other capabilities. Lens is created in the Redis Cloud console, and the [Lens quickstart](https://redis.io/docs/latest/develop/ai/context-engine/lens/quickstart/) shows how. Agent Mesh is a library that runs in the person's app, so it has no service to create. The [Agent Mesh quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-mesh/quickstart/) shows how to use it.
+
+### Clean up when the person asks
+
+Delete something only when the person asks for it. A delete can't be undone, so name what you are about to delete, and ask the person to confirm.
+
+The "Clean up" section of `tutorials/getting-started-with-redis-iris/content.md` holds the commands that delete the sample conversation, each service, and each service's key. The delete commands ask for a confirmation at the keyboard. After the person has confirmed in the chat, add `--yes` to each `service delete`, `upstream delete`, and `keys revoke` command, so it runs without that prompt.
+
+After you delete a service, remove its values from `.env`, so a later setup creates the service again. The `unset` command does that without showing the file:
+
+```bash
+python scripts/seed/setup.py unset memory    # or playbook, gateway, router, or several
+```
+
+Two things remain for the person to do in the Redis Cloud console: delete the API user key on the **API Keys** tab of **Access Management**, and delete the database if they created it for this kit.
 
 ## Layout
 
 - `data/shop-data.json` holds the shop's records.
 - `data/iris/` holds the files that the services are created from or called with: the data model of the Context Surface, the Router's intents, the playbook's FAQs and its skill, and the arguments of one tool call.
-- `scripts/seed/setup.py` is the only script that creates anything. `scripts/ask.py` and `scripts/try_memory.py` play the agent and read only `.env`.
+- `scripts/seed/setup.py` is the only script that creates a service. `scripts/ask.py` and `scripts/try_memory.py` play the agent and read only `.env`.
+- `tutorials/` holds the tutorials of the series, one folder each. They explain every command and every option.

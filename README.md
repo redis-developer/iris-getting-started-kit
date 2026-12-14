@@ -1,12 +1,37 @@
 # Redis Iris getting-started kit
 
-The sample files for the [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/) tutorial. They load a small online clothing shop into your Redis Cloud database and create the four Redis Iris services over it with the `iris` command-line interface (CLI): Agent Memory, Agent Playbooks, Context Gateway with a Context Surface, and Intent Router.
+> **This repository is written mainly for coding agents.** Open this folder in a coding agent, such as Claude Code, Codex, or Cursor, and the agent guides you through the setup as a conversation. A person can read everything here too, and run every command by hand.
 
-The tutorials explain every step, every command, and every option. This README lists only what the kit holds and the commands to run it, so the steps are documented in one place.
+The kit holds the sample files of the [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/) tutorial series. It loads a small online clothing shop into your Redis Cloud database and creates four Redis Iris services over it with the `iris` command-line interface (CLI): Agent Memory, Agent Playbooks, Context Gateway with a Context Surface, and Intent Router.
+
+## Start with a coding agent
+
+Clone the repository, open its folder in your coding agent, and ask:
+
+```text
+Get started with Redis Iris. Follow AGENTS.md.
+```
+
+`AGENTS.md` holds the conversation that the agent follows. The agent asks one question at a time, and you make every choice:
+
+| Stage            | What the agent does                                                                | What you do                                         |
+| ---------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Welcome          | Says what the kit sets up, installs the packages, and reports what is missing      | Nothing                                             |
+| Redis Cloud keys | Checks for your two Redis Cloud keys, and shows how to get them when you have none | Type the two keys into `.env.cloud`                 |
+| Database         | Lists your databases, or shows how to create one                                   | Choose one, and type its URL into `.env`            |
+| Names            | Proposes the names of the four services                                            | Keep `shop`, or choose another first word           |
+| What to create   | Shows the `iris` command of each step before anything is created                   | Choose everything or some capabilities, and confirm |
+| Create           | Runs one step at a time, and shows each command and what it created                | Nothing                                             |
+| Check            | Sends one request to each service, and shows the answers                           | Nothing                                             |
+| Explain and show | Explains a capability, runs an example in the CLI or in Python, or cleans up       | Choose what to see next                             |
+
+The agent has no need to see your keys. `AGENTS.md` tells it to create services only through `scripts/seed/setup.py`, never to open the files that hold your keys, and never to ask you to paste a key into the chat. You type the keys into the two files in your own editor.
+
+A coding agent that can run commands in this folder can also read the files in it. Give the Redis Cloud keys only to an agent that you trust with your Redis Cloud account, or create the services yourself, as [Set it up yourself](#set-it-up-yourself) shows.
 
 ## Tutorials
 
-The tutorials are written in this repository, next to the files they use, and published on [redis.io/tutorials](https://redis.io/tutorials/):
+The tutorials explain every step, every command, and every option. They are written in this repository, next to the files they use, and published on [redis.io/tutorials](https://redis.io/tutorials/). A coding agent reads them here to explain a capability or to show an example:
 
 | Tutorial                                        | File                                                                   |
 | ----------------------------------------------- | ---------------------------------------------------------------------- |
@@ -32,7 +57,7 @@ The tutorials are written in this repository, next to the files they use, and pu
 | `iris.toml`                      | The CLI profile for Redis Cloud. It holds no secret.                                                                             |
 | `.env.cloud.example`             | Your two Redis Cloud keys, which let the CLI create services. Copy it to `.env.cloud`.                                           |
 | `.env.example`                   | The values the scripts read. Copy it to `.env`. The CLI adds each service's values to it.                                        |
-| `AGENTS.md`                      | The setup steps for a coding agent, such as Claude Code, Codex, or Cursor                                                        |
+| `AGENTS.md`                      | The guided setup that a coding agent follows, such as Claude Code, Codex, or Cursor                                              |
 
 The `data` folder holds the shop's own records. The `data/iris` folder holds the files that the Redis Iris services are created from or called with.
 
@@ -71,6 +96,7 @@ You need Python 3.11 or later and a Redis Cloud database that Redis Iris can use
 5. Set up the sample shop. A new Intent Router takes about three minutes to be ready, and the script waits for it.
 
    ```bash
+   python scripts/seed/setup.py plan        # prints every step with its iris commands, and runs nothing
    python scripts/seed/setup.py             # every step
    python scripts/seed/setup.py data        # only the records
    python scripts/seed/setup.py services    # only the four services
@@ -96,18 +122,6 @@ The services are named `shop-agent-memory`, `shop-playbook`, `shop-gateway`, and
 python scripts/seed/setup.py set SHOP_NAME_PREFIX <your-word>
 ```
 
-## Let a coding agent set it up
-
-Open this folder in a coding agent, and ask it to set up the sample shop:
-
-```text
-Set up the Redis Iris sample shop in this folder. Follow AGENTS.md.
-```
-
-The agent installs the packages, creates the two private files, and asks what to call the services. It waits while you type your two Redis Cloud keys and your database's URL into the files. It then lists your databases, asks which one to use, runs the setup, and checks the result. `AGENTS.md` tells the agent to work only through `scripts/seed/setup.py`, and never to open the files that hold your keys or to ask you to paste a key into the chat.
-
-A coding agent that can run commands in this folder can also read the files in it. Give the Redis Cloud keys only to an agent that you trust with your Redis Cloud account, or run the `services` step yourself.
-
 ## How the two private files differ
 
 `.env.cloud` holds the two Redis Cloud keys. Together they can manage your whole Redis Cloud account. Only the `services`, `databases`, and `check` commands of `scripts/seed/setup.py` read that file, and `check` reports only whether each key is present. `.env` holds your database's address and one key per service, which is all the scripts that play the agent receive.
@@ -116,7 +130,7 @@ Run `python scripts/seed/setup.py check` at any time to see which values are set
 
 ## Clean up
 
-The "Clean up" section of the tutorial lists the command that deletes each service and the command that revokes its key.
+The "Clean up" section of the tutorial lists the command that deletes each service and the command that revokes its key. After you delete a service, `python scripts/seed/setup.py unset memory` removes its values from `.env`, so a later setup creates the service again. The command takes `memory`, `playbook`, `gateway`, and `router`.
 
 ## About the data
 

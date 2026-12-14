@@ -121,7 +121,7 @@ The kit holds these files:
 | `iris.toml`                      | The CLI's profile for Redis Cloud                                                                        |
 | `.env.cloud.example`             | The two Redis Cloud keys the CLI signs in with                                                           |
 | `.env.example`                   | The connection values the scripts read                                                                   |
-| `AGENTS.md`                      | The setup steps for a coding agent                                                                       |
+| `AGENTS.md`                      | The guided setup that a coding agent follows                                                             |
 
 The `data` folder holds the shop's own records. The `data/iris` folder holds the files that the Iris services are created from or called with. The `scripts` folder holds the Python scripts: `scripts/seed/setup.py` creates the services and loads the sample data, and the other two try the services. Run every command in this series from the kit's top folder, so the paths to the scripts and the data files resolve.
 
@@ -137,7 +137,7 @@ The `data` folder holds the shop's own records. The `data/iris` folder holds the
 | `python scripts/seed/setup.py faqs`     | Creates the FAQs in `data/iris/faqs/` on the playbook and publishes them with the `iris` CLI                                                                                  | The playbook from the `services` step                                  |
 | `python scripts/seed/setup.py skills`   | Creates the skill in `data/iris/skills/` on the playbook and publishes it with the `iris` CLI                                                                                 | The playbook from the `services` step                                  |
 
-The script prints every `iris` command before it runs it, so you can run the same commands for your own project.
+The script prints every `iris` command before it runs it, so you can run the same commands for your own project. To read the commands before anything is created, run `python scripts/seed/setup.py plan`. It prints each step with its `iris` commands, and it runs nothing.
 
 Run without a step, `python scripts/seed/setup.py` runs all five in order. Every step can run again safely: it replaces the records and the intents, it leaves an FAQ or a skill that didn't change as it is, and it skips a service whose values are already in `.env`.
 
@@ -260,7 +260,7 @@ Your setup is now ready for any capability. You can create the four services tha
 | ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | One capability at a time | Follow the capability's tutorial, which explains its command and the options                                                                  | You want to learn a capability before you create it, or you need only some |
 | The setup script         | Run `python scripts/seed/setup.py services`, as [Create the services with the setup script](#create-the-services-with-the-setup-script) shows | You want all four services running in a few minutes                        |
-| A coding agent           | Ask your agent to follow the kit's `AGENTS.md`, as [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup) shows                | You already work in an agent such as Claude Code, Codex, or Cursor         |
+| A coding agent           | Ask your agent to follow the kit's `AGENTS.md`, as [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup) shows                | You work in an agent such as Claude Code, Codex, or Cursor                 |
 
 This tutorial creates the services with the settings the sample shop needs, and it doesn't walk through each command's options. Each capability's tutorial explains its command, its options, and the concepts behind them.
 
@@ -324,23 +324,26 @@ The services also appear under **Redis Iris** in the console, where you can open
 
 ### Let a coding agent run the setup
 
-A coding agent can do the setup for you, from installing the CLI to creating the services. The kit's `AGENTS.md` file holds the steps for the agent. Open the kit's folder in your agent, and ask:
+The kit is written mainly for coding agents. Its `AGENTS.md` file holds a guided setup that the agent follows as a conversation, from installing the CLI to showing you examples. Open the kit's folder in your agent, and ask:
 
 ```text
-Set up the Redis Iris sample shop in this folder. Follow AGENTS.md.
+Get started with Redis Iris. Follow AGENTS.md.
 ```
 
-`AGENTS.md` has the agent create and change things only through the kit's `scripts/seed/setup.py`, and you supply the secrets and the choices:
+The agent asks one question at a time, and you make every choice:
 
-| Who       | What happens                                                                                                                                 |
-| --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| The agent | Installs `redis-iris` in a virtual environment, creates `.env` and `.env.cloud` from the examples, and asks what to name the services        |
-| You       | Type the two Redis Cloud keys into `.env.cloud` and your database's URL into `.env`, in your own editor                                      |
-| The agent | Runs `python scripts/seed/setup.py check`, which reports each value as set or missing and never prints a value                               |
-| The agent | Lists your databases with `python scripts/seed/setup.py databases`, and asks you which one holds the shop                                    |
-| The agent | Saves your answers with `python scripts/seed/setup.py set`, runs `python scripts/seed/setup.py`, and checks the result with `scripts/ask.py` |
+| Stage            | What the agent does                                                                                                            | What you do                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------- |
+| Welcome          | Installs `redis-iris` in a virtual environment, creates `.env` and `.env.cloud` from the examples, and reports what is missing | Nothing                                             |
+| Redis Cloud keys | Checks for your two Redis Cloud keys, and shows the steps to get them when you have none                                       | Type the two keys into `.env.cloud`                 |
+| Database         | Lists your databases with `python scripts/seed/setup.py databases`, or shows the steps to create one                           | Choose one, and type its URL into `.env`            |
+| Names            | Proposes the names of the four services                                                                                        | Keep `shop`, or choose another first word           |
+| What to create   | Shows each step's `iris` commands with `python scripts/seed/setup.py plan`, before anything is created                         | Choose everything or some capabilities, and confirm |
+| Create           | Runs one step at a time, and shows the `iris` command, what it created, and the names of the values it wrote to `.env`         | Nothing                                             |
+| Check            | Sends one request to each service, and shows the answers                                                                       | Nothing                                             |
+| Explain and show | Explains a capability from its tutorial, runs an example in the CLI or in Python, or cleans up                                 | Choose what to see next                             |
 
-You still create the database yourself, and you get the two keys from the console as [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud) describes. The agent also loads the shop's records, the intents, and the FAQs. When it has finished, continue at [Test the services](#test-the-services).
+`AGENTS.md` has the agent create services only through the kit's `scripts/seed/setup.py`, and you supply the secrets. You still create the database yourself, and you get the two keys from the console as [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud) describes. `python scripts/seed/setup.py check` tells the agent which values are set, and it never prints a value. When the agent has finished, you can continue at [Test the services](#test-the-services), or ask the agent to show you each service.
 
 An agent that runs in a sandbox needs network access to `pypi.org` and `files.pythonhosted.org` for the install, to `cloud.redis.io` to create the services, and to your database and your Iris endpoints.
 
@@ -779,7 +782,7 @@ Delete the services with the CLI. Each command asks you to confirm, and a delete
 - **Intent Router:** the Router finishes deleting after about two minutes. Until then, its name is still taken.
 - **API keys:** deleting a service keeps its keys. List a service's keys with `iris identity keys list --resource-id <service-id>`, and delete them with `iris identity keys revoke <key-id>`. You can also delete them in **Access & Identity** under **Redis Iris**.
 - **Lens:** if you created Lens, open the Lens actions menu in the console and select **Delete lens instance**. This removes the Lens data from both databases and can't be undone.
-- **The setup script:** it skips a service whose values are in `.env`. Remove the `IRIS_*` lines from `.env` before you run `python scripts/seed/setup.py services` again.
+- **The setup script:** it skips a service whose values are in `.env`. Before you run `python scripts/seed/setup.py services` again, remove the values of the services you deleted with `python scripts/seed/setup.py unset memory playbook gateway router`.
 
 Then delete the API user key on the **API Keys** tab of **Access Management**, and delete the database if you created it for this tutorial.
 

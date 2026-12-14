@@ -544,7 +544,7 @@ True
 order_status 1.0 tool order_status
 ```
 
-[Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/) shows how the Router matches requests that use other words.
+[Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/) shows how the Router matches requests that use other words, and shows how to check a Router, tune a minimum score, and send each match to its target.
 
 ### Test Agent Playbooks (CLI)
 
@@ -801,7 +801,7 @@ Then delete the API user key on the **API Keys** tab of **Access Management**, a
 
 ### Product documentation
 
-- [Intent Router quickstart](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/quickstart/)
+- [Intent Router documentation](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/), with its [concepts](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/concepts/), its [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/quickstart/), and its guide to [matching queries](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/match/)
 - [Agent Playbooks documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/), with its [concepts](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/), its [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/quickstart/), and its [retrieval guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/)
 - [Context Gateway documentation](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/), with its [concepts](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/), its [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/quickstart/), and its guide to [connecting with MCP](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/)
 - [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/), with its [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/quickstart/), its [developer guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/), and its [interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/)

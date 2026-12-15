@@ -153,7 +153,7 @@ Run without a step, `python scripts/seed/setup.py` runs all five in order. Every
 ## Prerequisites
 
 - A [Redis Cloud](https://redis.io/try-free/) account. Every Iris service lives under **Redis Iris** in the console menu.
-- Access to the **API Keys** tab of **Access Management** in the Redis Cloud console, to get the two keys the CLI signs in with.
+- Access to the **API Keys** tab of **Access Management** in the Redis Cloud console. The CLI signs in with two keys from that tab: the **API account key** and an **API user key**.
 - Python 3.11 or later, for the `redis-iris` SDK and the `iris` CLI. JavaScript and TypeScript use per-service `@redis-iris/*` npm packages.
 - Git, to download the sample kit.
 

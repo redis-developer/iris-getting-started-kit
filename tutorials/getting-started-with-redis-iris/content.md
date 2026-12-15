@@ -191,12 +191,17 @@ cp .env.cloud.example .env.cloud
 chmod 600 .env .env.cloud
 ```
 
-The two files keep two kinds of secret apart:
+The two files keep two kinds of secret apart. `.env.cloud` holds the keys that can create and manage services in your whole account, and only the `iris` commands that create services read it. `.env` holds what your agent needs to call the services, and the kit's scripts and your own app read it.
 
-| File         | What it holds                                                                  | Who reads it                                       |
-| ------------ | ------------------------------------------------------------------------------ | -------------------------------------------------- |
-| `.env.cloud` | Two Redis Cloud keys that can create and manage services in your whole account | Only the `iris` commands that create services      |
-| `.env`       | Your database's URL, and each service's endpoint, ID, and key                  | The scripts that play your agent, and your own app |
+You fill in the files in the steps that follow:
+
+| File         | Variables                                       | What they hold                                                                                                      | Who sets them, and where                                                                            |
+| ------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `.env.cloud` | `REDIS_CLOUD_API_KEY`, `REDIS_CLOUD_API_SECRET` | The API account key and an API user key, which the CLI signs in with                                                | You, in [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud)                           |
+| `.env.cloud` | `IRIS_CONFIG`, `IRIS_PROFILE`                   | The path of the kit's `iris.toml` and the name of its profile, which tell the CLI to manage services in Redis Cloud | The example file, which already sets both                                                           |
+| `.env`       | `SHOP_DATABASE_ID`                              | The ID of the database that the setup script creates the services in                                                | You, in [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud)                           |
+| `.env`       | `REDIS_URL`                                     | Your database's URL, which the setup script uses to load the shop's records                                         | You, in [Load the shop's records](#load-the-shops-records)                                          |
+| `.env`       | The `IRIS_*` variables of each service          | Each service's endpoint, ID, and API key                                                                            | The CLI, in [Create the services with the setup script](#create-the-services-with-the-setup-script) |
 
 ### Install the SDK and CLI
 

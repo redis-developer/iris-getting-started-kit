@@ -20,6 +20,8 @@ Then ask the agent for what you need:
 
 The agent asks one question at a time, shows each command before it runs, and answers from the tutorials in the kit. [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup) describes each stage and which secrets you supply.
 
+## What Redis Iris is
+
 Agents in production often start without history, fill prompts with redundant context, and rebuild answers they have already produced. Redis Iris gives agents the right context at the right time: relevant memory, governed data access, and reusable answers and procedures.
 
 This tutorial is the first of a series. You learn what Redis Iris is and which problem each capability solves. Then you set up what every capability starts from: a Redis Cloud database and the `iris` command-line interface (CLI) connected to your account. You can stop there and continue with one capability, or create all the services, load the sample data, and send a request through them.

@@ -4,7 +4,7 @@
 
 Agents in production often start without history, fill prompts with redundant context, and rebuild answers they have already produced. Redis Iris gives agents the right context at the right time: relevant memory, governed data access, and reusable answers and procedures.
 
-This tutorial is the first of a series. You learn what Redis Iris is, which problem each capability solves, and which capability to start with. Then you set up what every capability's tutorial starts from: a Redis Cloud database and the `iris` command-line interface (CLI) connected to your account. You can stop there and continue with one capability's tutorial, or create all the services, load the sample data, and send a request through them.
+This tutorial is the first of a series. You learn what Redis Iris is, which problem each capability solves, and which capability to start with. Then you set up what every capability starts from: a Redis Cloud database and the `iris` command-line interface (CLI) connected to your account. You can stop there and continue with one capability, or create all the services, load the sample data, and send a request through them.
 
 The examples use one set of sample ecommerce data: a small online clothing shop with products, customers, orders, and shipments. The shop has a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. A sample kit holds the shop's data and the commands that create the services behind that assistant, so every command in the series returns real records.
 
@@ -44,18 +44,18 @@ Intent Router classifies the request. Your app reads the match and sends the req
 
 To follow one request through the services in your browser before you create anything, try the [Redis Iris interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/concepts/interactive-demo/). It needs no service.
 
-### The getting-started tutorials
+### Choose where to start
 
-Each capability works on its own, so you can adopt one and add the others later. Each one has its own tutorial with the same steps: install and set up, create the service, load the sample data, try it, and clean up. Start with the capability that matches what your agent does today:
+Each capability works on its own, so you can adopt one and add the others later. Start with the capability that matches what your agent does today:
 
-| If your agent                                                                    | Start with                                                                                                          |
-| -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Routes requests with keyword rules or an extra model call                        | [Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/)     |
-| Answers the same questions again, or follows one procedure differently each time | [Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/) |
-| Forgets the user when a conversation ends                                        | [Getting started with Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/)       |
-| Connects to each data source and each MCP server separately                      | [Getting started with Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/) |
-| Gives answers you can't trace back to their context                              | [Getting started with Lens](https://redis.io/tutorials/getting-started-with-redis-iris-lens/)                       |
-| Loses its progress updates when a client's connection drops                      | [Getting started with Agent Mesh](https://redis.io/tutorials/getting-started-with-redis-iris-agent-mesh/)           |
+| If your agent                                                                    | Start with                                                                                               |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| Routes requests with keyword rules or an extra model call                        | [Intent Router documentation](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/)     |
+| Answers the same questions again, or follows one procedure differently each time | [Agent Playbooks documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/) |
+| Forgets the user when a conversation ends                                        | [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/)       |
+| Connects to each data source and each MCP server separately                      | [Context Gateway documentation](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/) |
+| Gives answers you can't trace back to their context                              | [Lens documentation](https://redis.io/docs/latest/develop/ai/context-engine/lens/)                       |
+| Loses its progress updates when a client's connection drops                      | [Agent Mesh documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-mesh/)           |
 
 ## The sample ecommerce data
 
@@ -258,15 +258,15 @@ If the command fails, [Set up the CLI for Redis Cloud](https://redis.io/docs/lat
 
 Your setup is now ready for any capability. You can create the four services that the CLI manages in three ways. All three run the same `iris` commands and end with the same values in `.env`:
 
-| Way                      | What you do                                                                                                                                   | Choose it when                                                             |
-| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| One capability at a time | Follow the capability's tutorial, which explains its command and the options                                                                  | You want to learn a capability before you create it, or you need only some |
-| The setup script         | Run `python scripts/seed/setup.py services`, as [Create the services with the setup script](#create-the-services-with-the-setup-script) shows | You want all four services running in a few minutes                        |
-| A coding agent           | Ask your agent to follow the kit's `AGENTS.md`, as [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup) shows                | You work in an agent such as Claude Code, Codex, or Cursor                 |
+| Way                      | What you do                                                                                                                                   | Choose it when                                             |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| One capability at a time | Run one step of the setup script, such as `python scripts/seed/setup.py router`                                                               | You need only some of the services                         |
+| The setup script         | Run `python scripts/seed/setup.py services`, as [Create the services with the setup script](#create-the-services-with-the-setup-script) shows | You want all four services running in a few minutes        |
+| A coding agent           | Ask your agent to follow the kit's `AGENTS.md`, as [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup) shows                | You work in an agent such as Claude Code, Codex, or Cursor |
 
-This tutorial creates the services with the settings the sample shop needs, and it doesn't walk through each command's options. Each capability's tutorial explains its command, its options, and the concepts behind them.
+This tutorial creates the services with the settings the sample shop needs, and it doesn't walk through each command's options. To see a command's options, run it with `--help`. Each capability's documentation explains the concepts behind them.
 
-You can mix the ways. `python scripts/seed/setup.py services` skips a service whose values are already in `.env`, so you can create one service from its tutorial and let the script create the rest. You create Lens in the Redis Cloud console, so the script leaves it out.
+You can mix the ways. `python scripts/seed/setup.py services` skips a service whose values are already in `.env`, so you can create one service yourself and let the script create the rest. You create Lens in the Redis Cloud console, so the script leaves it out.
 
 ### Which capabilities need a database
 
@@ -378,7 +378,7 @@ You manage all keys in one place, **Access & Identity** under **Redis Iris** in 
 
 ## Load the sample data
 
-The services exist, but they hold nothing yet. Each one needs its part of the sample data before it can answer. This section only loads the data. Each capability's tutorial explains what the data means and how to write your own.
+The services exist, but they hold nothing yet. Each one needs its part of the sample data before it can answer. This section only loads the data. Each capability's documentation explains how to write your own.
 
 ### Load the shop's records
 
@@ -419,7 +419,7 @@ off_topic
 intents: defined the intents in data/iris/intents.json
 ```
 
-Each intent is one kind of request a shopper sends, with example phrasings and a target that says where the request should go. [Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/) explains intents, examples, and targets.
+Each intent is one kind of request a shopper sends, with example phrasings and a target that says where the request should go. [Intent Router concepts](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/concepts/) explains intents, examples, and targets.
 
 ### Load the FAQs
 
@@ -467,7 +467,7 @@ APPLIED  PUBLISH  delivery-issue-handling  1
 skills: created and published the Skills in data/iris/skills/
 ```
 
-The playbook now serves six FAQs and one skill. This step only loads them. [Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/) explains FAQs, skills, versions, publishing, and proposals, and shows how an agent finds and uses each entry.
+The playbook now serves six FAQs and one skill. This step only loads them. [Agent Playbooks concepts](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/) explains FAQs, skills, versions, publishing, and proposals, and [Retrieve knowledge](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/) shows how an agent finds and uses each entry.
 
 ### Save a sample conversation
 
@@ -484,11 +484,11 @@ saved session shop-chat-001 for cust-001:
   user: Please always ship to my Austin address, and never suggest leather products.
 ```
 
-Agent Memory keeps the conversation as a session, and extracts long-term memories from it in the background. [Getting started with Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/) explains sessions, long-term memories, and extraction, and the [Agent Memory interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/) shows both kinds of memory change during a conversation.
+Agent Memory keeps the conversation as a session, and extracts long-term memories from it in the background. The [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/) explains sessions, long-term memories, and extraction, and the [Agent Memory interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/) shows both kinds of memory change during a conversation.
 
 ## Test the services
 
-You've created the services and loaded their data. The checks in this section confirm two things for each service: your app can reach it with the key in `.env`, and it returns the sample data. They are connection tests, not a tour of the capability. To learn what a capability can do and how to use it in your app, follow its tutorial in [The getting-started tutorials](#the-getting-started-tutorials).
+You've created the services and loaded their data. The checks in this section confirm two things for each service: your app can reach it with the key in `.env`, and it returns the sample data. They are connection tests, not a tour of the capability. To learn what a capability can do and how to use it in your app, follow its documentation in [Choose where to start](#choose-where-to-start).
 
 Each check has a CLI variant and a Python variant that test the same thing, so run either one. Load `.env` into your shell, so the `iris` CLI and the Python snippets read each service's endpoint, ID, and key. Save each Python snippet to a file in the kit's top folder before you run it:
 
@@ -544,7 +544,7 @@ True
 order_status 1.0 tool order_status
 ```
 
-[Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/) shows how the Router matches requests that use other words, and shows how to check a Router, tune a minimum score, and send each match to its target.
+[Match queries](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/match/) explains how the Router scores a request, how to tune a minimum score, and how to send each match to its target.
 
 ### Test Agent Playbooks (CLI)
 
@@ -595,7 +595,7 @@ READY
 refund-timing 1 0.83
 ```
 
-[Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/) shows how an agent uses the answer, and how it finds and loads the skill.
+[Retrieve knowledge](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/) shows how an agent uses the answer, and how it finds and loads the skill.
 
 ### Test Context Gateway (CLI)
 
@@ -640,7 +640,7 @@ print(shipment["id"], shipment["status"], len(shipment["events"]), "scans")
 shp-0001 delivered 5 scans
 ```
 
-[Getting started with Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/) explains the generated tools and how an agent finds them, and shows how to inspect a Gateway, handle a failed call, and connect an agent framework or a coding assistant.
+[Manage Context Surfaces](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/) explains the generated tools, [Context Gateway concepts](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/) explains how an agent finds them, and [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/) shows how to connect an agent framework or a coding assistant.
 
 ### Test Agent Memory (CLI)
 
@@ -700,7 +700,7 @@ What we know:
 - (cust-001) User wants all orders shipped to User's Austin address.
 ```
 
-`as_prompt` formats the memories as a block your app can put in the model's prompt. The kit's `python scripts/try_memory.py recall` makes the same call and repeats it every 10 seconds until the service has extracted the memories. [Getting started with Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/) explains what the service extracts and how your app recalls it. It also shows the summary of a long conversation, hybrid search, and Summary Views, and it links each step to its page in the [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/).
+`as_prompt` formats the memories as a block your app can put in the model's prompt. The kit's `python scripts/try_memory.py recall` makes the same call and repeats it every 10 seconds until the service has extracted the memories. The [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/) explains what the service extracts and how your app recalls it.
 
 ### Send a request through the services
 
@@ -789,15 +789,6 @@ Delete the services with the CLI. Each command asks you to confirm, and a delete
 Then delete the API user key on the **API Keys** tab of **Access Management**, and delete the database if you created it for this tutorial.
 
 ## Next steps
-
-### Getting-started tutorials
-
-- [Getting started with Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/)
-- [Getting started with Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/)
-- [Getting started with Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/)
-- [Getting started with Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/)
-- [Getting started with Lens](https://redis.io/tutorials/getting-started-with-redis-iris-lens/)
-- [Getting started with Agent Mesh](https://redis.io/tutorials/getting-started-with-redis-iris-agent-mesh/)
 
 ### Product documentation
 

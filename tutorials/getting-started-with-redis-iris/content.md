@@ -159,7 +159,7 @@ Run without a step, `python scripts/seed/setup.py` runs all five in order. Every
 
 ## Install and set up
 
-Iris services store their data in a Redis Cloud database. This series uses one database for the shop's records and for every service, so create it first. Then you download the kit, install the SDK and the CLI, and connect the CLI to your account.
+Iris services store their data in a Redis Cloud database. This series uses one database for the shop's records and for every service, so create it first. Then you download the kit, install the SDK and the CLI, set up the kit's two environment files, and connect the CLI to your account.
 
 > **Tip:** A coding agent can do the steps from here to [Load the sample data](#load-the-sample-data) for you. See [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup).
 
@@ -177,31 +177,16 @@ Iris services store their data in a Redis Cloud database. This series uses one d
     | **Region**           | The region that hosts your database.              |
 
 4. Select **Create database**.
-5. On the database's page, select **Connect**. The panel shows a `redis-cli -u redis://default:...` command. Select the eye icon to show the password, and copy the URL that starts with `redis://`. You add it to `.env` in a later step.
+5. On the database's page, select **Connect**. The panel shows a `redis-cli -u redis://default:...` command. Select the eye icon to show the password, and copy the URL that starts with `redis://`. You add it to `.env` in [Set up the environment files](#set-up-the-environment-files).
 
 ### Download the sample kit
 
-Clone the kit, and create your two environment files from the examples:
+Clone the kit, and open its folder. Every command in this tutorial runs from that folder:
 
 ```bash
 git clone https://github.com/redis-developer/iris-getting-started-kit.git
 cd iris-getting-started-kit
-cp .env.example .env
-cp .env.cloud.example .env.cloud
-chmod 600 .env .env.cloud
 ```
-
-The two files keep two kinds of secret apart. `.env.cloud` holds the keys that can create and manage services in your whole account, and only the `iris` commands that create services read it. `.env` holds what your agent needs to call the services, and the kit's scripts and your own app read it.
-
-You fill in the files in the steps that follow:
-
-| File         | Variables                                       | What they hold                                                                                                      | Who sets them, and where                                                                            |
-| ------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `.env.cloud` | `REDIS_CLOUD_API_KEY`, `REDIS_CLOUD_API_SECRET` | The API account key and an API user key, which the CLI signs in with                                                | You, in [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud)                           |
-| `.env.cloud` | `IRIS_CONFIG`, `IRIS_PROFILE`                   | The path of the kit's `iris.toml` and the name of its profile, which tell the CLI to manage services in Redis Cloud | The example file, which already sets both                                                           |
-| `.env`       | `SHOP_DATABASE_ID`                              | The ID of the database that the setup script creates the services in                                                | You, in [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud)                           |
-| `.env`       | `REDIS_URL`                                     | Your database's URL, which the setup script uses to load the shop's records                                         | You, in [Load the shop's records](#load-the-shops-records)                                          |
-| `.env`       | The `IRIS_*` variables of each service          | Each service's endpoint, ID, and API key                                                                            | The CLI, in [Create the services with the setup script](#create-the-services-with-the-setup-script) |
 
 ### Install the SDK and CLI
 
@@ -219,6 +204,34 @@ On a system that has no `python3` command, use `python -m venv .venv`.
 > **Tip:** If an `iris` command fails with `CERTIFICATE_VERIFY_FAILED`, your Python installation has no certificate bundle. Run `export SSL_CERT_FILE=$(python -m certifi)`, and run the command again.
 
 Your app's code reads only `IRIS_*` environment variables, so the same code runs on Redis Cloud or a self-managed deployment. See [SDK and CLI setup](https://redis.io/docs/latest/develop/ai/context-engine/sdk-and-cli/) for profiles and other options.
+
+### Set up the environment files
+
+The kit reads its settings from two environment files. Create them from the kit's examples, and make them readable only by you:
+
+```bash
+cp .env.example .env
+cp .env.cloud.example .env.cloud
+chmod 600 .env .env.cloud
+```
+
+The two files keep two kinds of secret apart. `.env.cloud` holds the keys that can create and manage services in your whole account, and only the `iris` commands that create services read it. `.env` holds what your agent needs to call the services, and the kit's scripts and your own app read it.
+
+The table lists each variable and the step that sets it:
+
+| File         | Variables                                       | What they hold                                                                                                      | Who sets them, and where                                                                            |
+| ------------ | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `.env.cloud` | `REDIS_CLOUD_API_KEY`, `REDIS_CLOUD_API_SECRET` | The API account key and an API user key, which the CLI signs in with                                                | You, in [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud)                           |
+| `.env.cloud` | `IRIS_CONFIG`, `IRIS_PROFILE`                   | The path of the kit's `iris.toml` and the name of its profile, which tell the CLI to manage services in Redis Cloud | The example file, which already sets both                                                           |
+| `.env`       | `SHOP_DATABASE_ID`                              | The ID of the database that the setup script creates the services in                                                | You, in [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud)                           |
+| `.env`       | `REDIS_URL`                                     | Your database's URL, which the setup script uses to load the shop's records                                         | You, in this step, below the table                                                                  |
+| `.env`       | The `IRIS_*` variables of each service          | Each service's endpoint, ID, and API key                                                                            | The CLI, in [Create the services with the setup script](#create-the-services-with-the-setup-script) |
+
+Set the first value now. In `.env`, set `REDIS_URL` to the URL you copied from the database's **Connect** panel:
+
+```bash
+REDIS_URL='redis://default:<password>@<public-endpoint>:<port>'
+```
 
 ### Connect the CLI to Redis Cloud
 
@@ -394,14 +407,7 @@ The services exist, but they hold nothing yet. Each one needs its part of the sa
 
 ### Load the shop's records
 
-Context Gateway reads the shop's records from your database.
-In `.env`, set `REDIS_URL` to the URL you copied from the database's **Connect** panel:
-
-```bash
-REDIS_URL='redis://default:<password>@<public-endpoint>:<port>'
-```
-
-Load the records:
+Context Gateway reads the shop's records from your database. The setup script writes them there with the `REDIS_URL` you set in `.env`:
 
 ```bash
 python scripts/seed/setup.py data

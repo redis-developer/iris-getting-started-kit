@@ -2,6 +2,24 @@
 
 > **TL;DR:** Redis Iris is the real-time context engine for AI agents. It offers six capabilities you can use together or on their own: Intent Router, Agent Playbooks, Agent Memory, Context Gateway, Lens, and Agent Mesh. This tutorial explains what each capability is for and how one request uses them. It also installs and connects the `iris` CLI, creates the services for a sample online shop, loads the shop's data, and sends a request through them.
 
+> **Sample kit:** This tutorial comes with a GitHub repository, the [Redis Iris getting-started kit](https://github.com/redis-developer/iris-getting-started-kit). It holds the sample shop's data, the script that creates the services, and instructions for coding agents.
+
+You can run every step yourself, or let a coding agent run the steps with you. To use an agent, clone the kit and open its folder in an agent such as Claude Code, Codex, or Cursor:
+
+```bash
+git clone https://github.com/redis-developer/iris-getting-started-kit.git
+```
+
+Then ask the agent for what you need:
+
+| You want to                             | Ask the agent                                          |
+| --------------------------------------- | ------------------------------------------------------ |
+| Set up Redis Iris                       | `Get started with Redis Iris. Follow AGENTS.md.`       |
+| Understand a capability                 | `What does Agent Memory do, and when should I use it?` |
+| See an example, once the services exist | `Show me an Intent Router example in Python.`          |
+
+The agent asks one question at a time, shows each command before it runs, and answers from the tutorials in the kit. [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup) describes each stage and which secrets you supply.
+
 Agents in production often start without history, fill prompts with redundant context, and rebuild answers they have already produced. Redis Iris gives agents the right context at the right time: relevant memory, governed data access, and reusable answers and procedures.
 
 This tutorial is the first of a series. You learn what Redis Iris is and which problem each capability solves. Then you set up what every capability starts from: a Redis Cloud database and the `iris` command-line interface (CLI) connected to your account. You can stop there and continue with one capability, or create all the services, load the sample data, and send a request through them.

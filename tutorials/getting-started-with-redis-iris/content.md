@@ -175,7 +175,7 @@ python scripts/seed/setup.py
 
 The command loads the shop's records, creates the four services, and loads the intents, the FAQs, and the skill. It prints every `iris` command before it runs it, so you can run the same commands for your own project. It can run again safely: it replaces the records and the intents, it leaves an FAQ or a skill that didn't change as it is, and it skips a service whose values are already in `.env`.
 
-The rest of this tutorial runs the same setup one step at a time, in [Create the services](#create-the-services) and [Load the sample data](#load-the-sample-data), and shows each step's output. If you ran the one command, you can still run those steps, because each one can run again safely.
+The rest of this tutorial runs the same setup in two parts, [Create the services](#create-the-services) and [Load the sample data](#load-the-sample-data). Each part gives one command for everything and one step for each piece, and shows each step's output. If you ran the one command, you can still run those steps, because each one can run again safely.
 
 <details>
 <summary>The steps of the setup script</summary>
@@ -490,7 +490,26 @@ You manage all keys in one place, **Access & Identity** under **Redis Iris** in 
 
 The services exist, but they hold nothing yet. Each one needs its part of the sample data before it can answer. This section only loads the data. Each capability's documentation explains how to write your own.
 
-### Load the shop's records
+You can load all the sample data with two commands, or one part at a time.
+
+### Load all the sample data
+
+Two commands load every part:
+
+```bash
+python scripts/seed/setup.py data intents faqs skills
+python scripts/try_memory.py save
+```
+
+The first command runs four steps of the setup script in this order. It writes the shop's records to your database, defines the intents on the Router, and creates and publishes the FAQs and the skill on the playbook. You can run it again safely. The second command saves a sample conversation in Agent Memory.
+
+Each step prints what it loaded. [Load one part at a time](#load-one-part-at-a-time) shows each step's output and explains what it loaded.
+
+### Load one part at a time
+
+Each part belongs to one service. If you created only some of the services, load only their parts.
+
+#### Load the shop's records
 
 Context Gateway reads the shop's records from your database. The setup script writes them there with the `REDIS_URL` you set in `.env`:
 
@@ -504,7 +523,7 @@ data: wrote 209 records (120 product, 12 customer, 20 order, 41 orderitem, 16 sh
 
 The count confirms that your database holds the records that Context Gateway's tools read.
 
-### Load the intents
+#### Load the intents
 
 Define the shop's intents on the Router:
 
@@ -524,7 +543,7 @@ intents: defined the intents in data/iris/intents.json
 
 Each intent is one kind of request a shopper sends, with example phrasings and a target that says where the request should go.
 
-### Load the FAQs
+#### Load the FAQs
 
 Create the shop's FAQs on the playbook, and publish them:
 
@@ -553,7 +572,7 @@ faqs: created and published the FAQs in data/iris/faqs/
 
 The step creates each FAQ at version 1 and then publishes that version. An agent receives only published versions. When you run the step again, the rows show `NOOP`, because nothing changed.
 
-### Load the skill
+#### Load the skill
 
 An FAQ is an approved answer. A skill is an approved procedure: a folder with instructions and supporting files that an agent loads for a task. Create the shop's skill for a late, stuck, or missing parcel, and publish it:
 
@@ -572,7 +591,7 @@ skills: created and published the Skills in data/iris/skills/
 
 The playbook now serves six FAQs and one skill. This step only loads them.
 
-### Save a sample conversation
+#### Save a sample conversation
 
 Agent Memory starts empty, so save a short conversation with the shop's first customer, Maya Patel:
 

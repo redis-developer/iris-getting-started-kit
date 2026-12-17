@@ -919,9 +919,45 @@ What we know:
 
 ## Clean up
 
-Each step deletes one thing that this tutorial created: the sample conversation, the four services, their keys, and the shop's records. The commands read the services' IDs from `.env`, so they leave every other service and key in your account as it is. A delete can't be undone. Do the steps in this order.
+You can delete what this tutorial created with one command, or one thing at a time. Both ways delete only the sample conversation, the four services, their keys, and the shop's records. They read the services' IDs from `.env`, so they leave every other service and key in your account as it is. A delete can't be undone.
 
-### Delete the sample conversation
+### Delete all the services and data
+
+One command deletes what the setup created:
+
+```bash
+python scripts/seed/setup.py delete
+```
+
+The command lists what it will delete, and it deletes nothing until you type `yes`:
+
+```text
+delete: this deletes what the setup created:
+  Intent Router <router-id>, with its keys and its values in .env
+  Context Gateway <gateway-id>, with its keys and its values in .env
+  Agent Playbooks <playbook-id>, with its keys and its values in .env
+  Agent Memory <store-id>, with its keys and its values in .env
+  the records of data/shop-data.json in your database
+delete: a delete can't be undone. Type yes to continue:
+```
+
+For each service, the command revokes the service's keys, deletes the service, and removes its values from `.env`. It prints every `iris` command before it runs it. Before it deletes the Agent Memory service, it deletes Maya's sessions and memories. Then it deletes the shop's records, which are exactly the keys in `data/shop-data.json`. It ends with these lines:
+
+```text
+delete: removed 209 of the 209 records in data/shop-data.json from your database
+delete: done. Your database, your Redis Cloud keys, and Lens are left as they are.
+delete: the Router finishes deleting after about two minutes. Wait for that before you delete the database.
+```
+
+To delete only some parts, name them: `router`, `gateway`, `playbook`, `memory`, or `data`. For example, `python scripts/seed/setup.py delete router` deletes only the Router and its key.
+
+Then continue at [Delete what you created in the console](#delete-what-you-created-in-the-console).
+
+### Delete one thing at a time
+
+These steps do the same clean-up with one command for each thing, so you can see each `iris` command or use it in your own project. Do the steps in this order.
+
+#### Delete the sample conversation
 
 Delete Maya's sessions and memories from Agent Memory:
 
@@ -929,7 +965,7 @@ Delete Maya's sessions and memories from Agent Memory:
 python scripts/try_memory.py forget
 ```
 
-### Delete the services
+#### Delete the services
 
 Delete the four services with the CLI. Each command asks you to confirm:
 
@@ -948,7 +984,7 @@ The block deletes the Upstream before the Gateway, because Redis Cloud refuses t
 
 The Router finishes deleting after about two minutes. Until then, its name is still taken.
 
-### Delete the services' keys
+#### Delete the services' keys
 
 Deleting a service keeps its API keys. List the keys of the four services:
 
@@ -970,7 +1006,7 @@ Each command lists only the keys of that one service. Delete the listed keys by 
 
 You can also delete the keys in **Access & Identity** under **Redis Iris** in the console.
 
-### Remove the services' values from the environment file
+#### Remove the services' values from the environment file
 
 The setup script skips a service whose values are in `.env`. Remove the values of the services you deleted, so a later setup creates the services again:
 
@@ -978,27 +1014,18 @@ The setup script skips a service whose values are in `.env`. Remove the values o
 python scripts/seed/setup.py unset memory playbook gateway router
 ```
 
-### Delete the shop's records
+#### Delete the shop's records
 
-Skip this step if you delete the database in the next step. If you keep the database, delete the 209 records that the setup wrote to it. The command deletes every key that starts with `shop:`, so don't run it if your database already held keys with that prefix before this tutorial:
+Skip this step if you delete the database. If you keep the database, delete the 209 records that the setup wrote to it. The command deletes exactly the keys in `data/shop-data.json` and leaves every other key in your database:
 
 ```bash
-(set -a; source .env; set +a; python - <<'EOF'
-import os
-
-import redis
-
-client = redis.Redis.from_url(os.environ["REDIS_URL"], decode_responses=True)
-keys = list(client.scan_iter(match="shop:*", count=500))
-if keys:
-    client.unlink(*keys)
-print(len(keys), "records deleted")
-EOF
-)
+python scripts/seed/setup.py delete data
 ```
 
+The command asks you to type `yes`, and then prints this line:
+
 ```text
-209 records deleted
+delete: removed 209 of the 209 records in data/shop-data.json from your database
 ```
 
 ### Delete what you created in the console
@@ -1015,17 +1042,14 @@ The kit's folder on your computer still holds `.env.cloud` with your two Redis C
 
 ### Product documentation
 
-- [Intent Router documentation](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/), with its [concepts](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/concepts/), its [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/quickstart/), and its guide to [matching queries](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/match/)
-- [Agent Playbooks documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/), with its [concepts](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/), its [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/quickstart/), and its [retrieval guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/)
-- [Context Gateway documentation](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/), with its [concepts](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/), its [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/quickstart/), and its guide to [connecting with MCP](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/)
-- [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/), with its [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/quickstart/), its [developer guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/), and its [interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/)
-- [Lens quickstart](https://redis.io/docs/latest/develop/ai/context-engine/lens/quickstart/)
-- [Agent Mesh quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-mesh/quickstart/)
+Each capability's documentation starts at one page, with its concepts, its quickstart, and its guides in the side navigation:
 
-### More tutorials
-
-- [Build a smarter real-time AI agent with Redis Iris](https://redis.io/tutorials/redis-iris-call-agent/)
-- [Build agent memory with Redis Agent Memory and LangGraph](https://redis.io/tutorials/redis-agent-memory-with-langgraph/)
+- [Intent Router documentation](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/)
+- [Agent Playbooks documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/)
+- [Context Gateway documentation](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/)
+- [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/)
+- [Lens documentation](https://redis.io/docs/latest/develop/ai/context-engine/lens/)
+- [Agent Mesh documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-mesh/)
 
 ### References
 
@@ -1034,3 +1058,8 @@ The kit's folder on your computer still holds `.env.cloud` with your two Redis C
 - [SDK and CLI setup](https://redis.io/docs/latest/develop/ai/context-engine/sdk-and-cli/)
 - [Set up the CLI for Redis Cloud](https://redis.io/docs/latest/operate/iris/cloud-cli/)
 - [Redis Iris product page](https://redis.io/iris/)
+
+### More tutorials
+
+- [Build a smarter real-time AI agent with Redis Iris](https://redis.io/tutorials/redis-iris-call-agent/)
+- [Build agent memory with Redis Agent Memory and LangGraph](https://redis.io/tutorials/redis-agent-memory-with-langgraph/)

@@ -124,13 +124,15 @@ python scripts/seed/setup.py set SHOP_NAME_PREFIX <your-word>
 
 ## How the two private files differ
 
-`.env.cloud` holds the two Redis Cloud keys. Together they can manage your whole Redis Cloud account. Only the `services`, `databases`, and `check` commands of `scripts/seed/setup.py` read that file, and `check` reports only whether each key is present. `.env` holds your database's address and one key per service, which is all the scripts that play the agent receive.
+`.env.cloud` holds the two Redis Cloud keys. Together they can manage your whole Redis Cloud account. Only the `services`, `databases`, `check`, and `delete` commands of `scripts/seed/setup.py` read that file, and `check` reports only whether each key is present. `.env` holds your database's address and one key per service, which is all the scripts that play the agent receive.
 
 Run `python scripts/seed/setup.py check` at any time to see which values are set and which are missing. It prints names only, never a value.
 
 ## Clean up
 
-The "Clean up" section of the tutorial lists the command that deletes each service and the command that revokes its key. After you delete a service, `python scripts/seed/setup.py unset memory` removes its values from `.env`, so a later setup creates the service again. The command takes `memory`, `playbook`, `gateway`, and `router`.
+`python scripts/seed/setup.py delete` deletes what the setup created: the four services with their keys, their values in `.env`, and the shop's records. It lists what it will delete and asks you to type `yes` first. To delete only some parts, name them: `router`, `gateway`, `playbook`, `memory`, or `data`.
+
+The command leaves your database, your Redis Cloud keys, and Lens as they are, because you created them in the Redis Cloud console. The "Clean up" section of the tutorial shows the same clean-up as single `iris` commands, and what to delete in the console.
 
 ## About the data
 

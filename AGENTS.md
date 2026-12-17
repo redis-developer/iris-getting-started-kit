@@ -290,13 +290,16 @@ The kit has no steps for the two other capabilities. Lens is created in the Redi
 
 Delete something only when the person asks for it. A delete can't be undone, so name what you are about to delete, and ask the person to confirm.
 
-The "Clean up" section of `tutorials/getting-started-with-redis-iris/content.md` holds the commands that delete the sample conversation, each service, each service's key, and the shop's records. The delete commands ask for a confirmation at the keyboard. After the person has confirmed in the chat, add `--yes` to each `service delete`, `upstream delete`, and `keys revoke` command, so it runs without that prompt.
+`python scripts/seed/setup.py delete` deletes what the setup created, and nothing else. For each service whose ID is in `.env`, it revokes the service's keys, deletes the service, and removes its values from `.env`. Then it deletes the shop's records from the database. To delete only some parts, name them: `router`, `gateway`, `playbook`, `memory`, or `data`.
 
-After you delete a service, remove its values from `.env`, so a later setup creates the service again. The `unset` command does that without showing the file:
+Run the command without `--yes` first. In your shell it can't ask at a keyboard, so it lists what it would delete and deletes nothing. Show that list to the person. After the person has confirmed in the chat, run the same command with `--yes`:
 
 ```bash
-python scripts/seed/setup.py unset memory    # or playbook, gateway, router, or several
+python scripts/seed/setup.py delete          # lists what it would delete, and deletes nothing
+python scripts/seed/setup.py delete --yes    # deletes it
 ```
+
+The "Clean up" section of `tutorials/getting-started-with-redis-iris/content.md` shows the same clean-up as single `iris` commands.
 
 Two things remain for the person to do in the Redis Cloud console: delete the API user key on the **API Keys** tab of **Access Management**, and delete the database if they created it for this kit.
 

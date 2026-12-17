@@ -17,6 +17,9 @@
     python scripts/seed/setup.py set SHOP_DATABASE_ID 12345678   # writes one setting to .env
     python scripts/seed/setup.py unset memory   # removes a deleted service's values from .env
 
+    python scripts/seed/setup.py delete          # deletes what this setup created, after you confirm
+    python scripts/seed/setup.py delete router   # only the parts you name: router, gateway, playbook, memory, or data
+
 What each step does:
 
     data      Writes the records in data/shop-data.json (products, customers,
@@ -67,8 +70,16 @@ playbook, gateway, or router. Run it after you deleted a service, so the
 services step creates that service again. It removes the service's key from
 .env, and Redis Cloud can't show a key again.
 
+`delete` removes what this setup created, and nothing else. For each service
+whose ID is in .env, it revokes the service's keys, deletes the service, and
+removes its values from .env. For Agent Memory it first forgets the sample
+customer. `delete data` removes the records of data/shop-data.json from your
+database, key by key. It lists what it will delete and asks you to type yes.
+Add --yes to skip the question. It leaves your database, your Redis Cloud keys,
+and Lens to you, because you created them in the console.
+
 The Redis Cloud keys in .env.cloud are passed only to the iris commands of the
-services step. They are never written to .env, so the scripts that play the
+services step and of `delete`. They are never written to .env, so the scripts that play the
 agent (scripts/ask.py, scripts/try_memory.py) never receive them.
 """
 
@@ -586,6 +597,104 @@ def unset_services(steps: list[str]) -> None:
     ENV_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+# What `delete` removes, in this order: the four services and the shop's records.
+DELETABLE = ("router", "gateway", "playbook", "memory", "data")
+# The variable in .env that holds each service's ID, and the iris command group that deletes the service.
+SERVICE_ID = {
+    "router": ("IRIS_INTENT_ROUTER_ID", "intent-router"),
+    "gateway": ("IRIS_CONTEXT_GATEWAY_ID", "context-gateway"),
+    "playbook": ("IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID", "agent-playbooks"),
+    "memory": ("IRIS_AGENT_MEMORY_STORE_ID", "agent-memory"),
+}
+# The customer of the sample conversation that scripts/try_memory.py saves.
+SAMPLE_CUSTOMER = "cust-001"
+
+
+def delete_records() -> None:
+    """Deletes the records that the data step wrote: exactly the keys in data/shop-data.json."""
+    try:
+        import redis
+    except ImportError:
+        sys.exit("The redis package is missing. Run: python -m pip install redis")
+    keys = list(json.loads((KIT / SHOP_DATA).read_text(encoding="utf-8")))
+    client = redis.Redis.from_url(os.environ["REDIS_URL"], decode_responses=True)
+    deleted = client.unlink(*keys)
+    print(f"delete: removed {deleted} of the {len(keys)} records in {SHOP_DATA} from your database", flush=True)
+
+
+def forget_sample_customer() -> None:
+    """Deletes the sample conversation and its memories, so they are gone before the store is."""
+    try:
+        from redis_iris.agent_memory import AgentMemory
+
+        forgotten = AgentMemory.from_env().forget(SAMPLE_CUSTOMER)
+        print(f"delete: forgot {SAMPLE_CUSTOMER} ({forgotten.sessions} sessions, {forgotten.memories} memories)", flush=True)
+    except Exception as error:  # the store is deleted next, with everything it holds
+        print(f"delete: could not forget {SAMPLE_CUSTOMER} ({type(error).__name__}). Deleting the store removes its sessions and memories.", flush=True)
+
+
+def delete_service(step: str, env: dict[str, str]) -> None:
+    """Revokes one service's keys, deletes the service, and removes its values from .env."""
+    variable, group = SERVICE_ID[step]
+    service = os.environ[variable]
+    listed = json.loads(iris("--json", "identity", "keys", "list", "--resource-id", service, env=env, capture=True) or "{}")
+    # A key that also grants access to another service is not this setup's key, so it stays.
+    keys = [key["keyId"] for key in listed.get("items", []) if all(grant.get("resourceId") == service for grant in key.get("grants", []))]
+    if step == "memory":
+        forget_sample_customer()
+    if keys:
+        iris("identity", "keys", "revoke", *keys, "--yes", env=env)
+    if step == "gateway":
+        upstreams = json.loads(iris("--json", "context-gateway", "--gateway-id", service, "upstream", "list", env=env, capture=True) or "[]")
+        if any(item.get("namespace") == SURFACE_NAMESPACE for item in upstreams):
+            iris("context-gateway", "--gateway-id", service, "upstream", "delete", SURFACE_NAMESPACE, "--yes", env=env)
+    iris(group, "service", "delete", service, "--yes", env=env)
+    unset_services([step])
+
+
+def delete_setup(parts: list[str], confirmed: bool) -> None:
+    """Deletes what this setup created: the services with their keys, and the shop's records."""
+    unknown = [part for part in parts if part not in DELETABLE]
+    if unknown:
+        sys.exit(f"Usage: python scripts/seed/setup.py delete [part ...] [--yes]. Choose from: {', '.join(DELETABLE)}")
+    load_env()
+    found = []
+    print("delete: this deletes what the setup created:", flush=True)
+    for part in [part for part in DELETABLE if part in (parts or DELETABLE)]:
+        if part == "data":
+            if is_set("REDIS_URL"):
+                print(f"  the records of {SHOP_DATA} in your database", flush=True)
+                found.append(part)
+            else:
+                print("  the records: REDIS_URL is not in .env, so they are left as they are", flush=True)
+        elif is_set(SERVICE_ID[part][0]):
+            print(f"  {SERVICE_OF_STEP[part]} {os.environ[SERVICE_ID[part][0]]}, with its keys and its values in .env", flush=True)
+            found.append(part)
+        else:
+            print(f"  {SERVICE_OF_STEP[part]}: no ID in .env, so there is nothing to delete", flush=True)
+    if not found:
+        print("delete: there is nothing to delete.", flush=True)
+        return
+    if not confirmed:
+        if not sys.stdin.isatty():
+            sys.exit("delete: nothing was deleted. Add --yes to delete without the question.")
+        try:
+            answer = input("delete: a delete can't be undone. Type yes to continue: ")
+        except EOFError:
+            answer = ""
+        if answer.strip().lower() != "yes":
+            sys.exit("delete: nothing was deleted.")
+    env = cloud_env() if any(part != "data" for part in found) else None
+    for part in found:
+        if part == "data":
+            delete_records()
+        else:
+            delete_service(part, env)
+    print("delete: done. Your database, your Redis Cloud keys, and Lens are left as they are.", flush=True)
+    if "router" in found:
+        print("delete: the Router finishes deleting after about two minutes. Wait for that before you delete the database.", flush=True)
+
+
 def main() -> None:
     global REUSE
     if "--reuse" in sys.argv:
@@ -598,6 +707,9 @@ def main() -> None:
         return
     if sys.argv[1:2] == ["unset"]:
         unset_services(sys.argv[2:])
+        return
+    if sys.argv[1:2] == ["delete"]:
+        delete_setup([part for part in sys.argv[2:] if part != "--yes"], "--yes" in sys.argv)
         return
     planning = sys.argv[1:2] == ["plan"]
     chosen = sys.argv[2 if planning else 1:] or list(STEPS)

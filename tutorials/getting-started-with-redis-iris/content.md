@@ -417,7 +417,7 @@ An agent that runs in a sandbox needs network access to `pypi.org` and `files.py
 
 The services are named `shop-agent-memory`, `shop-playbook`, `shop-gateway`, and `shop-router`. If your account already has services with these names, set `SHOP_NAME_PREFIX` in `.env` to another first word than `shop` before you create them.
 
-#### Create all four services
+#### Create all the services
 
 One command creates the four services:
 
@@ -612,13 +612,80 @@ Agent Memory keeps the conversation as a session, and extracts long-term memorie
 
 You've created the services and loaded their data. The checks in this section confirm two things for each service: your app can reach it with the key in `.env`, and it returns the sample data. They are connection tests, not a tour of the capability. To learn what a capability can do and how to use it in your app, follow its page in the [product documentation](#product-documentation).
 
+You can test all the services with one script, or one service at a time.
+
+### Test all the services
+
+The kit's `scripts/ask.py` plays the part of your app for one request. It asks the Router for the intent, reads the target, calls Agent Playbooks or Context Gateway, and recalls what Agent Memory knows about Maya. It uses no model, so you see each service's answer as it is. Two requests reach all four services.
+
+The first request goes to the Router, Agent Playbooks, and Agent Memory:
+
+```bash
+python scripts/ask.py "how long do refunds take"
+```
+
+```text
+request: how long do refunds take
+
+1. Intent Router: returns_policy, score 0.72, closest example "how do refunds work"
+   target: tool shop_policy
+
+2. Agent Playbooks:
+  Refunds are issued within 5 business days of the returned item reaching our warehouse. Your bank may take a further 3 to 5 business days to show it. You can see the return status, including "received" and "refunded", in your Orders tab.
+  (FAQ refund-timing, version 1, score 0.81)
+
+3. Agent Memory:
+  What we know:
+  - (cust-001) Assistant noted on December 10, 2026 that running shoes in size 8 and in gray or navy would be shown first.
+  - (cust-001) User wants all orders shipped to User's Austin address.
+  - (cust-001) User does not want leather products suggested.
+  - (cust-001) User wears size 8 running shoes.
+  - (cust-001) User prefers neutral-colored running shoes, especially gray and navy.
+```
+
+If step 3 shows no memories, Agent Memory is still extracting them from the conversation you saved, which takes about a minute. Run the command again.
+
+The second request is about an order, so it takes the other branch, to Context Gateway:
+
+```bash
+python scripts/ask.py "where is my order"
+```
+
+```text
+request: where is my order
+
+1. Intent Router: order_status, score 1.00, closest example "where is my order"
+   target: tool order_status
+
+2. Context Gateway:
+  Order SHOP-100004 is processing (1 item(s), 9.98 USD). No parcel has been created for it yet.
+```
+
+The script then prints the same memories as before.
+
+When both requests print an answer at each step, all four services work. If a step fails, [Test one service at a time](#test-one-service-at-a-time) checks that service by itself.
+
+Try the other routes too:
+
+- `show me running shoes under 80 dollars` matches `search_products`. The script filters the products with `shop__filter_product`.
+- `tell me a joke` matches `off_topic`. The script answers with a redirect and calls no other service.
+- `what's the weather in Paris` matches no intent. A real app hands the request to the model.
+
+The script shows the pattern your agent follows. Read the target in your app, call the service that owns the answer, and then give the model the approved answer or the records together with the recalled memories. In a real agent, the model writes the reply and chooses the tool's arguments.
+
+> **Tip:** Using a coding agent? Run `npx skills add redis/agent-skills`, and then ask the agent, for example, "Add Redis Agent Memory to this app." The agent can create the service with the same `iris` commands, because the CLI needs only the two keys in `.env.cloud`.
+
+### Test one service at a time
+
+Each check tests one service by itself. Use these checks when you created only some of the services, or when a step of `scripts/ask.py` fails.
+
 Each check has a CLI section and a Python section that test the same thing, so run either one. The CLI section is open. Load `.env` into your shell, so the `iris` CLI and the Python snippets read each service's endpoint, ID, and key. Save each Python snippet to a file in the kit's top folder before you run it:
 
 ```bash
 set -a; source .env; set +a
 ```
 
-### Test Intent Router
+#### Test Intent Router
 
 <details open>
 <summary>CLI</summary>
@@ -674,7 +741,7 @@ order_status 1.0 tool order_status
 
 </details>
 
-### Test Agent Playbooks
+#### Test Agent Playbooks
 
 <details open>
 <summary>CLI</summary>
@@ -731,7 +798,7 @@ refund-timing 1 0.83
 
 </details>
 
-### Test Context Gateway
+#### Test Context Gateway
 
 <details open>
 <summary>CLI</summary>
@@ -782,7 +849,7 @@ shp-0001 delivered 5 scans
 
 </details>
 
-### Test Agent Memory
+#### Test Agent Memory
 
 <details open>
 <summary>CLI</summary>
@@ -849,64 +916,6 @@ What we know:
 `as_prompt` formats the memories as a block your app can put in the model's prompt. The kit's `python scripts/try_memory.py recall` makes the same call and repeats it every 10 seconds until the service has extracted the memories.
 
 </details>
-
-### Send a request through the services
-
-Each service answers, so send one request through all four. The kit's `scripts/ask.py` plays the part of your app for one request. It asks the Router for the intent, reads the target, calls Agent Playbooks or Context Gateway, and recalls what Agent Memory knows about Maya. It uses no model, so you see each service's answer as it is:
-
-```bash
-python scripts/ask.py "how long do refunds take"
-```
-
-```text
-request: how long do refunds take
-
-1. Intent Router: returns_policy, score 0.72, closest example "how do refunds work"
-   target: tool shop_policy
-
-2. Agent Playbooks:
-  Refunds are issued within 5 business days of the returned item reaching our warehouse. Your bank may take a further 3 to 5 business days to show it. You can see the return status, including "received" and "refunded", in your Orders tab.
-  (FAQ refund-timing, version 1, score 0.81)
-
-3. Agent Memory:
-  What we know:
-  - (cust-001) Assistant noted on December 10, 2026 that running shoes in size 8 and in gray or navy would be shown first.
-  - (cust-001) User wants all orders shipped to User's Austin address.
-  - (cust-001) User does not want leather products suggested.
-  - (cust-001) User wears size 8 running shoes.
-  - (cust-001) User prefers neutral-colored running shoes, especially gray and navy.
-```
-
-A request about an order takes the other branch, to Context Gateway:
-
-```bash
-python scripts/ask.py "where is my order"
-```
-
-```text
-request: where is my order
-
-1. Intent Router: order_status, score 1.00, closest example "where is my order"
-   target: tool order_status
-
-2. Context Gateway:
-  Order SHOP-100004 is processing (1 item(s), 9.98 USD). No parcel has been created for it yet.
-```
-
-The script then prints the same memories as before.
-
-Try the other routes too:
-
-<!-- prettier-ignore -->
-| Request | What happens |
-| --- | --- |
-| show me running shoes under 80 dollars | search_products. The script filters the products with shop__filter_product. |
-| tell me a joke | off_topic. The script answers with a redirect and calls no other service. |
-| what's the weather in Paris | No match. A real app hands the request to the model. |
-
-The script shows the pattern your agent follows. Read the target in your app, call the service that owns the answer, and then give the model the approved answer or the records together with the recalled memories. In a real agent, the model writes the reply and chooses the tool's arguments.
-
-> **Tip:** Using a coding agent? Run `npx skills add redis/agent-skills`, and then ask the agent, for example, "Add Redis Agent Memory to this app." The agent can create the service with the same `iris` commands, because the CLI needs only the two keys in `.env.cloud`.
 
 ## Clean up
 

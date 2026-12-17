@@ -116,7 +116,7 @@ def main() -> None:
 
     known = recall_memories(AgentMemory.from_env(), request)
     print("3. Agent Memory:")
-    text = known.as_prompt() if known else "No memories for this customer yet. Run: python scripts/try_memory.py save"
+    text = known.as_prompt() if known else "No memories for this customer yet. After `python scripts/try_memory.py save`, extraction takes about a minute, so run this again."
     print("\n".join(f"  {line}" for line in text.splitlines()))
 
 

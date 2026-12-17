@@ -252,7 +252,7 @@ A change to a Router doesn't reach matching at once. In our tests, each change t
 
 ## Load the sample data
 
-The Router's sample data is the shop's intents. The step has a CLI variant and a Python variant that do the same work, so run either one.
+The Router's sample data is the shop's intents. The step has a CLI section and a Python section that do the same work, so run either one. The CLI section is open.
 
 The `iris` commands and the Python snippets read the Router's values from your shell. Load `.env` once in the terminal you use for the rest of this tutorial, and save each Python snippet to a file in the kit's top folder before you run it:
 
@@ -260,7 +260,10 @@ The `iris` commands and the Python snippets read the Router's values from your s
 set -a; source .env; set +a
 ```
 
-### Load the intents (CLI)
+### Load the intents
+
+<details open>
+<summary>CLI</summary>
 
 Each intent in `data/iris/intents.json` has a name, a description, a target, and its examples:
 
@@ -304,7 +307,10 @@ The kit's script defines the intents with `iris intent-router intents add --file
 
 `intents add` replaces an intent that has the same name, and it clears the fields you leave out. The Router checks every intent in the file before it writes one, so one invalid intent stops the whole file. While it replaces an intent, the Router writes the new examples before it removes the old ones, so a match at that moment never finds the intent empty. [Add several intents](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#add-several-intents) describes the file, which can hold up to 100 intents.
 
-### Load the intents (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 Your app can define the same intents with the SDK. `IntentRouter.from_env()` reads the Router's endpoint, ID, and key from the environment, and `define` creates an intent or replaces the one that has the same name:
 
@@ -340,7 +346,12 @@ off_topic 8 handler off_topic 0.72
 
 `define` replaces the whole intent, as `intents add` does. To add several intents in one request, pass a list of dictionaries to `define_many`. Each dictionary takes the keys `name`, `description`, `target`, `examples`, `min_score`, and `metadata`, so rename the file's `minScore` first. [Create or replace an intent](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#create-or-replace-an-intent) lists every field of an intent.
 
-### Inspect an intent and its examples (CLI)
+</details>
+
+### Inspect an intent and its examples
+
+<details open>
+<summary>CLI</summary>
 
 Show one intent, and list the first three of its examples:
 
@@ -364,7 +375,10 @@ more: --cursor bzoz
 
 A `-` under the minimum score means that the intent uses the Router's. The revision changes each time you write the intent, so yours differs. The last line says that more examples follow, and `--all` lists every one. An example's ID comes from its text, so adding the same phrasing twice keeps one example.
 
-### Inspect an intent and its examples (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 `intent` reads one intent, and `examples` returns all of its examples:
 
@@ -388,13 +402,18 @@ exm_dccd8fd7bc628ac2ebdf1fc4a6679691 track my package
 exm_a425b529bc48464d9d1d02cfe62ca2eb has my parcel shipped yet
 ```
 
+</details>
+
 [Read and list intents](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#read-and-list-intents) and [Manage examples](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#manage-examples) describe both calls and how a long list is split into pages.
 
 ## Try the Router
 
 `match` is the call your app makes on every turn. It returns the intents that match a request, best first.
 
-### Match a request (CLI)
+### Match a request
+
+<details open>
+<summary>CLI</summary>
 
 Match a request in words that no example uses:
 
@@ -417,7 +436,10 @@ iris intent-router match "what's the weather in Paris"
 no match
 ```
 
-### Match a request (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 Each match has the intent's name, its score, its target, and the closest example. When nothing matches, the result is empty and its `best` is `None`:
 
@@ -440,6 +462,8 @@ where is my order
 None
 ```
 
+</details>
+
 [Send a query](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/match/#send-a-query) lists every field of a request and of a match.
 
 ### Compare more requests
@@ -460,7 +484,10 @@ Only `tell me a joke` is one of the examples. The Router matches by meaning, so 
 
 When nothing matches, the Router returns an empty list, and your app decides what happens next. A common choice is to hand the request to the model.
 
-### See every intent's score (CLI)
+### See every intent's score
+
+<details open>
+<summary>CLI</summary>
 
 A minimum score on the request overrides the intent's and the Router's. Set it to 0 to see how close every intent is, which shows why a request matched or didn't:
 
@@ -482,7 +509,10 @@ SCORE  INTENT          TARGET             EXAMPLE
 
 The first request has one close intent and three distant ones, so the match is clear. The second request is the last one in the table above: `returns_policy` is the closest intent at 0.68, just under the Router's minimum score of 0.70. Use a minimum score of 0 to read scores while you tune, and leave it out when your app routes.
 
-### See every intent's score (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 `match` takes the same two options as `min_score` and `limit`:
 
@@ -501,7 +531,12 @@ for match in router.match("where is my parcel", min_score=0, limit=3):
 0.22 off_topic | how do I fix my python code
 ```
 
-### Add an example for a request that didn't match (CLI)
+</details>
+
+### Add an example for a request that didn't match
+
+<details open>
+<summary>CLI</summary>
 
 The last request in the table is a returns question, but it scored under the Router's minimum score of 0.70. When a request you expect to match returns nothing, add an example. Don't lower the minimum score, because a lower minimum also lets unrelated requests match:
 
@@ -518,7 +553,10 @@ SCORE  INTENT          TARGET            EXAMPLE
 
 The first line is the new example with its ID. The new example also catches a request the Router hasn't seen before. You can run the same checks in the console: on your Router's **Intents** tab, enter a request under **Try a query** and select **Match**.
 
-### Add an example for a request that didn't match (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 `add_examples` adds phrasings to an intent from your app:
 
@@ -536,9 +574,14 @@ print(best.name, round(best.score, 2), best.matched_example.text)
 returns_policy 0.73 can I send these back
 ```
 
+</details>
+
 The next match uses a new example, so you don't retrain or redeploy anything. To remove an example, delete it by its ID with `iris intent-router examples delete returns_policy <example-id>`, or with `router.remove_example("returns_policy", "<example-id>")` in Python. [Manage examples](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#manage-examples) covers both.
 
-### Set a stricter minimum score on one intent (CLI)
+### Set a stricter minimum score on one intent
+
+<details open>
+<summary>CLI</summary>
 
 An intent that matches too easily can have its own minimum score, as `off_topic` does. Raise the minimum score of `returns_policy`, match a request that scores under it, and then set the intent back to the Router's minimum score:
 
@@ -567,7 +610,10 @@ SCORE  INTENT          TARGET            EXAMPLE
 
 `intents update` changes only the options you pass, and it doesn't embed the examples again. A minimum score of 0 on an intent means "use the Router's".
 
-### Set a stricter minimum score on one intent (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 `update` sends only the fields you pass, and `None` clears a field:
 
@@ -593,6 +639,8 @@ returns_policy None
 returns_policy 0.72
 ```
 
+</details>
+
 To change an intent only if nobody else changed it first, send the revision you read: `--expected-revision <revision>` with the CLI, or `expected_revision` in Python. A revision that is out of date fails with HTTP 412. [Update an intent's configuration](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#update-an-intents-configuration) and [Avoid overwriting concurrent changes](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#avoid-overwriting-concurrent-changes) describe both.
 
 ### Choose what to change
@@ -611,7 +659,10 @@ To change an intent only if nobody else changed it first, send the revision you 
 
 Your app branches on the target of the best match. The kit's `scripts/ask.py` does this for the shop: it calls the order tool for `order_status`, reads the published policy for `shop_policy`, and answers `off_topic` with a redirect.
 
-### Send each match to its target (Python)
+### Send each match to its target
+
+<details open>
+<summary>Python</summary>
 
 A handler takes the best match, checks that one exists, and reads its target. This handler returns the target as text where your app would call a tool:
 
@@ -620,7 +671,6 @@ from redis_intent_router.errors import IntentRouterError
 from redis_iris.intent_router import IntentRouter
 
 router = IntentRouter.from_env()
-
 
 def route(request: str, limit: int = 2) -> str:
     try:
@@ -631,7 +681,6 @@ def route(request: str, limit: int = 2) -> str:
     if best is None:
         return "no intent: hand the request to the model"
     return f"{best.target.type}:{best.target.ref}"
-
 
 print(route("has my order shipped yet"))
 print(route("how long do refunds take"))
@@ -649,6 +698,8 @@ failed call: HTTP 400
 ```
 
 The last call asks for 51 intents, which is over the limit, so the Router rejects it. The SDK raises an `IntentRouterError` for a call that the Router rejects. The error's `status_code` is the HTTP status, and its `data.type` names the problem, such as `/errors/invalid-data`. [Act on the result](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/match/#act-on-the-result) shows the same handler in TypeScript and with the CLI.
+
+</details>
 
 ### When a call fails
 
@@ -696,7 +747,10 @@ A Router has limits on its intents, its examples, and its matches. These are the
 
 We tested two of them: a match that asks for 51 intents fails with HTTP 400, and so does a request of 2,049 characters. [Service limits and errors](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/limits/) has the full list and the defaults that a self-managed deployment can change.
 
-## Clean up (CLI)
+## Clean up
+
+<details open>
+<summary>CLI</summary>
 
 To empty the Router and keep it, remove its intents and their examples. The command asks you to confirm, and `--yes` skips the question:
 
@@ -716,7 +770,10 @@ The Router finishes deleting after about two minutes. Until then, its name is st
 
 A revoked key can keep working for up to five minutes. To stop a Router and keep its intents, suspend it, as [Check the Router](#check-the-router) shows. In the Redis Cloud console, a Router's **Configuration** tab has the same delete under **Danger zone**. [Delete a Router](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-routers/#delete-a-router) describes what a delete removes.
 
-## Clean up (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 Your app's key can remove the Router's intents and their examples:
 
@@ -733,6 +790,8 @@ print(len(router.intents()))
 ```
 
 `clear` keeps the Router, and `router.remove("<intent-name>")` removes one intent. Deleting the Router takes the CLI, because a delete needs your Redis Cloud keys, and your app holds only the Router's own key.
+
+</details>
 
 ## Next steps
 

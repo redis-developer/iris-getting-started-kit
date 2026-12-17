@@ -391,7 +391,7 @@ While an Upstream is disabled, a search finds none of its tools, and a call to o
 
 ## Load the sample data
 
-The Gateway's sample data is the shop's records: 120 products, 12 customers, 20 orders, 41 order lines, and 16 shipments, each a JSON document at a key that starts with `shop:`. The Context Surface reads the records from your database, so loading them is a write to Redis, not a call to the Gateway. The step has a CLI variant and a Python variant that do the same work, so run either one.
+The Gateway's sample data is the shop's records: 120 products, 12 customers, 20 orders, 41 order lines, and 16 shipments, each a JSON document at a key that starts with `shop:`. The Context Surface reads the records from your database, so loading them is a write to Redis, not a call to the Gateway. The step has a CLI section and a Python section that do the same work, so run either one. The CLI section is open.
 
 The `iris` commands and the Python snippets read the Gateway's values and your database's URL from your shell. Load `.env` once in the terminal you use for the rest of this tutorial, and save each Python snippet to a file in the kit's top folder before you run it:
 
@@ -399,7 +399,10 @@ The `iris` commands and the Python snippets read the Gateway's values and your d
 set -a; source .env; set +a
 ```
 
-### Load the shop's records (CLI)
+### Load the shop's records
+
+<details open>
+<summary>CLI</summary>
 
 The kit's setup script writes the records in `data/shop-data.json` to your database:
 
@@ -411,7 +414,10 @@ python scripts/seed/setup.py data
 data: wrote 209 records (120 product, 12 customer, 20 order, 41 orderitem, 16 shipment)
 ```
 
-### Load the shop's records (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 Each record is one `JSON.SET` command, and a pipeline sends them together:
 
@@ -437,15 +443,20 @@ print(len(records), "records")
 209 records
 ```
 
+</details>
+
 The Surface's indexes pick up the records in the background, which takes a moment for data of this size. In your own app, the records arrive the way they do today, from your app's own writes or from a data pipeline, and the tools read whatever is in the database at the time of the call.
 
 [Allow indexing to finish](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#allow-indexing-to-finish) explains what to check when a search returns fewer records than you loaded.
 
 ## Try the Gateway
 
-Each step has a CLI variant and a Python variant. The CLI's `tools` commands and the SDK's `ContextGateway` class both connect to the Gateway the way your agent does, with the agent's key from `.env`.
+Each step has a CLI section and a Python section. The CLI's `tools` commands and the SDK's `ContextGateway` class both connect to the Gateway the way your agent does, with the agent's key from `.env`.
 
-### See the tools your agent gets (CLI)
+### See the tools your agent gets
+
+<details open>
+<summary>CLI</summary>
 
 List the tools as an agent sees them:
 
@@ -501,7 +512,10 @@ shop__union_results             up_9ea5ce67b25a4334a8252210744910a3  union_resul
 
 These are the 30 tools the Surface generated. The first column is the name your agent uses. The other two columns identify the tool inside the Gateway: the ID of its Upstream, which differs in your account, and the tool's name in that Upstream's catalog.
 
-### See the tools your agent gets (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 `tools` returns what your agent gets when it lists the tools, and `search` with `*` returns every tool your agent can find:
 
@@ -527,9 +541,14 @@ shop__count_orderitem
 
 `from_env` reads `IRIS_CONTEXT_GATEWAY_URL` and `IRIS_CONTEXT_GATEWAY_API_KEY`. The SDK opens the MCP session for you.
 
+</details>
+
 The [Context Gateway quickstart](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/quickstart/) runs the same two steps against a sample clinic directory, in Python, TypeScript, and the CLI.
 
-### Find a tool for a task (CLI)
+### Find a tool for a task
+
+<details open>
+<summary>CLI</summary>
 
 Your agent doesn't list 30 tools. It searches for the ones that fit its task:
 
@@ -600,7 +619,10 @@ iris --json context-gateway tools search "get order by id" --limit 1 | python -m
 
 `truncated` is `true` because the search found more tools than it returned.
 
-### Find a tool for a task (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 `search` returns the tool definitions as objects. Print the names, then the description and the arguments of the best match:
 
@@ -630,9 +652,14 @@ Filter Order by one or MORE field conditions in a single call; a record is retur
 
 The description names every field your agent can filter on, with the field descriptions and the allowed values from the data model. A model that reads this definition knows that `status` takes `processing`, `shipped`, `delivered`, or `cancelled`.
 
+</details>
+
 When a search is truncated and it returned as many tools as its limit, raise the limit or narrow the query. [Handle truncated discovery results](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#handle-truncated-discovery-results) covers the other case, and the [MCP API Reference](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/api-reference/) lists the arguments and the result of `search_tools`.
 
-### Read one record by its ID (CLI)
+### Read one record by its ID
+
+<details open>
+<summary>CLI</summary>
 
 Call a tool by the name your agent sees. `--arg` passes one argument:
 
@@ -676,7 +703,10 @@ iris context-gateway tools call shop__get_order_by_id --arg id=ord-9999
 null
 ```
 
-### Read one record by its ID (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 `call` takes the tool's name and its arguments. The result's `data` is the parsed JSON, and `is_error` tells you whether the tool failed:
 
@@ -701,7 +731,12 @@ The Gateway is in search mode, so the SDK finds the tool and calls it through `r
 
 `as_text()` returns the result as text, for a prompt or a log. [Read tool results](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#read-client-results) compares the fields of the SDK's result with the fields of a plain MCP result.
 
-### Filter and sort records (CLI)
+</details>
+
+### Filter and sort records
+
+<details open>
+<summary>CLI</summary>
 
 A `filter` tool takes tag conditions for exact values and numeric conditions for ranges, and returns the records that match all of them. Ask for the newest order of customer `cust-001` with a total of 50 USD or more. `--arg` sends every value as a string, so pass arguments that hold numbers or lists as JSON with `--input`:
 
@@ -759,7 +794,10 @@ JSON
 
 Two of the customer's orders match, and the page holds the newest one. A page holds up to 100 records. `--input` also takes a file: the kit's `data/iris/order-filter.json` holds the arguments for a customer's three newest orders.
 
-### Filter and sort records (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 Pass the same arguments as keyword arguments:
 
@@ -786,9 +824,14 @@ for order in page["results"]:
 SHOP-100003 shipped 72.97
 ```
 
+</details>
+
 [Verify the generated tools](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#verify-the-generated-tools) shows which part of a data model supports each kind of query.
 
-### Count and total records (CLI)
+### Count and total records
+
+<details open>
+<summary>CLI</summary>
 
 A `count` tool and a `summarize` tool answer a question about all the records of an entity without returning any of them. Count the shop's orders by status:
 
@@ -812,7 +855,10 @@ iris context-gateway tools call shop__summarize_order --arg function=sum --arg f
 
 Neither tool takes a filter. To count the records that match a condition, read `total_count` in the result of the entity's `filter` tool.
 
-### Count and total records (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 Each group in the result has the group's value and the number for it:
 
@@ -833,7 +879,12 @@ print({group["group_value"]: group["value"] for group in totals.data["groups"]})
 {'cancelled': 177.06, 'delivered': 956.13, 'processing': 119.92, 'shipped': 72.97}
 ```
 
-### Search products by text (CLI)
+</details>
+
+### Search products by text
+
+<details open>
+<summary>CLI</summary>
 
 A `search` tool finds records by the words in their text fields. For a product, those are the name and the description. Search for products that contain both "running" and "shoes". A product's description is long, so `--max-bytes` cuts the output:
 
@@ -855,7 +906,10 @@ One product matches. `match_mode` decides how the words combine:
 
 The search matches words, not meaning: a product described as "trainers for jogging" doesn't match "running shoes".
 
-### Search products by text (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 Print the fields your agent needs from each match:
 
@@ -875,9 +929,14 @@ for product in found.data["results"]:
 Kestrion Women Premier Arcfly White Sports Shoes 49.99 4.5
 ```
 
+</details>
+
 To find products by their attributes, use `shop__filter_product`. The kit's `scripts/ask.py` filters for sports shoes up to 80 USD, sorted by rating.
 
-### Follow a relationship between records (CLI)
+### Follow a relationship between records
+
+<details open>
+<summary>CLI</summary>
 
 The data model declares that a shipment belongs to an order. `expand_results` starts from a set of records and returns the related records of the other entity. Find the orders of customer `cust-001` that have a delayed parcel:
 
@@ -902,7 +961,10 @@ JSON
 
 The `set` describes the starting records, and `relationship` names the one to follow. The result holds the keys of the related orders, not the orders. Read each order with `shop__get_order_by_id`, as you did for `ord-0003`. The three `results` tools, `intersect_results`, `union_results`, and `except_results`, combine sets in the same way.
 
-### Follow a relationship between records (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 Follow the relationship, then read each order by the last part of its key:
 
@@ -934,7 +996,12 @@ Order ['shop:order:ord-0003']
 SHOP-100003 shipped
 ```
 
-### Read the metadata of a result (CLI)
+</details>
+
+### Read the metadata of a result
+
+<details open>
+<summary>CLI</summary>
 
 Every result carries metadata about the call. `--json` prints the whole MCP response:
 
@@ -983,7 +1050,10 @@ iris --json context-gateway tools call shop__count_order --arg function=count | 
 
 Your IDs and your duration differ.
 
-### Read the metadata of a result (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 The result's `meta` holds the same metadata:
 
@@ -1003,9 +1073,14 @@ print(invocation["tool"]["originalName"], sorted(invocation))
 count_order ['catalogRevision', 'schemaVersion', 'spanId', 'tool', 'traceId', 'upstreamDurationMs']
 ```
 
+</details>
+
 [Metadata keys](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/api-reference/#metadata-keys) lists every entry the Gateway adds to a tool definition and to a result.
 
-### See a call that the Gateway refuses (CLI)
+### See a call that the Gateway refuses
+
+<details open>
+<summary>CLI</summary>
 
 The Gateway checks the arguments of every call against the tool's input schema before it runs the tool. Sort the orders by a field that the tool doesn't sort on:
 
@@ -1019,7 +1094,10 @@ Error: the Gateway didn't call the tool (invalid_arguments): Context Gateway: th
 
 The message says what was wrong and that the tool didn't run. A model that receives it can correct the argument and call again.
 
-### See a call that the Gateway refuses (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 The SDK raises a `ToolError` with the same message:
 
@@ -1039,7 +1117,12 @@ except ToolError as error:
 Context Gateway didn't call the tool (invalid_arguments): Context Gateway: the arguments do not match the input schema of the tool. validating root: validating /properties/sort_by: enum: color does not equal any of: [itemCount total placedAt]. The tool was not called.
 ```
 
-### Handle each kind of failure (Python)
+</details>
+
+### Handle each kind of failure
+
+<details open>
+<summary>Python</summary>
 
 A call can fail in three ways, and your code sees each one differently:
 
@@ -1087,6 +1170,8 @@ shop__no_such_tool -> not called: unknown_tool
 
 When a tool fails, `completion` tells your agent whether the call reached the Upstream: `not_dispatched` means it didn't, `dispatched` means the tool ran, and `unknown` means it might have. A tool of a Context Surface only reads, so your agent can repeat it. For a tool of an MCP server that changes data, read the state at the source before you call again. [MCP failures and safe retries](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/limits/#tool-call-failures) lists every reason, and [Python client error handling](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/limits/#python-client-errors) describes the exceptions.
 
+</details>
+
 ## Compare search mode with full mode
 
 You can change a Gateway's tool exposure mode at any time, and your agent sees the change the next time it lists the tools. Changing a Gateway takes your Redis Cloud keys, so this command loads `.env.cloud` in a subshell. Switch the Gateway to full mode:
@@ -1097,7 +1182,10 @@ You can change a Gateway's tool exposure mode at any time, and your agent sees t
 
 The command prints the Gateway's settings, with `toolExposureMode: "FULL"`.
 
-### List every tool in full mode (CLI)
+### List every tool in full mode
+
+<details open>
+<summary>CLI</summary>
 
 List the tools as an agent sees them now:
 
@@ -1149,7 +1237,10 @@ iris context-gateway tools call shop__count_order --arg function=count
 {"function":"count","value":20}
 ```
 
-### List every tool in full mode (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 `tools` returns every definition, and `call` works as before:
 
@@ -1171,6 +1262,8 @@ shop__count_customer {'readOnlyHint': True, 'openWorldHint': False}
 ```
 
 A Gateway in full mode has no search, so `gateway.search` raises an error there.
+
+</details>
 
 ### Switch back to search mode
 
@@ -1216,7 +1309,10 @@ A client that you configure by hand needs these settings:
 
 The kit's `scripts/ask.py` shows the other way to use the tools: your app calls them and gives the model the facts. For "where is my order", the script calls `shop__filter_order` and `shop__filter_shipment` with the customer's ID, and prints one sentence from the two results.
 
-### Call the Gateway over a plain MCP session (Python)
+### Call the Gateway over a plain MCP session
+
+<details open>
+<summary>Python</summary>
 
 An agent framework doesn't use the Redis SDK. It opens an MCP session and calls the Gateway's own tools. This snippet does the same, so you can see the steps that `gateway.call` runs for you in search mode:
 
@@ -1226,7 +1322,6 @@ import asyncio
 from redis_iris import ContextGateway
 
 TOOL_META = "com.redis.context-gateway/tool"
-
 
 async def main():
     gateway = ContextGateway.from_env()
@@ -1248,7 +1343,6 @@ async def main():
         )
         print(result.is_error, result.content[0].text)
 
-
 asyncio.run(main())
 ```
 
@@ -1261,6 +1355,8 @@ False {"function":"count","value":20}
 The session lists the two search-mode tools. `search_tools` returns the definition of the tool that fits, and the definition's metadata holds the tool's identity. `run_tool` takes two fields of that identity, `upstreamId` and `originalName`, and the tool's arguments in `toolArgs`. Copy only those two fields: `run_tool` refuses any other field, including `catalogRevision`. On a Gateway in full mode, the session calls `shop__count_order` by its name.
 
 [Open a Python MCP session](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#connect-a-client) and [Discover and call tools](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#use-the-tools) describe the session and the sequence.
+
+</details>
 
 ### When a connection fails
 
@@ -1309,7 +1405,10 @@ A Gateway has limits on its names, its searches, and its results. These are the 
 
 [Limits and errors](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/limits/) has the full list, the defaults that a self-managed deployment can change, and what happens when a request exceeds a limit.
 
-## Clean up (CLI)
+## Clean up
+
+<details open>
+<summary>CLI</summary>
 
 Deleting the Gateway takes your Redis Cloud keys. Delete the Context Surface first, because Redis Cloud refuses to delete a Gateway that still has Upstreams. Each command asks you to confirm, and a delete can't be undone:
 
@@ -1327,7 +1426,10 @@ To see what a delete would do before you run it, add `--dry-run` to the `service
 
 If a delete of the Surface stops partway, run the same command again with the Upstream's ID in place of `shop`. If the delete fails because the indexes can't be dropped, [If index cleanup fails](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#if-index-cleanup-fails) explains the option that removes the Surface and leaves the indexes. [Delete an Upstream or Gateway](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-gateways/#delete-an-upstream-or-a-gateway) covers both deletes, and the console has the same actions under each resource's [Danger zone](https://redis.io/docs/latest/operate/iris/context-gateway/manage-gateway/#delete-a-gateway).
 
-## Clean up (Python)
+</details>
+
+<details>
+<summary>Python</summary>
 
 Your code can delete the sample records, because they are keys in your own database:
 
@@ -1349,6 +1451,8 @@ print(len(keys), "records deleted")
 ```
 
 The snippet keeps the Gateway and the Surface, whose tools now find no records. Deleting them takes the CLI, because a delete needs your Redis Cloud keys, and your code holds only the agent's key.
+
+</details>
 
 ## Next steps
 

@@ -258,7 +258,7 @@ The tutorials are in this repository, and they are your source. Don't explain a 
 
 To explain a capability, read the first sections of its tutorial: what the capability is, the problem it solves, and its core concepts. Give the person a short explanation that uses the sample shop. Then offer more detail on one concept, or an example.
 
-To show an example, use the section of the tutorial that tries the capability. Its headings end in "(CLI)" or "(Python)". Run one example at a time, and show the person the command or the snippet, the output, and one line on how to read the output. Run a Python snippet from a here-document, so no file is left in the folder:
+To show an example, use the section of the tutorial that tries the capability. Under each heading there, the commands are in a section named "CLI" and the snippets in a section named "Python". Run one example at a time, and show the person the command or the snippet, the output, and one line on how to read the output. Run a Python snippet from a here-document, so no file is left in the folder:
 
 ```bash
 set -a; source .env; set +a

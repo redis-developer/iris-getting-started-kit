@@ -70,16 +70,65 @@ To follow one request through the services in your browser before you create any
 
 The series uses the data of a small online clothing shop. A shopping assistant needs the same four things from it that most customer-facing agents need: records to look up, questions to route, approved answers to reuse, and a customer to remember.
 
-<!-- prettier-ignore -->
-| Sample data | What it is | Capability that uses it |
-| --- | --- | --- |
-| The shop's records | Products, customers, orders, order lines, and shipments, as JSON documents | Context Gateway |
-| Intents | The kinds of request a shopper sends, each with example phrasings | Intent Router |
-| Frequently asked questions | The shop's approved answers about returns, refunds, and shipping | Agent Playbooks |
-| A skill | The shop's procedure for a late, stuck, or missing parcel | Agent Playbooks |
-| A conversation with a customer | A short chat in which the customer states her preferences | Agent Memory |
+The sample data is in the kit, the GitHub repository that comes with this series. You download it in [Download the sample kit](#download-the-sample-kit).
 
-The shop's records are stored at keys that start with `shop:`:
+### What the kit holds
+
+The kit keeps the sample data in the `data` folder and the Python scripts in the `scripts` folder:
+
+```text
+iris-getting-started-kit/
+├── data/
+│   ├── shop-data.json
+│   └── iris/
+│       ├── context-surface.json
+│       ├── order-filter.json
+│       ├── intents.json
+│       ├── faqs/
+│       └── skills/
+├── scripts/
+│   ├── seed/
+│   │   └── setup.py
+│   ├── try_memory.py
+│   └── ask.py
+├── tutorials/
+├── iris.toml
+├── .env.example
+├── .env.cloud.example
+└── AGENTS.md
+```
+
+Each file of sample data belongs to one capability:
+
+<!-- prettier-ignore -->
+| File | What it holds | Capability that uses it |
+| --- | --- | --- |
+| data/shop-data.json | The shop's records: products, customers, orders, order lines, and shipments, as JSON documents | Context Gateway |
+| data/iris/context-surface.json | The data model of those records. The CLI reads it to generate tools for Context Gateway. | Context Gateway |
+| data/iris/order-filter.json | The arguments of one Context Gateway tool call | Context Gateway |
+| data/iris/intents.json | Four intents: the kinds of request a shopper sends, each with its example phrasings and its target | Intent Router |
+| data/iris/faqs/ | Six FAQs: the shop's approved answers about returns, refunds, and shipping, one JSON file each | Agent Playbooks |
+| data/iris/skills/ | One skill: the shop's procedure for a late, stuck, or missing parcel, as a folder with its instructions and a supporting file | Agent Playbooks |
+| scripts/try_memory.py | A short conversation in which the customer states her preferences. The script saves it to Agent Memory and recalls what the service extracted from it. | Agent Memory |
+
+The other files create the services and call them:
+
+<!-- prettier-ignore -->
+| File | What it is |
+| --- | --- |
+| scripts/seed/setup.py | The script that loads the records, creates the four services, and loads the intents, the FAQs, and the skill |
+| scripts/ask.py | A script that sends one shopper request through the Router, then Agent Playbooks or Context Gateway, then Agent Memory |
+| tutorials/ | A copy of this series, which a coding agent reads to answer your questions |
+| iris.toml | The CLI's profile for Redis Cloud |
+| .env.cloud.example | The example for .env.cloud, the file with the two Redis Cloud keys the CLI signs in with |
+| .env.example | The example for .env, the file with the connection values the scripts read |
+| AGENTS.md | The guided setup that a coding agent follows |
+
+Run every command in this series from the kit's top folder, so the paths to the scripts and the data files resolve.
+
+### What the shop's records look like
+
+`data/shop-data.json` holds the shop's records. The setup script writes each one to your database as a JSON document, at a key that starts with `shop:`:
 
 <!-- prettier-ignore -->
 | Record | Key | Count |
@@ -115,29 +164,6 @@ An order looks like this:
 ```
 
 The customers and the products' brand names are invented. The examples follow the first customer, Maya Patel, whose ID is `cust-001`.
-
-### What the kit holds
-
-The kit holds these files:
-
-<!-- prettier-ignore -->
-| File | What it holds |
-| --- | --- |
-| data/shop-data.json | The shop's records as JSON documents |
-| data/iris/context-surface.json | The data model of those records. The CLI reads it to generate tools for Context Gateway. |
-| data/iris/intents.json | Four intents for Intent Router, each with its example phrasings and its target |
-| data/iris/faqs/ | Six FAQs for Agent Playbooks, one JSON file each |
-| data/iris/skills/ | One skill for Agent Playbooks: a folder with its instructions and a supporting file |
-| data/iris/order-filter.json | The arguments of one Context Gateway tool call |
-| scripts/seed/setup.py | Loads the records, creates the four services, and loads the intents, the FAQs, and the skill |
-| scripts/try_memory.py | Saves a short conversation to Agent Memory and recalls what the service extracted from it |
-| scripts/ask.py | Sends one shopper request through the Router, then Agent Playbooks or Context Gateway, then Agent Memory |
-| iris.toml | The CLI's profile for Redis Cloud |
-| .env.cloud.example | The two Redis Cloud keys the CLI signs in with |
-| .env.example | The connection values the scripts read |
-| AGENTS.md | The guided setup that a coding agent follows |
-
-The `data` folder holds the shop's own records. The `data/iris` folder holds the files that the Iris services are created from or called with. The `scripts` folder holds the Python scripts: `scripts/seed/setup.py` creates the services and loads the sample data, and the other two try the services. Run every command in this series from the kit's top folder, so the paths to the scripts and the data files resolve.
 
 ### What the setup script does
 

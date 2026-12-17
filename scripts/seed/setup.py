@@ -527,7 +527,7 @@ def check() -> None:
     if USES_CERTIFI:
         print("check: this Python has no certificate bundle, so the kit's scripts use certifi's.")
         print("       Before an iris command that you run yourself, run: export SSL_CERT_FILE=$(python -m certifi)")
-    print("check: values you provide")
+    print("check: values you set")
     for where, name, filled in yours:
         print(f"  {where:<11} {name:<24} {'set' if filled else 'missing'}")
     print(f"check: services, named {', '.join(service_names().values())}")

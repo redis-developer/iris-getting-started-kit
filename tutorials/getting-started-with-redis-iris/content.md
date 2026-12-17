@@ -264,22 +264,31 @@ chmod 600 .env .env.cloud
 
 The two files keep two kinds of secret apart. `.env.cloud` holds the keys that can create and manage services in your whole account, and only the `iris` commands that create services read it. `.env` holds what your agent needs to call the services, and the kit's scripts and your own app read it.
 
-The table lists each variable and the step that sets it:
+The setup needs four values from you. The rest is already in the example files, or the CLI writes it for you. Each example file marks the two parts with a comment line.
 
-<!-- prettier-ignore -->
-| File | Variables | What they hold | Who sets them, and where |
-| --- | --- | --- | --- |
-| .env.cloud | REDIS_CLOUD_API_KEY, REDIS_CLOUD_API_SECRET | The API account key and an API user key, which the CLI signs in with | You, in [<u>Connect the CLI to Redis Cloud</u>](#connect-the-cli-to-redis-cloud) |
-| .env.cloud | IRIS_CONFIG, IRIS_PROFILE | The path of the kit's iris.toml and the name of its profile, which tell the CLI to manage services in Redis Cloud | The example file, which already sets both |
-| .env | SHOP_DATABASE_ID | The ID of the database that the setup script creates the services in | You, in [<u>Connect the CLI to Redis Cloud</u>](#connect-the-cli-to-redis-cloud) |
-| .env | REDIS_URL | Your database's URL, which the setup script uses to load the shop's records | You, in this step, below the table |
-| .env | The IRIS_* variables of each service | Each service's endpoint, ID, and API key | The CLI, in [<u>Create the services with the setup script</u>](#create-the-services-with-the-setup-script) |
+#### Values you set
+
+- `REDIS_URL`, in `.env`: your database's URL, from the database's **Connect** panel. The setup script uses it to load the shop's records.
+- `REDIS_CLOUD_API_KEY`, in `.env.cloud`: the API account key, from the **API Keys** tab of the console.
+- `REDIS_CLOUD_API_SECRET`, in `.env.cloud`: an API user key, from the same tab. The CLI signs in with these two keys.
+- `SHOP_DATABASE_ID`, in `.env`: your database's ID, from the CLI's list of databases. The setup script creates the services in that database.
 
 Set the first value now. In `.env`, set `REDIS_URL` to the URL you copied from the database's **Connect** panel:
 
 ```bash
 REDIS_URL='redis://default:<password>@<public-endpoint>:<port>'
 ```
+
+You set the two keys and the database ID in the next step, [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud).
+
+#### Values that are set for you
+
+You don't type any of these values:
+
+- `IRIS_CONFIG` and `IRIS_PROFILE`, in `.env.cloud`: the example file already sets both. They tell the CLI to manage services in Redis Cloud.
+- The `IRIS_*` variables of each service, in `.env`: the service's endpoint, its ID, and its API key. The CLI writes them when it creates the service, whether you run the setup script or a coding agent runs it for you. [Create the services with the setup script](#create-the-services-with-the-setup-script) lists them.
+
+In your own project, without the kit, add `--write-env .env` to a `service create` command, and the CLI writes that service's values to the file in the same way.
 
 ### Connect the CLI to Redis Cloud
 
@@ -289,18 +298,16 @@ The CLI signs in to Redis Cloud with a pair of API keys from the console:
 2. Next to **API account key**, select **Copy**. This key identifies your account. If the tab shows **Enable API** instead, select it first.
 3. Next to **API user keys**, select the **+** button. Enter a key name of 10 to 50 letters, numbers, hyphens, or underscores, select the user the key acts as, and select **Create**.
 4. Copy the key from the dialog before you close it, because the console shows it only once.
-5. Add both keys to `.env.cloud`:
+5. In `.env.cloud`, replace the two placeholders with your keys:
 
     ```bash
-    IRIS_CONFIG=./iris.toml
-    IRIS_PROFILE=cloud
     REDIS_CLOUD_API_KEY='<api-account-key>'
     REDIS_CLOUD_API_SECRET='<api-user-key>'
     ```
 
 [Manage API keys](https://redis.io/docs/latest/operate/rc/api/get-started/manage-api-keys/) describes the tab in full.
 
-`IRIS_CONFIG` points at the kit's `iris.toml`. Its `cloud` profile tells the CLI to manage services in Redis Cloud, and it holds no secret:
+The other two lines of `.env.cloud` are already set. `IRIS_CONFIG` points at the kit's `iris.toml`, and `IRIS_PROFILE` names its `cloud` profile. The profile tells the CLI to manage services in Redis Cloud, and it holds no secret:
 
 ```toml
 [profiles.cloud]
@@ -322,13 +329,36 @@ DATABASE ID  NAME                  ELIGIBLE  READY  PLAN  UNMET
 
 The parentheses run the command in a subshell, so the two keys don't stay in your terminal session. `python scripts/seed/setup.py databases` runs the same command for you. The table has one row for each database, with its `DATABASE ID`, whether it is `ELIGIBLE` and `READY` for Agent Memory, and under `UNMET` any requirement it doesn't meet. A playbook also needs JSON and Search in the database, and a Router needs Search. A database you create with the steps above has both.
 
+If the command fails, [Set up the CLI for Redis Cloud](https://redis.io/docs/latest/operate/iris/cloud-cli/) lists each error with its cause and its fix.
+
 Copy the `DATABASE ID` of the database you created to `.env`:
 
 ```bash
 SHOP_DATABASE_ID='<database-id>'
 ```
 
-If the command fails, [Set up the CLI for Redis Cloud](https://redis.io/docs/latest/operate/iris/cloud-cli/) lists each error with its cause and its fix.
+All four of your values are now set. To confirm, run the kit's check. It prints the name of each value and never the value itself:
+
+```bash
+python scripts/seed/setup.py check
+```
+
+```text
+check: the iris CLI is on your PATH
+check: values you set
+  .env.cloud  REDIS_CLOUD_API_KEY      set
+  .env.cloud  REDIS_CLOUD_API_SECRET   set
+  .env        REDIS_URL                set
+  .env        SHOP_DATABASE_ID         set
+check: services, named shop-agent-memory, shop-playbook, shop-gateway, shop-router
+  Agent Memory     not created yet (missing IRIS_AGENT_MEMORY_URL, IRIS_AGENT_MEMORY_STORE_ID, IRIS_AGENT_MEMORY_API_KEY)
+  Agent Playbooks  not created yet (missing IRIS_AGENT_PLAYBOOKS_URL, IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID, IRIS_AGENT_PLAYBOOKS_API_KEY, IRIS_AGENT_PLAYBOOKS_CONTENT_API_KEY)
+  Context Gateway  not created yet (missing IRIS_CONTEXT_GATEWAY_URL, IRIS_CONTEXT_GATEWAY_ID, IRIS_CONTEXT_GATEWAY_API_KEY)
+  Intent Router    not created yet (missing IRIS_INTENT_ROUTER_URL, IRIS_INTENT_ROUTER_ID, IRIS_INTENT_ROUTER_API_KEY)
+check: ready for `python scripts/seed/setup.py`.
+```
+
+The four values you set show `set`. Each service shows `not created yet`, because you create the services in the next section.
 
 ## Create the services
 

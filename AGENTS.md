@@ -94,8 +94,8 @@ When one is missing, ask the person where they stand:
 These are the steps to get the two keys. Show them as a numbered list:
 
 1. Sign in to the Redis Cloud console as an account owner, and open the [**API Keys** tab](https://cloud.redis.io/#/access-management/api-keys) of **Access Management**. In the console menu, the page is **API Keys & Team**.
-2. Copy the **API account key**, which identifies the account. If the tab shows **Enable API**, select it first.
-3. Under **API user keys**, select **Add**. Enter a key name of 10 to 50 letters, numbers, hyphens, or underscores, select the user the key acts as, and select **Create**.
+2. Next to **API account key**, select **Copy**. This key identifies the account. If the tab shows **Enable API** instead, select it first.
+3. Next to **API user keys**, select the **+** button. Enter a key name of 10 to 50 letters, numbers, hyphens, or underscores, select the user the key acts as, and select **Create**.
 4. Copy the key from the dialog before closing it, because the console shows it only once.
 5. Open `.env.cloud` in an editor. Set `REDIS_CLOUD_API_KEY` to the API account key and `REDIS_CLOUD_API_SECRET` to the API user key, and save the file.
 

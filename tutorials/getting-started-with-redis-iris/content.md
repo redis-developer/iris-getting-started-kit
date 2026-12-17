@@ -200,7 +200,7 @@ To read the commands before anything is created, run `python scripts/seed/setup.
 ## Prerequisites
 
 - A [Redis Cloud](https://redis.io/try-free/) account. Every Iris service lives under **Redis Iris** in the console menu.
-- Two Redis Cloud API keys, which the CLI signs in with: the **API account key** and an **API user key**. You copy both from the [**API Keys** tab](https://cloud.redis.io/#/access-management/api-keys) of **Access Management** in the console, as [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud) shows. Only an account owner can see and create these keys, so ask an owner for them if you aren't one.
+- Two Redis Cloud API keys, which the CLI signs in with: the **API account key** and an **API user key**. Both are on the [**API Keys** tab](https://cloud.redis.io/#/access-management/api-keys) of **Access Management** in the Redis Cloud console. Only an account owner can see and create these keys, so ask an owner for them if you aren't one. The steps to copy them come later in this tutorial, in the section [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud).
 - Python 3.11 or later, for the `redis-iris` SDK and the `iris` CLI. JavaScript and TypeScript use per-service `@redis-iris/*` npm packages.
 - Git, to download the sample kit.
 
@@ -286,8 +286,8 @@ REDIS_URL='redis://default:<password>@<public-endpoint>:<port>'
 The CLI signs in to Redis Cloud with a pair of API keys from the console:
 
 1. Sign in to the Redis Cloud console as an account owner, and open the [**API Keys** tab](https://cloud.redis.io/#/access-management/api-keys) of **Access Management**. In the console menu, the page is **API Keys & Team**.
-2. Copy the **API account key**, which identifies your account. If the tab shows **Enable API**, select it first.
-3. Under **API user keys**, select **Add**. Enter a key name of 10 to 50 letters, numbers, hyphens, or underscores, select the user the key acts as, and select **Create**.
+2. Next to **API account key**, select **Copy**. This key identifies your account. If the tab shows **Enable API** instead, select it first.
+3. Next to **API user keys**, select the **+** button. Enter a key name of 10 to 50 letters, numbers, hyphens, or underscores, select the user the key acts as, and select **Create**.
 4. Copy the key from the dialog before you close it, because the console shows it only once.
 5. Add both keys to `.env.cloud`:
 

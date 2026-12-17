@@ -93,10 +93,11 @@ When one is missing, ask the person where they stand:
 
 These are the steps to get the two keys. Show them as a numbered list:
 
-1. In the [Redis Cloud console](https://cloud.redis.io/), select **API Keys & Team** in the menu. The **Access Management** page opens on its **API Keys** tab.
+1. Sign in to the Redis Cloud console as an account owner, and open the [**API Keys** tab](https://cloud.redis.io/#/access-management/api-keys) of **Access Management**. In the console menu, the page is **API Keys & Team**.
 2. Copy the **API account key**, which identifies the account. If the tab shows **Enable API**, select it first.
-3. Under **API user keys**, add a key. Name it, and select the user it acts as. Copy the key before closing the dialog, because the console shows it only once.
-4. Open `.env.cloud` in an editor. Set `REDIS_CLOUD_API_KEY` to the API account key and `REDIS_CLOUD_API_SECRET` to the API user key, and save the file.
+3. Under **API user keys**, select **Add**. Enter a key name of 10 to 50 letters, numbers, hyphens, or underscores, select the user the key acts as, and select **Create**.
+4. Copy the key from the dialog before closing it, because the console shows it only once.
+5. Open `.env.cloud` in an editor. Set `REDIS_CLOUD_API_KEY` to the API account key and `REDIS_CLOUD_API_SECRET` to the API user key, and save the file.
 
 Tell the person two things about the API user key. It works for their whole Redis Cloud account and it doesn't expire, so they delete it on the **API Keys** tab when they no longer need it. And they type it into the file themselves, so it never appears in this chat.
 

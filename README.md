@@ -85,7 +85,7 @@ You need Python 3.11 or later and a Redis Cloud database that Redis Iris can use
    chmod 600 .env .env.cloud
    ```
 
-3. In `.env.cloud`, add your API account key and an API user key from **Access Management > API Keys** in the Redis Cloud console. In `.env`, set `REDIS_URL` to your database's public endpoint and password.
+3. In `.env.cloud`, add your API account key and an API user key from [**Access Management > API Keys**](https://cloud.redis.io/#/access-management/api-keys) in the Redis Cloud console. In `.env`, set `REDIS_URL` to your database's public endpoint and password.
 4. Find your database's ID, and save it:
 
    ```bash

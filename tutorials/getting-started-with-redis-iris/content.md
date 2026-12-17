@@ -200,7 +200,7 @@ To read the commands before anything is created, run `python scripts/seed/setup.
 ## Prerequisites
 
 - A [Redis Cloud](https://redis.io/try-free/) account. Every Iris service lives under **Redis Iris** in the console menu.
-- Access to the **API Keys** tab of **Access Management** in the Redis Cloud console. The CLI signs in with two keys from that tab: the **API account key** and an **API user key**.
+- Two Redis Cloud API keys, which the CLI signs in with: the **API account key** and an **API user key**. You copy both from the [**API Keys** tab](https://cloud.redis.io/#/access-management/api-keys) of **Access Management** in the console, as [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud) shows. Only an account owner can see and create these keys, so ask an owner for them if you aren't one.
 - Python 3.11 or later, for the `redis-iris` SDK and the `iris` CLI. JavaScript and TypeScript use per-service `@redis-iris/*` npm packages.
 - Git, to download the sample kit.
 
@@ -285,10 +285,11 @@ REDIS_URL='redis://default:<password>@<public-endpoint>:<port>'
 
 The CLI signs in to Redis Cloud with a pair of API keys from the console:
 
-1. In the [Redis Cloud console](https://cloud.redis.io/), select **API Keys & Team** in the menu. The **Access Management** page opens on its **API Keys** tab.
+1. Sign in to the Redis Cloud console as an account owner, and open the [**API Keys** tab](https://cloud.redis.io/#/access-management/api-keys) of **Access Management**. In the console menu, the page is **API Keys & Team**.
 2. Copy the **API account key**, which identifies your account. If the tab shows **Enable API**, select it first.
-3. Under **API user keys**, add a key. Name it, and select the user it acts as. Copy the key before you close the dialog, because the console shows it only once.
-4. Add both keys to `.env.cloud`:
+3. Under **API user keys**, select **Add**. Enter a key name of 10 to 50 letters, numbers, hyphens, or underscores, select the user the key acts as, and select **Create**.
+4. Copy the key from the dialog before you close it, because the console shows it only once.
+5. Add both keys to `.env.cloud`:
 
     ```bash
     IRIS_CONFIG=./iris.toml
@@ -296,6 +297,8 @@ The CLI signs in to Redis Cloud with a pair of API keys from the console:
     REDIS_CLOUD_API_KEY='<api-account-key>'
     REDIS_CLOUD_API_SECRET='<api-user-key>'
     ```
+
+[Manage API keys](https://redis.io/docs/latest/operate/rc/api/get-started/manage-api-keys/) describes the tab in full.
 
 `IRIS_CONFIG` points at the kit's `iris.toml`. Its `cloud` profile tells the CLI to manage services in Redis Cloud, and it holds no secret:
 

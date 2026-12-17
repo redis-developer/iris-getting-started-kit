@@ -919,13 +919,19 @@ What we know:
 
 ## Clean up
 
+Each step deletes one thing that this tutorial created: the sample conversation, the four services, their keys, and the shop's records. The commands read the services' IDs from `.env`, so they leave every other service and key in your account as it is. A delete can't be undone. Do the steps in this order.
+
+### Delete the sample conversation
+
 Delete Maya's sessions and memories from Agent Memory:
 
 ```bash
 python scripts/try_memory.py forget
 ```
 
-Delete the services with the CLI. Each command asks you to confirm, and a delete can't be undone:
+### Delete the services
+
+Delete the four services with the CLI. Each command asks you to confirm:
 
 ```bash
 (
@@ -938,13 +944,72 @@ Delete the services with the CLI. Each command asks you to confirm, and a delete
 )
 ```
 
-- **Context Gateway:** delete the Upstream before the Gateway, because Redis Cloud refuses to delete a Gateway that still has Upstreams. Deleting a Context Surface also removes the search indexes it built.
-- **Intent Router:** the Router finishes deleting after about two minutes. Until then, its name is still taken.
-- **API keys:** deleting a service keeps its keys. List a service's keys with `iris identity keys list --resource-id <service-id>`, and delete them with `iris identity keys revoke <key-id>`. You can also delete them in **Access & Identity** under **Redis Iris**.
-- **Lens:** if you created Lens, open the Lens actions menu in the console and select **Delete lens instance**. This removes the Lens data from both databases and can't be undone.
-- **The setup script:** it skips a service whose values are in `.env`. Before you run `python scripts/seed/setup.py services` again, remove the values of the services you deleted with `python scripts/seed/setup.py unset memory playbook gateway router`.
+The block deletes the Upstream before the Gateway, because Redis Cloud refuses to delete a Gateway that still has Upstreams. Deleting the Context Surface removes the search indexes it built, and it keeps the shop's records.
 
-Then delete the API user key on the **API Keys** tab of **Access Management**, and delete the database if you created it for this tutorial.
+The Router finishes deleting after about two minutes. Until then, its name is still taken.
+
+### Delete the services' keys
+
+Deleting a service keeps its API keys. List the keys of the four services:
+
+```bash
+(
+    set -a; source .env.cloud; source .env; set +a
+    iris identity keys list --resource-id "$IRIS_INTENT_ROUTER_ID"
+    iris identity keys list --resource-id "$IRIS_CONTEXT_GATEWAY_ID"
+    iris identity keys list --resource-id "$IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID"
+    iris identity keys list --resource-id "$IRIS_AGENT_MEMORY_STORE_ID"
+)
+```
+
+Each command lists only the keys of that one service. Delete the listed keys by their `KEY ID`:
+
+```bash
+(set -a; source .env.cloud; set +a; iris identity keys revoke <key-id> <key-id>)
+```
+
+You can also delete the keys in **Access & Identity** under **Redis Iris** in the console.
+
+### Remove the services' values from the environment file
+
+The setup script skips a service whose values are in `.env`. Remove the values of the services you deleted, so a later setup creates the services again:
+
+```bash
+python scripts/seed/setup.py unset memory playbook gateway router
+```
+
+### Delete the shop's records
+
+Skip this step if you delete the database in the next step. If you keep the database, delete the 209 records that the setup wrote to it. The command deletes every key that starts with `shop:`, so don't run it if your database already held keys with that prefix before this tutorial:
+
+```bash
+(set -a; source .env; set +a; python - <<'EOF'
+import os
+
+import redis
+
+client = redis.Redis.from_url(os.environ["REDIS_URL"], decode_responses=True)
+keys = list(client.scan_iter(match="shop:*", count=500))
+if keys:
+    client.unlink(*keys)
+print(len(keys), "records deleted")
+EOF
+)
+```
+
+```text
+209 records deleted
+```
+
+### Delete what you created in the console
+
+The last items are in the Redis Cloud console. Delete each one only if you created it for this tutorial:
+
+- **Lens:** open the Lens actions menu, and select **Delete lens instance**. This removes the Lens data from both databases and can't be undone.
+- **The database:** first wait until the Router has finished deleting. It has finished when `(set -a; source .env.cloud; set +a; iris intent-router service list)` no longer lists it. Then delete the database. This deletes everything stored in it, so keep a database that holds other data.
+- **The API user key:** delete it on the [**API Keys** tab](https://cloud.redis.io/#/access-management/api-keys) of **Access Management**. Keep the key if another tool signs in with it.
+
+The kit's folder on your computer still holds `.env.cloud` with your two Redis Cloud keys and `.env` with your database's URL. Delete the folder, or these two files, when you no longer need them.
 
 ## Next steps
 

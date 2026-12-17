@@ -167,7 +167,20 @@ The customers and the products' brand names are invented. The examples follow th
 
 ### What the setup script does
 
-`scripts/seed/setup.py` creates the services and loads the sample data, one step at a time:
+`scripts/seed/setup.py` creates the four services and loads the sample data. After you finish [Install and set up](#install-and-set-up), one command runs the whole setup:
+
+```bash
+python scripts/seed/setup.py
+```
+
+The command loads the shop's records, creates the four services, and loads the intents, the FAQs, and the skill. It prints every `iris` command before it runs it, so you can run the same commands for your own project. It can run again safely: it replaces the records and the intents, it leaves an FAQ or a skill that didn't change as it is, and it skips a service whose values are already in `.env`.
+
+The rest of this tutorial runs the same setup one step at a time, in [Create the services](#create-the-services) and [Load the sample data](#load-the-sample-data), and shows each step's output. If you ran the one command, you can still run those steps, because each one can run again safely.
+
+<details>
+<summary>The steps of the setup script</summary>
+
+Each step is one command, for when you want only part of the setup. Run without a step, the script runs all five in this order:
 
 <!-- prettier-ignore -->
 | Command | What it does | Needs |
@@ -178,9 +191,11 @@ The customers and the products' brand names are invented. The examples follow th
 | python scripts/seed/setup.py faqs | Creates the FAQs in data/iris/faqs/ on the playbook and publishes them with the iris CLI | The playbook from the services step |
 | python scripts/seed/setup.py skills | Creates the skill in data/iris/skills/ on the playbook and publishes it with the iris CLI | The playbook from the services step |
 
-The script prints every `iris` command before it runs it, so you can run the same commands for your own project. To read the commands before anything is created, run `python scripts/seed/setup.py plan`. It prints each step with its `iris` commands, and it runs nothing.
+To create only one service, name it in place of `services`: `memory`, `playbook`, `gateway`, or `router`.
 
-Run without a step, `python scripts/seed/setup.py` runs all five in order. Every step can run again safely: it replaces the records and the intents, it leaves an FAQ or a skill that didn't change as it is, and it skips a service whose values are already in `.env`.
+To read the commands before anything is created, run `python scripts/seed/setup.py plan`. It prints each step with its `iris` commands, and it runs nothing.
+
+</details>
 
 ## Prerequisites
 

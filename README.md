@@ -12,18 +12,17 @@ Clone the repository, open its folder in your coding agent, and ask:
 Get started with Redis Iris. Follow AGENTS.md.
 ```
 
-`AGENTS.md` holds the conversation that the agent follows. The agent asks one question at a time, and you make every choice:
+`AGENTS.md` holds the conversation that the agent follows. The agent asks one question at a time, and you make every choice. The first service answers a question about five minutes in, and you can stop there or add the other three:
 
-| Stage            | What the agent does                                                                | What you do                                         |
-| ---------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------- |
-| Welcome          | Says what the kit sets up, installs the packages, and reports what is missing      | Nothing                                             |
-| Redis Cloud keys | Checks for your two Redis Cloud keys, and shows how to get them when you have none | Type the two keys into `.env.cloud`                 |
-| Database         | Lists your databases, or shows how to create one                                   | Choose one, and type its URL into `.env`            |
-| Names            | Proposes the names of the four services                                            | Keep `shop`, or choose another first word           |
-| What to create   | Shows the `iris` command of each step before anything is created                   | Choose everything or some capabilities, and confirm |
-| Create           | Runs one step at a time, and shows each command and what it created                | Nothing                                             |
-| Check            | Sends one request to each service, and shows the answers                           | Nothing                                             |
-| Explain and show | Explains a capability, runs an example in the CLI or in Python, or cleans up       | Choose what to see next                             |
+| Stage                  | What the agent does                                                                 | What you do                                  |
+| ---------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------- |
+| Welcome                | Asks what you want, installs the packages, and reports what is missing              | Choose the sample shop, your own app, or reading first |
+| Redis Cloud keys       | Checks for your two Redis Cloud keys, and shows how to get them when you have none  | Type the two keys into `.env.cloud`          |
+| Database               | Lists your databases, or shows how to create one                                    | Choose one                                   |
+| First result           | Creates Agent Playbooks with six FAQs, and asks it a shopper's question             | Confirm once                                 |
+| Add the other services | Gets the database URL, shows the plan for the other three services, and runs it     | Type the URL into `.env`, and confirm once   |
+| Check                  | Sends one request to each service, and one through all of them                      | Nothing                                      |
+| Explain and show       | Explains a capability, runs an example in the CLI or in Python, or cleans up        | Choose what to see next                      |
 
 The agent has no need to see your keys. `AGENTS.md` tells it to create services only through `scripts/seed/setup.py`, never to open the files that hold your keys, and never to ask you to paste a key into the chat. You type the keys into the two files in your own editor.
 
@@ -58,6 +57,7 @@ The tutorials explain every step, every command, and every option. They are writ
 | `.env.cloud.example`             | Your two Redis Cloud keys, which let the CLI create services. Copy it to `.env.cloud`.                                           |
 | `.env.example`                   | The values the scripts read. Copy it to `.env`. The CLI adds each service's values to it.                                        |
 | `AGENTS.md`                      | The guided setup that a coding agent follows, such as Claude Code, Codex, or Cursor                                              |
+| `agent/`                         | One short summary per capability, which the agent explains it from                                                               |
 
 The `data` folder holds the shop's own records. The `data/iris` folder holds the files that the Redis Iris services are created from or called with.
 

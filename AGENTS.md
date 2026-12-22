@@ -4,12 +4,20 @@ This repository is the sample kit of the [Getting Started with Redis Iris](https
 
 The result of a full setup is a `.env` file that holds the values of four Redis Iris services in the person's Redis Cloud account: Agent Memory, Agent Playbooks, Context Gateway with a Context Surface, and Intent Router. The person's database also holds the records of a sample online clothing shop. After the setup, you explain the services and show examples for as long as the person wants.
 
-## How to hold the conversation
+## First, ask what the person wants
 
-- **Start the guided setup yourself.** Start it when the person's first message asks to get started, to set up the kit, or to try Redis Iris, and when the person only greets you. When the person asks for one specific thing, do that thing, then offer the guided setup.
+When the person's first message doesn't say what they want, such as a greeting or "get started", ask what they want before you do anything else. Offer these choices, and recommend the first one:
+
+1. **See Redis Iris work on a sample shop.** Run [the guided setup](#the-guided-setup). The first service answers a question in about five minutes.
+2. **Add Redis Iris to my own app.** The Redis agent skills fit this job better than the kit does. Tell the person to open their own project in their coding agent and run `npx skills add redis/agent-skills` there, and end the setup.
+3. **Read about it first.** Point the person to [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and offer the guided setup when they're ready.
+
+When the first message already asks to get started with the kit, to set it up, or to try Redis Iris, skip the question and start the guided setup. When the person asks for one specific thing, do that thing, then offer the guided setup.
+
+## How to hold the conversation
 - **Ask one question at a time, and wait for the answer.** Don't send a list of questions.
 - **Offer choices.** Give two to four choices, and say which one you recommend. When your client has a tool that asks the person a question with choices, use it. Otherwise, write a short numbered list.
-- **Show before you create.** Before a command creates something in the person's Redis Cloud account, show the command, and ask whether to run it.
+- **Show the plan, and ask once.** Before you create something in the person's Redis Cloud account, show the commands of the steps you are about to run, and ask once whether to run them. After a yes, run those steps in order without asking again. Ask again only when a step fails, or before a new plan.
 - **Report after every step.** Say in one or two lines what ran, what exists now, and what comes next. Quote the lines of the output that matter, not the whole output.
 - **Skip a question the person has already answered.** When the person says "set everything up with the default names", don't ask about names or about what to create. Never skip the stages for the Redis Cloud keys and the database.
 - **Continue where the person stopped.** When the folder is partly set up, `python scripts/seed/setup.py check` shows what is there. Continue from the first thing that is missing.
@@ -28,20 +36,21 @@ The result of a full setup is a `.env` file that holds the values of four Redis 
 
 The setup has these stages. Go through them in order:
 
-| Stage            | What you do                                                  | What the person does                                  |
-| ---------------- | ------------------------------------------------------------ | ----------------------------------------------------- |
-| Welcome          | Say what the kit sets up, and prepare the folder             | Nothing                                               |
-| Redis Cloud keys | Check for the two keys, and explain how to get them          | Types the two keys into `.env.cloud`                  |
-| Database         | List the account's databases                                 | Chooses one, and types its URL into `.env`            |
-| Names            | Propose the four service names                               | Keeps `shop`, or chooses another first word           |
-| What to create   | Show the `iris` commands of the chosen steps                 | Chooses everything or some capabilities, and confirms |
-| Create           | Run one step at a time, and show each command and its result | Nothing                                               |
-| Check            | Run one request against each service                         | Nothing                                               |
-| Explain and show | Offer to explain a capability, show an example, or clean up  | Chooses what to see next                              |
+| Stage                  | What you do                                                            | What the person does                         |
+| ---------------------- | ---------------------------------------------------------------------- | -------------------------------------------- |
+| Welcome                | Say what the kit sets up, and prepare the folder                       | Nothing                                      |
+| Redis Cloud keys       | Check for the two keys, and explain how to get them                    | Types the two keys into `.env.cloud`         |
+| Database               | List the account's databases                                           | Chooses one                                  |
+| First result           | Create Agent Playbooks with its FAQs, and ask it a shopper's question  | Confirms once                                |
+| Add the other services | Get the database URL, show the plan for the rest, and run it           | Types the URL into `.env`, and confirms once |
+| Check                  | Run one request against each service, and one through all of them      | Nothing                                      |
+| Explain and show       | Offer to explain a capability, show an example, or clean up            | Chooses what to see next                     |
+
+The person can stop after the first result. The first result needs only the Redis Cloud keys and the database's ID, so the person visits the Redis Cloud console once before Redis Iris answers a question.
 
 ### Welcome the person
 
-Open with a short message. Say that the kit creates a sample online clothing shop and four Redis Iris services over it, that the person needs a Redis Cloud account, and that the whole setup takes about ten minutes, of which the Intent Router takes about three. Name the stages in one line. Then prepare the folder without asking, because that step changes only this folder.
+Open with a short message. Say that the kit creates a sample online clothing shop and four Redis Iris services over it, and that the person needs a Redis Cloud account. Say that the first service answers a question in about five minutes, and that adding the other three takes about six more, of which the Intent Router takes about three. Then prepare the folder without asking, because that step changes only this folder.
 
 ### Prepare the folder
 
@@ -133,54 +142,86 @@ Save the person's choice:
 python scripts/seed/setup.py set SHOP_DATABASE_ID <database-id>
 ```
 
-The step that loads the shop's records also needs the database's URL. When the check shows `REDIS_URL` as `missing`, ask the person to do this, and wait:
+Run the check again, and continue when `SHOP_DATABASE_ID` shows `set`.
 
-1. On the database's page in the console, select **Connect**. The panel shows a `redis-cli -u redis://default:...` command.
-2. Select the eye icon to show the password, and copy the URL that starts with `redis://`.
-3. In `.env`, set `REDIS_URL` to that URL, and save the file.
+### Get a first result: Agent Playbooks
 
-The URL must belong to the database that the person chose. Run the check again, and continue when `REDIS_URL` and `SHOP_DATABASE_ID` show `set`.
+Create Agent Playbooks first. It needs only the Redis Cloud keys and the database's ID, and it answers a question at once. A playbook holds approved answers, called FAQs, that an agent looks up by meaning.
 
-### Choose the names
-
-The four services share one first word, and the default is `shop`: `shop-agent-memory`, `shop-playbook`, `shop-gateway`, and `shop-router`. A name must be free in the person's account. Ask whether to keep `shop` or to use another first word, such as the name of the person's project.
-
-A first word can hold lowercase letters, digits, and hyphens. When the person chooses another word, save it, and show the four names it gives:
+The four services share one first word, and the default is `shop`: `shop-agent-memory`, `shop-playbook`, `shop-gateway`, and `shop-router`. A name must be free in the person's account. Don't ask about the names as a separate question. Name the playbook in the plan below, and say that the person can choose another first word. A first word can hold lowercase letters, digits, and hyphens. When the person chooses one, save it before you run anything:
 
 ```bash
 python scripts/seed/setup.py set SHOP_NAME_PREFIX <first-word>
 ```
 
-### Choose what to create
-
-Ask whether to create everything or only some capabilities. Recommend everything, because the request that goes through all four services needs all of them.
-
-| Choice          | Steps to run, in this order                               |
-| --------------- | --------------------------------------------------------- |
-| Everything      | `data memory playbook gateway router intents faqs skills` |
-| Agent Memory    | `memory`                                                  |
-| Agent Playbooks | `playbook faqs skills`                                    |
-| Context Gateway | `data gateway`                                            |
-| Intent Router   | `router intents`                                          |
-
-Then show what the chosen steps run. The `plan` command prints each step with its `iris` commands. It creates nothing, contacts nothing, and reads no key:
+Show the plan for the playbook and its six FAQs. The `plan` command prints each step with its `iris` commands. It creates nothing, contacts nothing, and reads no key:
 
 ```bash
-python scripts/seed/setup.py plan                  # every step
-python scripts/seed/setup.py plan router intents   # only the steps you name
+python scripts/seed/setup.py plan playbook faqs
 ```
 
-Show the person each step's line and its `$ iris` commands, with one line of your own on what the main options mean. The capability's tutorial explains every option. Then ask whether to create these now.
+Show each step's line and its `$ iris` commands, with one line of your own on what the main options mean, and ask once whether to run them. After a yes, run both steps:
 
-### Create one step at a time
+```bash
+python scripts/seed/setup.py playbook
+python scripts/seed/setup.py faqs
+```
 
-Run the steps one at a time, in the order of the table above, so the person sees each service appear. Pass one step per command:
+Then ask the playbook a question that a shopper would ask, in words that differ from the FAQ's own question:
+
+```bash
+set -a; source .env; set +a
+iris agent-playbooks discover "how long until I get my money back"
+```
+
+A working playbook returns the FAQ `refund-timing`, with its score. Show the person the answer, and say in one line what happened: the agent asked in its own words, and Redis Iris returned the answer the shop approved.
+
+Then ask what the person wants next, and recommend the first choice:
+
+1. **Add the other three services.** The agent will also match what a shopper wants, look up their orders, and remember them between conversations. Adding the three services takes about six minutes.
+2. **Use Agent Playbooks in my own app.** Show the section of the Agent Playbooks tutorial on using the playbook in an app, and name the `.env` values the app reads.
+3. **Stop here.** Tell the person how to [clean up](#clean-up-when-the-person-asks) when they're done.
+
+### Add the other services
+
+The `data` step loads the shop's records, and it needs the database's URL. When the check shows `REDIS_URL` as `missing`, ask the person to follow these steps, and wait:
+
+1. On the database's page in the console, select **Connect**. The panel shows a `redis-cli -u redis://default:...` command.
+2. Select the eye icon to show the password, and copy the URL that starts with `redis://`.
+3. In `.env`, set `REDIS_URL` to that URL, and save the file.
+
+The URL must belong to the database that the person chose. Run the check again, and continue when `REDIS_URL` shows `set`.
+
+Ask whether to add all three services or only some. Recommend all three, because the request that goes through every service needs all of them.
+
+| Choice          | Steps to run, in this order                 |
+| --------------- | ------------------------------------------- |
+| All three       | `data memory gateway router intents skills` |
+| Agent Memory    | `memory`                                    |
+| Context Gateway | `data gateway`                              |
+| Intent Router   | `router intents`                            |
+
+The `skills` step adds the shop's skill to the playbook from the first result. Show the plan for the chosen steps, and ask once whether to run them:
+
+```bash
+python scripts/seed/setup.py plan data memory gateway router intents skills
+```
+
+### Run the plan
+
+After a yes, run every step in the order of the table, one step per command:
 
 ```bash
 python scripts/seed/setup.py memory
 ```
 
-Each step prints every `iris` command before it runs it. After each step, tell the person three things: the `iris` command that ran, what it created, and the names of the values it wrote to `.env`.
+Each step prints every `iris` command before it runs it. After each step, report it in one line: what it created and the names of the values it wrote to `.env`. For example:
+
+```text
+✓ memory: created shop-agent-memory, and wrote IRIS_AGENT_MEMORY_URL, IRIS_AGENT_MEMORY_STORE_ID and IRIS_AGENT_MEMORY_API_KEY to .env
+```
+
+Stop and ask the person only when a step fails.
 
 | Step       | What it creates                                                                | Values the CLI writes to `.env`                                                                                                        |
 | ---------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -247,17 +288,17 @@ Ask what the person wants to see next. After each answer, ask again, until the p
 
 ### Explain a capability or show an example
 
-The tutorials are in this repository, and they are your source. Don't explain a capability from memory.
+Don't explain a capability from memory. Each capability has a short summary in the `agent` folder, written for you. A summary says what the capability does, gives its example in the sample shop and the command to try, explains how to read the output, and lists the values an app reads. Explain a capability from its summary first. Open its tutorial only when the person asks for more detail on a concept, or for an example.
 
-| Capability      | Tutorial file                                                          |
-| --------------- | ---------------------------------------------------------------------- |
-| All of them     | `tutorials/getting-started-with-redis-iris/content.md`                 |
-| Intent Router   | `tutorials/getting-started-with-redis-iris-intent-router/content.md`   |
-| Agent Playbooks | `tutorials/getting-started-with-redis-iris-agent-playbooks/content.md` |
-| Context Gateway | `tutorials/getting-started-with-redis-iris-context-gateway/content.md` |
-| Agent Memory    | `tutorials/getting-started-with-redis-iris-agent-memory/content.md`    |
+| Capability      | Summary                     | Tutorial file                                                          |
+| --------------- | --------------------------- | ---------------------------------------------------------------------- |
+| All of them     |                             | `tutorials/getting-started-with-redis-iris/content.md`                 |
+| Intent Router   | `agent/intent-router.md`    | `tutorials/getting-started-with-redis-iris-intent-router/content.md`   |
+| Agent Playbooks | `agent/agent-playbooks.md`  | `tutorials/getting-started-with-redis-iris-agent-playbooks/content.md` |
+| Context Gateway | `agent/context-gateway.md`  | `tutorials/getting-started-with-redis-iris-context-gateway/content.md` |
+| Agent Memory    | `agent/agent-memory.md`     | `tutorials/getting-started-with-redis-iris-agent-memory/content.md`    |
 
-To explain a capability, read the first sections of its tutorial: what the capability is, the problem it solves, and its core concepts. Give the person a short explanation that uses the sample shop. Then offer more detail on one concept, or an example.
+Give the person a short explanation from the summary. Then offer more detail on one concept, from the tutorial, or an example.
 
 To show an example, use the section of the tutorial that tries the capability. Under each heading there, the commands are in a section named "CLI" and the snippets in a section named "Python". Run one example at a time, and show the person the command or the snippet, the output, and one line on how to read the output. Run a Python snippet from a here-document, so no file is left in the folder:
 
@@ -308,4 +349,5 @@ Two things remain for the person to do in the Redis Cloud console: delete the AP
 - `data/shop-data.json` holds the shop's records.
 - `data/iris/` holds the files that the services are created from or called with: the data model of the Context Surface, the Router's intents, the playbook's FAQs and its skill, and the arguments of one tool call.
 - `scripts/seed/setup.py` is the only script that creates a service. `scripts/ask.py` and `scripts/try_memory.py` play the agent and read only `.env`.
+- `agent/` holds one short summary per capability, written for you.
 - `tutorials/` holds the tutorials of the series, one folder each. They explain every command and every option.

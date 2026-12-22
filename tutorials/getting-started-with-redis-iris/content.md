@@ -386,7 +386,7 @@ The kit is written mainly for coding agents. Its `AGENTS.md` file holds a guided
 Get started with Redis Iris. Follow AGENTS.md.
 ```
 
-The agent asks one question at a time, and it shows every `iris` command before anything is created. You type the two Redis Cloud keys into `.env.cloud` and your database's URL into `.env`, and you choose the database, the service names, and what to create. The agent does the rest. If you already did part of the setup yourself, the agent checks what is set and continues from the first thing that is missing.
+The agent asks one question at a time, and it shows every `iris` command before anything is created. It gets one service answering first: Agent Playbooks needs only your Redis Cloud keys and a database, so you see Redis Iris answer a shopper's question about five minutes in. Then you choose whether to add the other three. You type the two Redis Cloud keys into `.env.cloud`, and your database's URL into `.env` when you add the other services. You confirm each plan once, and the agent does the rest. If you already did part of the setup yourself, the agent checks what is set and continues from the first thing that is missing.
 
 <details>
 <summary>The stages of the guided setup</summary>
@@ -394,14 +394,13 @@ The agent asks one question at a time, and it shows every `iris` command before 
 <!-- prettier-ignore -->
 | Stage | What the agent does | What you do |
 | --- | --- | --- |
-| Welcome | Installs redis-iris in a virtual environment, creates .env and .env.cloud from the examples, and reports what is missing | Nothing |
+| Welcome | Asks what you want, installs redis-iris in a virtual environment, creates .env and .env.cloud from the examples, and reports what is missing | Choose the sample shop, your own app, or reading first |
 | Redis Cloud keys | Checks for your two Redis Cloud keys, and shows the steps to get them when you have none | Type the two keys into .env.cloud |
-| Database | Lists your databases with python scripts/seed/setup.py databases, or shows the steps to create one | Choose one, and type its URL into .env |
-| Names | Proposes the names of the four services | Keep shop, or choose another first word |
-| What to create | Shows each step's iris commands with python scripts/seed/setup.py plan, before anything is created | Choose everything or some capabilities, and confirm |
-| Create | Runs one step at a time, and shows the iris command, what it created, and the names of the values it wrote to .env | Nothing |
-| Check | Sends one request to each service, and shows the answers | Nothing |
-| Explain and show | Explains a capability from its tutorial, runs an example in the CLI or in Python, or cleans up | Choose what to see next |
+| Database | Lists your databases with python scripts/seed/setup.py databases, or shows the steps to create one | Choose one |
+| First result | Shows the plan for Agent Playbooks and its six FAQs, creates them, and asks the playbook a shopper's question | Confirm once |
+| Add the other services | Asks for the database URL, shows the plan for the other three services with python scripts/seed/setup.py plan, and runs it with a one-line report per step | Type the URL into .env, and confirm once |
+| Check | Sends one request to each service, and one through all of them | Nothing |
+| Explain and show | Explains a capability from its summary in the agent folder, runs an example in the CLI or in Python, or cleans up | Choose what to see next |
 
 </details>
 

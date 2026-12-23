@@ -16,7 +16,7 @@ Get started with Redis Iris. Follow AGENTS.md.
 
 | Stage                  | What the agent does                                                                 | What you do                                  |
 | ---------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------- |
-| Welcome                | Asks what you want, installs the packages, and reports what is missing              | Choose the sample shop, your own app, or reading first |
+| Welcome                | Asks what you want, installs the packages, and reports what's missing                | Choose the sample shop, your own app, or reading first |
 | Redis Cloud keys       | Checks for your two Redis Cloud keys, and shows how to get them when you have none  | Type the two keys into `.env.cloud`          |
 | Database               | Lists your databases, or shows how to create one                                    | Choose one                                   |
 | First result           | Creates Agent Playbooks with six FAQs, and asks it a shopper's question             | Confirm once                                 |
@@ -24,13 +24,13 @@ Get started with Redis Iris. Follow AGENTS.md.
 | Check                  | Sends one request to each service, and one through all of them                      | Nothing                                      |
 | Explain and show       | Explains a capability, runs an example in the CLI or in Python, or cleans up        | Choose what to see next                      |
 
-The agent has no need to see your keys. `AGENTS.md` tells it to create services only through `scripts/seed/setup.py`, never to open the files that hold your keys, and never to ask you to paste a key into the chat. You type the keys into the two files in your own editor.
+The agent doesn't need to see your keys. `AGENTS.md` tells it to create services only through `scripts/seed/setup.py`, never to open the files that hold your keys, and never to ask you to paste a key into the chat. You type the keys into the two files in your own editor.
 
 A coding agent that can run commands in this folder can also read the files in it. Give the Redis Cloud keys only to an agent that you trust with your Redis Cloud account, or create the services yourself, as [Manual setup](#manual-setup) shows.
 
 ## Tutorials
 
-The tutorials explain every step, every command, and every option. They are written in this repository, next to the files they use, and published on [redis.io/tutorials](https://redis.io/tutorials/). A coding agent reads them here to explain a capability or to show an example:
+The tutorials explain every step, every command, and every option. They're written in this repository, next to the files they use, and published on [redis.io/tutorials](https://redis.io/tutorials/). A coding agent reads them here to explain a capability or to show an example:
 
 | Tutorial                                        | File                                                                   |
 | ----------------------------------------------- | ---------------------------------------------------------------------- |
@@ -93,7 +93,7 @@ You need Python 3.11 or later and a Redis Cloud database that Redis Iris can use
    python scripts/seed/setup.py set SHOP_DATABASE_ID <database-id>
    ```
 
-5. Set up the sample shop. A new Intent Router takes about three minutes to be ready, and the script waits for it.
+5. Set up the sample shop. A new Intent Router takes a few minutes to be ready, and the script waits for it.
 
    ```bash
    python scripts/seed/setup.py plan        # prints every step with its iris commands, and runs nothing
@@ -126,7 +126,7 @@ python scripts/seed/setup.py set SHOP_NAME_PREFIX <your-word>
 
 `.env.cloud` holds the two Redis Cloud keys. Together they can manage your whole Redis Cloud account. Only the `services`, `databases`, `check`, and `delete` commands of `scripts/seed/setup.py` read that file, and `check` reports only whether each key is present. `.env` holds your database's address and one key per service, which is all the scripts that play the agent receive.
 
-Run `python scripts/seed/setup.py check` at any time to see which values are set and which are missing. It prints names only, never a value.
+Run `python scripts/seed/setup.py check` at any time to see which values are set and which are missing. The `check` command prints the names alone and keeps every value hidden.
 
 ## Clean up
 

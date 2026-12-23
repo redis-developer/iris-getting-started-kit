@@ -8,7 +8,7 @@ The examples use sample ecommerce data: a small online clothing shop with a shop
 
 This tutorial uses the CLI and Python. The [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/) shows the same calls in TypeScript and with cURL. Each section below links to the documentation page that goes deeper, and [Next steps](#next-steps) lists every page.
 
-## What is Agent Memory?
+## Overview
 
 Agent Memory is a memory service for AI agents. One Agent Memory service is a store, and a store holds two kinds of memory:
 
@@ -41,7 +41,7 @@ The two kinds of memory work like a person's memory. This comparison follows the
 
 To watch both kinds of memory change during a conversation before you create anything, try the [Agent Memory interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/). It runs in your browser and needs no service.
 
-## The problem Agent Memory solves
+## Why use Agent Memory
 
 A shopping assistant talks to the same shopper many times. Teams usually handle what the assistant should remember in one of these ways:
 
@@ -54,7 +54,7 @@ A shopping assistant talks to the same shopper many times. Teams usually handle 
 
 A store answers each of these. Session memory keeps a conversation outside your app's process, and an optional summary keeps a long conversation short. Extraction turns what a user says into memories with no extra call from your agent. A recall returns only the few memories that fit the request, and one call forgets a user.
 
-## What does the service do, and what does your agent do?
+## Service and agent roles
 
 Agent Memory stores memories and finds them. It doesn't write your agent's reply, and it doesn't decide which memories go into the model's prompt:
 
@@ -69,7 +69,7 @@ Agent Memory stores memories and finds them. It doesn't write your agent's reply
 | Forget    | Deletes every session and every memory of one user                                      | Your app decides when a user is forgotten                                                                |
 | Authorize | Checks the agent key on every request                                                   | Your app sets the owner from the signed-in user, and checks a session's owner before it uses the session |
 
-The last row matters most. An agent key that can read a store can read every user's memories in it. A recall returns one user's memories because your app sends that user's ID as the owner, so the ID has to come from the user your app signed in. [Use the memories in your agent](#use-the-memories-in-your-agent) shows the pattern.
+The last row matters most. An agent key that can read a store can read every user's memories in it. A recall returns one user's memories because your app sends that user's ID as the owner, so the ID has to come from the user your app signed in. [Use memories in your agent](#use-memories-in-your-agent) shows the pattern.
 
 ## Core concepts
 
@@ -91,7 +91,7 @@ The last row matters most. An agent key that can read a store can read every use
 
 Your app supplies some of these IDs, and the store supplies others. [Identify users and conversations](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#identify-users-and-conversations) lists each ID with who sets it.
 
-## How does a conversation become long-term memories?
+## Memory extraction
 
 Your agent never asks for an extraction. It saves the messages of a conversation, and the store does the rest:
 
@@ -104,13 +104,13 @@ Your agent never asks for an extraction. It saves the messages of a conversation
 
 A model writes the memories, so their wording differs from one run to the next, and the model doesn't write a memory for every sentence. Redis Cloud provides the model by default. To use your own provider's key, see [Configure AI models for Agent Memory](https://redis.io/docs/latest/operate/iris/agent-memory/model-configuration/).
 
-## How does summarization keep a long conversation short?
+## Summarization
 
 A long conversation costs more on every turn, because your agent sends its history to the model again. Automatic summarization is a store setting that bounds the history. When a session reaches a number of messages that you set, Agent Memory replaces the older messages with a summary and keeps the most recent ones in full. Reading the session then returns the summary and the recent messages.
 
 A summary serves the conversation it belongs to, and extraction still writes long-term memories from the conversation's messages. The two work together: the summary keeps the current chat short, and the memories carry its facts into later chats.
 
-You turn summarization on when you create a store, with `--summarize`. `--summarize-after` sets the number of messages a session can hold, and `--keep-recent` sets the number that stay in full. The kit's store uses 6 and 2, which are low on purpose, so that a short sample conversation shows a summary. The defaults are 20 and 10. A store that you create in the Redis Cloud console has summarization on from the start. [Read the summary of a long conversation](#read-the-summary-of-a-long-conversation) shows the result, and [Configure automatic summarization](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#configure-automatic-summarization) has the details.
+You turn summarization on when you create a store, with `--summarize`. `--summarize-after` sets the number of messages a session can hold, and `--keep-recent` sets the number that stay in full. The kit's store uses 6 and 2, which are low on purpose, so that a short sample conversation shows a summary. The defaults are 20 and 10. A store that you create in the Redis Cloud console has summarization on from the start. [Read a conversation summary](#read-a-conversation-summary) shows the result, and [Configure automatic summarization](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#configure-automatic-summarization) has the details.
 
 Agent Memory writes three kinds of summary, and each one serves a different need:
 
@@ -122,7 +122,7 @@ Agent Memory writes three kinds of summary, and each one serves a different need
 
 This tutorial shows the first and the third. A store writes recaps only when you turn them on, and [Store searchable session recaps](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps) shows how.
 
-## How do exclusions keep sensitive data out of long-term memory?
+## Exclusions
 
 A user can type a card number or a password into a chat. Sensitive-data exclusions are store settings that keep such text out of long-term memory, in three ways that you turn on separately:
 
@@ -136,7 +136,7 @@ Exclusions apply to long-term memory. A session keeps its events as your agent s
 
 To see an exclusion work, [Test semantic exclusions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#test-semantic-exclusions) saves a message that holds a made-up booking code and checks that the code stays out of the extracted memory. [Direct-write exclusions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#direct-write-exclusions) describes what a detector does to a memory your app writes.
 
-## More that a store can do
+## More store features
 
 This tutorial uses sessions, summarization, extraction, recall, hybrid search, direct writes, and Summary Views. A store has more features, and each has its own page in the product documentation:
 
@@ -411,7 +411,7 @@ A session ID selects a session, and it isn't proof that the session belongs to t
 
 [Retrieve conversation context](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#retrieve-conversation-context) covers this read. To fetch only the last messages of a long conversation, see [Read part of a transcript](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#read-part-of-a-transcript). To build a list of a user's conversations with filters, sorting, and pages, see [List and sort sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/list-sessions/).
 
-### List the memories that Agent Memory extracted
+### List extracted memories
 
 <details open>
 <summary>CLI</summary>
@@ -473,7 +473,7 @@ The type tells a lasting fact from an event. Maya's size and her preferences are
 
 If a memory you expect doesn't appear after a few minutes, [Handle long-term recall](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#handle-long-term-recall) lists what to check: the store's extraction settings, the memory type, and the owner in your request.
 
-### Recall the memories that fit a question
+### Recall memories
 
 <details open>
 <summary>CLI</summary>
@@ -553,7 +553,7 @@ What we know:
 
 </details>
 
-### See the score and the source of a memory
+### Check a memory's score and source
 
 <details open>
 <summary>Python</summary>
@@ -593,7 +593,7 @@ A score closer to 1 means the memory is closer in meaning to the query. The sour
 
 </details>
 
-### Keep one shopper's memories apart from another's
+### Separate shoppers' memories
 
 <details open>
 <summary>CLI</summary>
@@ -735,7 +735,7 @@ An update with an old revision fails with the status `412`, and your app reads t
 
 </details>
 
-### Search by keyword and by meaning together
+### Hybrid search
 
 <details open>
 <summary>Python</summary>
@@ -828,7 +828,7 @@ Run the snippet once, because a second run adds the eight messages again.
 
 </details>
 
-### Read the summary of a long conversation
+### Read a conversation summary
 
 <details open>
 <summary>CLI</summary>
@@ -902,7 +902,7 @@ The summary shortens what the session returns. It doesn't shorten what the store
 
 [Try automatic summarization](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#try-automatic-summarization) runs the same test with the documentation's travel example.
 
-### Sum up a shopper's memories with a Summary View
+### Summarize a shopper's memories
 
 <details open>
 <summary>Python</summary>
@@ -970,7 +970,7 @@ deleted shopper-profile
 
 </details>
 
-## Use the memories in your agent
+## Use memories in your agent
 
 On each turn, your agent reads both kinds of memory before it calls the model, and saves the turn afterward:
 
@@ -980,7 +980,7 @@ On each turn, your agent reads both kinds of memory before it calls the model, a
 4. Call the model.
 5. Save the user's message and the model's reply to the session.
 
-### Answer a turn with both kinds of memory
+### Answer with both kinds of memory
 
 <details open>
 <summary>Python</summary>

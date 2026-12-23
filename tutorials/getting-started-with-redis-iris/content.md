@@ -19,9 +19,9 @@ Then ask the agent for what you need:
 | Understand a capability | What does Agent Memory do, and when should I use it? |
 | See an example, once the services exist | Show me an Intent Router example in Python. |
 
-The agent asks one question at a time, shows each command before it runs, and answers from the tutorials in the kit. [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup) describes each stage and which secrets you supply.
+The agent asks one question at a time, shows each command before it runs, and answers from the tutorials in the kit. [Use a coding agent](#use-a-coding-agent) describes each stage and which secrets you supply.
 
-## What is Redis Iris?
+## Overview
 
 Agents in production often start without history, fill prompts with redundant context, and rebuild answers they have already produced. Redis Iris gives agents the right context at the right time: relevant memory, governed data access, and reusable answers and procedures.
 
@@ -29,7 +29,7 @@ This tutorial is the first of a series. You learn what Redis Iris is and which p
 
 The examples use one set of sample ecommerce data: a small online clothing shop with products, customers, orders, and shipments. The shop has a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. A sample kit holds the shop's data and the commands that create the services behind that assistant, so every command in the series returns real records.
 
-## What's in Redis Iris
+## Capabilities
 
 An agent without a context layer gets its context the expensive way. It asks a model to choose a route, generates answers that already exist, and replays whole conversations. Each Redis Iris capability takes one of those problems away. This table says what each capability does and which problem it solves. The problems follow [How Redis Iris works](https://redis.io/docs/latest/develop/ai/context-engine/concepts/):
 
@@ -45,7 +45,7 @@ An agent without a context layer gets its context the expensive way. It asks a m
 
 Intent Router, Agent Playbooks, Agent Memory, Context Gateway, and Lens are services you create in Redis Cloud. Agent Mesh is a library that runs in your app with your own Redis connections, so it has no service to create. It has its own [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-mesh/quickstart/).
 
-### How does one request use the capabilities?
+### Example request
 
 When a shopper sends a request to the shop's assistant, the request flows through Redis Iris like this:
 
@@ -66,13 +66,13 @@ Intent Router classifies the request. Your app reads the match and sends the req
 
 To follow one request through the services in your browser before you create anything, try the [Redis Iris interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/concepts/interactive-demo/). It needs no service.
 
-## The sample ecommerce data
+## Sample data
 
 The series uses the data of a small online clothing shop. A shopping assistant needs the same four things from it that most customer-facing agents need: records to look up, questions to route, approved answers to reuse, and a customer to remember.
 
 The sample data is in the kit, the GitHub repository that comes with this series. You download it in [Download the sample kit](#download-the-sample-kit).
 
-### What does the kit hold?
+### Kit contents
 
 The kit keeps the sample data in the `data` folder and the Python scripts in the `scripts` folder:
 
@@ -126,7 +126,7 @@ The other files create the services and call them:
 
 Run every command in this series from the kit's top folder, so the paths to the scripts and the data files resolve.
 
-### What do the shop's records look like?
+### Record format
 
 `data/shop-data.json` holds the shop's records. The setup script writes each one to your database as a JSON document, at a key that starts with `shop:`:
 
@@ -165,7 +165,7 @@ An order looks like this:
 
 The customers and the products' brand names are invented. The examples follow the first customer, Maya Patel, whose ID is `cust-001`.
 
-### What does the setup script do?
+### Setup script
 
 `scripts/seed/setup.py` creates the four services and loads the sample data. After you finish [Install and set up](#install-and-set-up), one command runs the whole setup:
 
@@ -208,7 +208,7 @@ To read the commands before anything is created, run `python scripts/seed/setup.
 
 Iris services store their data in a Redis Cloud database. This series uses one database for the shop's records and for every service, so create it first. Then you download the kit, install the SDK and the CLI, set up the kit's two environment files, and connect the CLI to your account.
 
-> **Tip:** A coding agent can do the steps from here to [Load the sample data](#load-the-sample-data) for you. See [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup).
+> **Tip:** A coding agent can do the steps from here to [Load the sample data](#load-the-sample-data) for you. See [Use a coding agent](#use-a-coding-agent).
 
 ### Create a database
 
@@ -266,7 +266,7 @@ The two files keep two kinds of secret apart. `.env.cloud` holds the keys that c
 
 The setup needs four values from you. The rest is already in the example files, or the CLI writes it for you. Each example file marks the two parts with a comment line.
 
-#### Values you set
+#### Your values
 
 - `REDIS_URL`, in `.env`: your database's URL, from the database's **Connect** panel. The setup script uses it to load the shop's records.
 - `REDIS_CLOUD_API_KEY`, in `.env.cloud`: the API account key, from the **API Keys** tab of the console.
@@ -281,7 +281,7 @@ REDIS_URL='redis://default:<password>@<public-endpoint>:<port>'
 
 You set the two keys and the database ID in the next step, [Connect the CLI to Redis Cloud](#connect-the-cli-to-redis-cloud).
 
-#### Values that are set for you
+#### Generated values
 
 You don't type any of these values:
 
@@ -364,8 +364,8 @@ The four values you set show `set`. Each service shows `not created yet`, becaus
 
 Your setup is now ready for any capability. You create the four services that the CLI manages in one of two ways:
 
-- **A coding agent.** Your agent follows the kit's `AGENTS.md` and runs the setup with you, one question at a time. See [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup).
-- **The setup script.** You run the kit's script yourself, with one command for all four services or one command for each service. See [Create the services with the setup script](#create-the-services-with-the-setup-script).
+- **A coding agent.** Your agent follows the kit's `AGENTS.md` and runs the setup with you, one question at a time. See [Use a coding agent](#use-a-coding-agent).
+- **The setup script.** You run the kit's script yourself, with one command for all four services or one command for each service. See [Use the setup script](#use-the-setup-script).
 
 Both ways run the same `iris` commands, and both end with the same values in `.env`. Your app reads these values to call each service:
 
@@ -378,7 +378,7 @@ This tutorial creates the services with the settings the sample shop needs, and 
 
 You create Lens in the Redis Cloud console, so neither way creates it.
 
-### Let a coding agent run the setup
+### Use a coding agent
 
 The kit is written mainly for coding agents. Its `AGENTS.md` file holds a guided setup that the agent follows as a conversation, from installing the CLI to showing you examples. Open the kit's folder in your agent, such as Claude Code, Codex, or Cursor, and ask:
 
@@ -410,7 +410,7 @@ An agent that runs in a sandbox needs network access to `pypi.org` and `files.py
 
 > **Warning:** `AGENTS.md` tells the agent never to open `.env` or `.env.cloud` and never to ask you to paste a key into the chat. That is an instruction, not a restriction, because an agent that can run commands in a folder can also read the files in it. Use this path only with an agent that you trust with your Redis Cloud account.
 
-### Create the services with the setup script
+### Use the setup script
 
 `scripts/seed/setup.py` creates the services with the `iris` CLI, and it prints each `iris` command before it runs it. You can create all four services with one command, or one service at a time.
 
@@ -453,7 +453,7 @@ You can mix the two. The `services` step skips a service whose values are alread
 
 To read a step's full `iris` commands before anything is created, put `plan` in front of the step, such as `python scripts/seed/setup.py plan router`.
 
-### Which capabilities need a database?
+### Database requirements
 
 The setup script creates every service in the database that `SHOP_DATABASE_ID` names. In your own project, each capability takes its database in its own way:
 
@@ -461,7 +461,7 @@ The setup script creates every service in the database that `SHOP_DATABASE_ID` n
 - **Context Gateway** needs a database only for a Context Surface. Pass the ID of the database that holds your records with `--surface-database-id`. A Gateway that serves only MCP servers needs none.
 - **Lens** needs a Records database and a Content database, which you select in the console. You can select the same database for both.
 
-### How do API keys work?
+### API keys
 
 This series uses two kinds of key, and they do different jobs:
 
@@ -950,7 +950,7 @@ delete: the Router finishes deleting after about two minutes. Wait for that befo
 
 To delete only some parts, name them: `router`, `gateway`, `playbook`, `memory`, or `data`. For example, `python scripts/seed/setup.py delete router` deletes only the Router and its key.
 
-Then continue at [Delete what you created in the console](#delete-what-you-created-in-the-console).
+Then continue at [Delete console resources](#delete-console-resources).
 
 ### Delete one thing at a time
 
@@ -983,7 +983,7 @@ The block deletes the Upstream before the Gateway, because Redis Cloud refuses t
 
 The Router finishes deleting after about two minutes. Until then, its name is still taken.
 
-#### Delete the services' keys
+#### Delete the keys
 
 Deleting a service keeps its API keys. List the keys of the four services:
 
@@ -1005,7 +1005,7 @@ Each command lists only the keys of that one service. Delete the listed keys by 
 
 You can also delete the keys in **Access & Identity** under **Redis Iris** in the console.
 
-#### Remove the services' values from the environment file
+#### Clean the environment file
 
 The setup script skips a service whose values are in `.env`. Remove the values of the services you deleted, so a later setup creates the services again:
 
@@ -1027,7 +1027,7 @@ The command asks you to type `yes`, and then prints this line:
 delete: removed 209 of the 209 records in data/shop-data.json from your database
 ```
 
-### Delete what you created in the console
+### Delete console resources
 
 The last items are in the Redis Cloud console. Delete each one only if you created it for this tutorial:
 

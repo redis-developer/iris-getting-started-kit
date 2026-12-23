@@ -26,7 +26,7 @@ Get started with Redis Iris. Follow AGENTS.md.
 
 The agent has no need to see your keys. `AGENTS.md` tells it to create services only through `scripts/seed/setup.py`, never to open the files that hold your keys, and never to ask you to paste a key into the chat. You type the keys into the two files in your own editor.
 
-A coding agent that can run commands in this folder can also read the files in it. Give the Redis Cloud keys only to an agent that you trust with your Redis Cloud account, or create the services yourself, as [Set it up yourself](#set-it-up-yourself) shows.
+A coding agent that can run commands in this folder can also read the files in it. Give the Redis Cloud keys only to an agent that you trust with your Redis Cloud account, or create the services yourself, as [Manual setup](#manual-setup) shows.
 
 ## Tutorials
 
@@ -40,7 +40,7 @@ The tutorials explain every step, every command, and every option. They are writ
 | Getting Started with Redis Iris Context Gateway | `tutorials/getting-started-with-redis-iris-context-gateway/content.md` |
 | Getting Started with Redis Iris Agent Memory    | `tutorials/getting-started-with-redis-iris-agent-memory/content.md`    |
 
-## What's in the kit
+## Kit contents
 
 | File                             | What it holds                                                                                                                    |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
@@ -61,11 +61,11 @@ The tutorials explain every step, every command, and every option. They are writ
 
 The `data` folder holds the shop's own records. The `data/iris` folder holds the files that the Redis Iris services are created from or called with.
 
-## Before you start
+## Prerequisites
 
 You need Python 3.11 or later and a Redis Cloud database that Redis Iris can use. The "Create a database" section of the tutorial shows how to create one.
 
-## Set it up yourself
+## Manual setup
 
 1. Install the packages:
 
@@ -122,7 +122,7 @@ The services are named `shop-agent-memory`, `shop-playbook`, `shop-gateway`, and
 python scripts/seed/setup.py set SHOP_NAME_PREFIX <your-word>
 ```
 
-## How do the two private files differ?
+## Private files
 
 `.env.cloud` holds the two Redis Cloud keys. Together they can manage your whole Redis Cloud account. Only the `services`, `databases`, `check`, and `delete` commands of `scripts/seed/setup.py` read that file, and `check` reports only whether each key is present. `.env` holds your database's address and one key per service, which is all the scripts that play the agent receive.
 
@@ -134,6 +134,6 @@ Run `python scripts/seed/setup.py check` at any time to see which values are set
 
 The command leaves your database, your Redis Cloud keys, and Lens as they are, because you created them in the Redis Cloud console. The "Clean up" section of the tutorial shows the same clean-up as single `iris` commands, and what to delete in the console.
 
-## About the data
+## Sample data
 
 The customers are invented, and their email addresses use `example.com`. The brand names of the products are invented too.

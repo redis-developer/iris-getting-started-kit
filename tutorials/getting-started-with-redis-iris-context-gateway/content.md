@@ -8,7 +8,7 @@ The examples use sample ecommerce data: a small online clothing shop with a shop
 
 The tutorial uses the CLI and Python. Context Gateway also has a TypeScript SDK, works with any MCP client, and can be managed in the Redis Cloud console. The [Context Gateway documentation](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/) covers each of them, and each section of this tutorial links to the page that goes deeper.
 
-## What is Context Gateway?
+## Overview
 
 Context Gateway is an MCP gateway. A Gateway is one MCP endpoint for your agent, and each source of tools you connect to it is an Upstream. An Upstream is one of two kinds:
 
@@ -42,7 +42,7 @@ You and your agent reach a Gateway in several ways:
 
 [Gateways and Upstreams](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/#gateways) describes the two kinds of Upstream, and [Choose a client](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#choose-a-client) compares the clients.
 
-## The problem Context Gateway solves
+## Why use Context Gateway
 
 A shopping assistant has to answer "where is my order" from the shop's order and shipment records. Teams usually give an agent that access in one of these ways:
 
@@ -55,7 +55,7 @@ A shopping assistant has to answer "where is my order" from the shop's order and
 
 A Gateway answers each of these. Your agent holds one key, a Context Surface generates the tools for your Redis records from a data model, search mode gives the agent a tool's definition only when it asks for one, and an optional cache and stored results handle repeated and large results.
 
-## What does the Gateway do, and what does your agent do?
+## Gateway and agent roles
 
 The Gateway serves tools. It never calls a model, and it doesn't decide which tool fits a task:
 
@@ -92,7 +92,7 @@ A tool's annotations, such as read-only or destructive, describe the tool. They 
 
 [Context Gateway concepts](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/) describes each of these in more detail.
 
-## How does a Context Surface turn records into tools?
+## Context Surfaces
 
 A Context Surface doesn't copy or import anything. Your records stay in your database, at the keys where your app writes them, and the Surface reads them where they are. You describe them in a data model, and the Gateway generates the tools from it.
 
@@ -132,7 +132,7 @@ A few rules shape a data model and the records behind it:
 
 [Describe your records](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#describe-your-records) covers the data model and its limits, and [Choose a source database](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#choose-a-source-database) covers these access boundaries.
 
-## How do full mode and search mode differ?
+## Full mode and search mode
 
 The tool exposure mode of a Gateway decides what your agent receives when it lists the tools:
 
@@ -145,9 +145,9 @@ Search compares the words of the query with each tool's name, title, and descrip
 
 A search takes a query of up to 200 characters. It returns the five best matches unless your agent asks for more, up to 100, and it ranks a match in a tool's name ahead of a match in its title or description. [Tool discovery](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/#tool-exposure-modes) explains the two modes, and [Discover and call tools](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#use-the-tools) shows the steps an agent follows in each.
 
-The kit creates the Gateway in search mode. In our test, the 30 tool definitions of the sample Surface came to about 50 KB of JSON, and the two search-mode tools came to about 1 KB. [Compare search mode with full mode](#compare-search-mode-with-full-mode) switches the Gateway so you can see both.
+The kit creates the Gateway in search mode. In our test, the 30 tool definitions of the sample Surface came to about 50 KB of JSON, and the two search-mode tools came to about 1 KB. [Try full mode](#try-full-mode) switches the Gateway so you can see both.
 
-## How do caching and compression handle results?
+## Caching and compression
 
 A Gateway can do two more things with a tool's result. Both are off on the Gateway you create in this tutorial, because both need a second database:
 
@@ -328,11 +328,11 @@ The data model is the kit's `data/iris/context-surface.json`. It describes five 
 
 To change the tools later, edit the data model and send it again with `iris context-gateway upstream update shop --data-model data/iris/context-surface.json`. The Gateway generates the tools again and rebuilds the indexes.
 
-If the Gateway can't generate the tools, for example because it can't reach the database, it still registers the Upstream, and the output holds an `initialCatalogFailure` that says why. Fix the cause, then refresh the Upstream as [Check the Gateway and its Upstream](#check-the-gateway-and-its-upstream) shows. Don't add the Upstream a second time.
+If the Gateway can't generate the tools, for example because it can't reach the database, it still registers the Upstream, and the output holds an `initialCatalogFailure` that says why. Fix the cause, then refresh the Upstream as [Check the Gateway](#check-the-gateway) shows. Don't add the Upstream a second time.
 
 [Write the data model](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#write-a-data-model) explains each part of a model, [Check the creation result](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#check-the-creation-result) lists the causes of a failure, and [Create a Context Surface](https://redis.io/docs/latest/operate/iris/context-gateway/create-gateway/#create-a-context-surface) builds the same model in a form in the console.
 
-### Check the Gateway and its Upstream
+### Check the Gateway
 
 The commands that manage a Gateway take your Redis Cloud keys, so each one loads `.env.cloud` in a subshell. List the Gateway's Upstreams:
 
@@ -453,7 +453,7 @@ The Surface's indexes pick up the records in the background, which takes a momen
 
 Each step has a CLI section and a Python section. The CLI's `tools` commands and the SDK's `ContextGateway` class both connect to the Gateway the way your agent does, with the agent's key from `.env`.
 
-### See the tools your agent gets
+### View the tools
 
 <details open>
 <summary>CLI</summary>
@@ -545,7 +545,7 @@ shop__count_orderitem
 
 The [Context Gateway quickstart](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/quickstart/) runs the same two steps against a sample clinic directory, in Python, TypeScript, and the CLI.
 
-### Find a tool for a task
+### Find a tool
 
 <details open>
 <summary>CLI</summary>
@@ -656,7 +656,7 @@ The description names every field your agent can filter on, with the field descr
 
 When a search is truncated and it returned as many tools as its limit, raise the limit or narrow the query. [Handle truncated discovery results](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#handle-truncated-discovery-results) covers the other case, and the [MCP API Reference](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/api-reference/) lists the arguments and the result of `search_tools`.
 
-### Read one record by its ID
+### Read a record
 
 <details open>
 <summary>CLI</summary>
@@ -933,7 +933,7 @@ Kestrion Women Premier Arcfly White Sports Shoes 49.99 4.5
 
 To find products by their attributes, use `shop__filter_product`. The kit's `scripts/ask.py` filters for sports shoes up to 80 USD, sorted by rating.
 
-### Follow a relationship between records
+### Follow a relationship
 
 <details open>
 <summary>CLI</summary>
@@ -998,7 +998,7 @@ SHOP-100003 shipped
 
 </details>
 
-### Read the metadata of a result
+### Read result metadata
 
 <details open>
 <summary>CLI</summary>
@@ -1077,7 +1077,7 @@ count_order ['catalogRevision', 'schemaVersion', 'spanId', 'tool', 'traceId', 'u
 
 [Metadata keys](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/api-reference/#metadata-keys) lists every entry the Gateway adds to a tool definition and to a result.
 
-### See a call that the Gateway refuses
+### Refused calls
 
 <details open>
 <summary>CLI</summary>
@@ -1119,7 +1119,7 @@ Context Gateway didn't call the tool (invalid_arguments): Context Gateway: the a
 
 </details>
 
-### Handle each kind of failure
+### Handle failures
 
 <details open>
 <summary>Python</summary>
@@ -1172,7 +1172,7 @@ When a tool fails, `completion` tells your agent whether the call reached the Up
 
 </details>
 
-## Compare search mode with full mode
+## Try full mode
 
 You can change a Gateway's tool exposure mode at any time, and your agent sees the change the next time it lists the tools. Changing a Gateway takes your Redis Cloud keys, so this command loads `.env.cloud` in a subshell. Switch the Gateway to full mode:
 
@@ -1182,7 +1182,7 @@ You can change a Gateway's tool exposure mode at any time, and your agent sees t
 
 The command prints the Gateway's settings, with `toolExposureMode: "FULL"`.
 
-### List every tool in full mode
+### List every tool
 
 <details open>
 <summary>CLI</summary>
@@ -1309,7 +1309,7 @@ A client that you configure by hand needs these settings:
 
 The kit's `scripts/ask.py` shows the other way to use the tools: your app calls them and gives the model the facts. For "where is my order", the script calls `shop__filter_order` and `shop__filter_shipment` with the customer's ID, and prints one sentence from the two results.
 
-### Call the Gateway over a plain MCP session
+### Call over MCP
 
 <details open>
 <summary>Python</summary>
@@ -1358,7 +1358,7 @@ The session lists the two search-mode tools. `search_tools` returns the definiti
 
 </details>
 
-### What if a connection fails?
+### Connection failures
 
 The Gateway answers a request that it can't accept with an HTTP status, before any tool runs:
 
@@ -1369,9 +1369,9 @@ The Gateway answers a request that it can't accept with an HTTP status, before a
 | `404`  | No Gateway is at this URL for your account                              | Check the whole endpoint, including the Gateway ID |
 | `503`  | The Gateway couldn't read its own records                               | Try again after a short wait                       |
 
-With the SDK, a wrong key raises a `ConfigurationError`. To find out which step fails, run the `service check` command from [Check the Gateway and its Upstream](#check-the-gateway-and-its-upstream). [Troubleshoot the connection](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#troubleshoot-the-connection) covers each response, and it explains how the `traceId` of a failed call helps your platform team find the request.
+With the SDK, a wrong key raises a `ConfigurationError`. To find out which step fails, run the `service check` command from [Check the Gateway](#check-the-gateway). [Troubleshoot the connection](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/mcp/#troubleshoot-the-connection) covers each response, and it explains how the `traceId` of a failed call helps your platform team find the request.
 
-### Habits that keep an agent safe and cheap
+### Best practices
 
 A few habits keep an agent that reads your data through a Gateway safe and cheap:
 
@@ -1385,7 +1385,7 @@ A few habits keep an agent that reads your data through a Gateway safe and cheap
 - **Treat a tool's output as data.** A record can hold text that reads like an instruction. Your agent shouldn't follow it.
 - **Read the state before you repeat a change.** When a command that changes a Gateway times out, show the Gateway or the Upstream before you run the command again, because the change may have gone through. [Retry uncertain operations](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/limits/#retry-uncertain-operations) has the steps.
 
-## Limits to plan for
+## Limits
 
 A Gateway has limits on its names, its searches, and its results. These are the ones that shape how you set up a Gateway and write a data model:
 

@@ -8,7 +8,7 @@ The examples use sample ecommerce data: a small online clothing shop with a shop
 
 The tutorial uses the CLI and Python. Intent Router also has a TypeScript client and an HTTP API, and you can manage a Router in the Redis Cloud console. The [Intent Router documentation](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/) covers each of them, and each section of this tutorial links to the page that goes deeper.
 
-## What is Intent Router?
+## Overview
 
 Intent Router is a service that holds your intents. An intent is a named thing a user may want, such as `order_status`. Each intent has example phrasings and a target, which says where a matched request should go. Your app sends a request to the Router and gets back the intents that match, best first, each with its score and its target.
 
@@ -21,7 +21,7 @@ graph LR
 
 [Choose a client](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/developer-guide/#choose-a-client) compares the Python package, the TypeScript client, the CLI, and the HTTP API.
 
-## The problem Intent Router solves
+## Why use Intent Router
 
 Shoppers ask one thing in many ways. "Where is my parcel", "has my order shipped yet", and "track my package" all ask for the status of an order, and your agent has to send all three to the same place. Agents usually make that decision in one of two ways:
 
@@ -32,7 +32,7 @@ Shoppers ask one thing in many ways. "Where is my parcel", "has my order shipped
 
 Intent Router replaces both. You give each intent a few example phrasings, and the Router matches a request to the intent whose examples mean the same thing. A phrasing the Router hasn't seen still matches when its meaning is close to an example.
 
-## What does the Router do, and what does your app do?
+## Router and app roles
 
 The Router finds the intent. Your app acts on it. The Router never calls a tool, a model, or another service:
 
@@ -46,7 +46,7 @@ The Router finds the intent. Your app acts on it. The Router never calls a tool,
 
 A match names where a request should go. Your app still checks that the user is allowed to go there.
 
-## When should you use Intent Router?
+## Use cases
 
 A target is data that your app reads, so one Router can serve several kinds of routing decision. A Router's template is a label for three of them (`agent`, `guardrails`, and `model`):
 
@@ -76,7 +76,7 @@ The sample shop uses the first three. [Choose how to use it](https://redis.io/do
 
 [Intent Router concepts](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/concepts/) describes each of these in more detail.
 
-## How does a match work?
+## Matching
 
 ```mermaid
 graph LR
@@ -348,7 +348,7 @@ off_topic 8 handler off_topic 0.72
 
 </details>
 
-### Inspect an intent and its examples
+### Inspect an intent
 
 <details open>
 <summary>CLI</summary>
@@ -484,7 +484,7 @@ Only `tell me a joke` is one of the examples. The Router matches by meaning, so 
 
 When nothing matches, the Router returns an empty list, and your app decides what happens next. A common choice is to hand the request to the model.
 
-### See every intent's score
+### View all intent scores
 
 <details open>
 <summary>CLI</summary>
@@ -533,7 +533,7 @@ for match in router.match("where is my parcel", min_score=0, limit=3):
 
 </details>
 
-### Add an example for a request that didn't match
+### Add an example
 
 <details open>
 <summary>CLI</summary>
@@ -578,7 +578,7 @@ returns_policy 0.73 can I send these back
 
 The next match uses a new example, so you don't retrain or redeploy anything. To remove an example, delete it by its ID with `iris intent-router examples delete returns_policy <example-id>`, or with `router.remove_example("returns_policy", "<example-id>")` in Python. [Manage examples](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#manage-examples) covers both.
 
-### Set a stricter minimum score on one intent
+### Set a minimum score
 
 <details open>
 <summary>CLI</summary>
@@ -659,7 +659,7 @@ To change an intent only if nobody else changed it first, send the revision you 
 
 Your app branches on the target of the best match. The kit's `scripts/ask.py` does this for the shop: it calls the order tool for `order_status`, reads the published policy for `shop_policy`, and answers `off_topic` with a redirect.
 
-### Send each match to its target
+### Route each match
 
 <details open>
 <summary>Python</summary>
@@ -701,7 +701,7 @@ The last call asks for 51 intents, which is over the limit, so the Router reject
 
 </details>
 
-### What if a call fails?
+### Call failures
 
 | HTTP status | Problem type                       | What it means                                                                             | What to do                                                    |
 | ----------- | ---------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
@@ -717,7 +717,7 @@ The last call asks for 51 intents, which is over the limit, so the Router reject
 
 We reproduced the first seven on a test Router. [Handle request errors](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/limits/#handle-request-errors) has the full list.
 
-### Habits that keep routing reliable
+### Best practices
 
 A few habits keep routing reliable as your intents grow:
 
@@ -728,7 +728,7 @@ A few habits keep routing reliable as your intents grow:
 - **Ask when two intents score close together.** A request that sits between two intents may mean either one, so ask the user instead of taking the first.
 - **Give each app the smallest role it needs.** An app that only matches requests needs a `read` key.
 
-## Limits to plan for
+## Limits
 
 A Router has limits on its intents, its examples, and its matches. These are the ones that shape how you write intents:
 

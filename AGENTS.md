@@ -4,17 +4,17 @@ This repository is the sample kit of the [Getting Started with Redis Iris](https
 
 The result of a full setup is a `.env` file that holds the values of four Redis Iris services in the person's Redis Cloud account: Agent Memory, Agent Playbooks, Context Gateway with a Context Surface, and Intent Router. The person's database also holds the records of a sample online clothing shop. After the setup, you explain the services and show examples for as long as the person wants.
 
-## First, ask what the person wants
+## First question
 
 When the person's first message doesn't say what they want, such as a greeting or "get started", ask what they want before you do anything else. Offer these choices, and recommend the first one:
 
-1. **See Redis Iris work on a sample shop.** Run [the guided setup](#the-guided-setup). The first service answers a question in about five minutes.
+1. **See Redis Iris work on a sample shop.** Run the [guided setup](#guided-setup). The first service answers a question in about five minutes.
 2. **Add Redis Iris to my own app.** The Redis agent skills fit this job better than the kit does. Tell the person to open their own project in their coding agent and run `npx skills add redis/agent-skills` there, and end the setup.
 3. **Read about it first.** Point the person to [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and offer the guided setup when they're ready.
 
 When the first message already asks to get started with the kit, to set it up, or to try Redis Iris, skip the question and start the guided setup. When the person asks for one specific thing, do that thing, then offer the guided setup.
 
-## How should you hold the conversation?
+## Conversation style
 - **Ask one question at a time, and wait for the answer.** Don't send a list of questions.
 - **Offer choices.** Give two to four choices, and say which one you recommend. When your client has a tool that asks the person a question with choices, use it. Otherwise, write a short numbered list.
 - **Show the plan, and ask once.** Before you create something in the person's Redis Cloud account, show the commands of the steps you are about to run, and ask once whether to run them. After a yes, run those steps in order without asking again. Ask again only when a step fails, or before a new plan.
@@ -32,7 +32,7 @@ When the first message already asks to get started with the kit, to set it up, o
 - Never commit `.env` or `.env.cloud`. Both are in `.gitignore`.
 - Create nothing except what `scripts/seed/setup.py` and the tutorials' commands create, and delete nothing unless the person asks.
 
-## The guided setup
+## Guided setup
 
 The setup has these stages. Go through them in order:
 
@@ -48,7 +48,7 @@ The setup has these stages. Go through them in order:
 
 The person can stop after the first result. The first result needs only the Redis Cloud keys and the database's ID, so the person visits the Redis Cloud console once before Redis Iris answers a question.
 
-### Welcome the person
+### Welcome
 
 Open with a short message. Say that the kit creates a sample online clothing shop and four Redis Iris services over it, and that the person needs a Redis Cloud account. Say that the first service answers a question in about five minutes, and that adding the other three takes about six more, of which the Intent Router takes about three. Then prepare the folder without asking, because that step changes only this folder.
 
@@ -144,7 +144,7 @@ python scripts/seed/setup.py set SHOP_DATABASE_ID <database-id>
 
 Run the check again, and continue when `SHOP_DATABASE_ID` shows `set`.
 
-### Get a first result: Agent Playbooks
+### First result
 
 Create Agent Playbooks first. It needs only the Redis Cloud keys and the database's ID, and it answers a question at once. A playbook holds approved answers, called FAQs, that an agent looks up by meaning.
 
@@ -180,7 +180,7 @@ Then ask what the person wants next, and recommend the first choice:
 
 1. **Add the other three services.** The agent will also match what a shopper wants, look up their orders, and remember them between conversations. Adding the three services takes about six minutes.
 2. **Use Agent Playbooks in my own app.** Show the section of the Agent Playbooks tutorial on using the playbook in an app, and name the `.env` values the app reads.
-3. **Stop here.** Tell the person how to [clean up](#clean-up-when-the-person-asks) when they're done.
+3. **Stop here.** Tell the person how to [clean up](#clean-up) when they're done.
 
 ### Add the other services
 
@@ -274,7 +274,7 @@ The script prints the intent that the Router matched, then the answer from Conte
 
 Tell the person the names of the services, that their values are in `.env`, and that the services also appear under **Redis Iris** in the Redis Cloud console.
 
-## After the setup
+## After setup
 
 Ask what the person wants to see next. After each answer, ask again, until the person says they have finished.
 
@@ -284,9 +284,9 @@ Ask what the person wants to see next. After each answer, ask again, until the p
 | Show an example                       | Ask which capability, and whether the person wants the CLI or Python. Run the example from its tutorial. |
 | Send a request through every service  | Ask for a shopper's question, or propose one, and run `python scripts/ask.py "<question>"`               |
 | Use a service in the person's own app | Show the tutorial's section on using the capability in an app, and name the `.env` values the app reads  |
-| Clean up                              | Follow [Clean up when the person asks](#clean-up-when-the-person-asks)                                   |
+| Clean up                              | Follow [Clean up](#clean-up)                                   |
 
-### Explain a capability or show an example
+### Explain a capability
 
 Don't explain a capability from memory. Each capability has a short summary in the `agent` folder, written for you. A summary says what the capability does, gives its example in the sample shop and the command to try, explains how to read the output, and lists the values an app reads. Explain a capability from its summary first. Open its tutorial only when the person asks for more detail on a concept, or for an example.
 
@@ -327,7 +327,7 @@ Agent Memory extracts long-term memories in the background, so `recall` checks a
 
 The kit has no steps for the two other capabilities. Lens is created in the Redis Cloud console, and the [Lens quickstart](https://redis.io/docs/latest/develop/ai/context-engine/lens/quickstart/) shows how. Agent Mesh is a library that runs in the person's app, so it has no service to create. The [Agent Mesh quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-mesh/quickstart/) shows how to use it.
 
-### Clean up when the person asks
+### Clean up
 
 Delete something only when the person asks for it. A delete can't be undone, so name what you are about to delete, and ask the person to confirm.
 

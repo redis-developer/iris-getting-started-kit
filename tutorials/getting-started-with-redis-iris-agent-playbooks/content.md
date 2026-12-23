@@ -8,7 +8,7 @@ The examples use sample ecommerce data: a small online clothing shop with a shop
 
 This tutorial uses the CLI and Python. The [Agent Playbooks documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/) shows the same calls with cURL, and describes the Model Context Protocol (MCP) endpoint that an agent can use in place of the SDK. Each section below links to the documentation page that goes deeper, and [Next steps](#next-steps) lists every page.
 
-## What is Agent Playbooks?
+## Overview
 
 Agent Playbooks is a service that holds playbooks. A playbook is a registry of entries, and an entry is one of two kinds:
 
@@ -43,7 +43,7 @@ Your team and your agent reach a playbook in five ways:
 
 This tutorial uses the CLI and the SDK. [Connect an agent over MCP](#connect-an-agent-over-mcp) describes the MCP endpoint, and [View and manage a playbook](https://redis.io/docs/latest/operate/iris/agent-playbook/manage-playbook/) describes the console.
 
-## The problem Agent Playbooks solves
+## Why use Agent Playbooks
 
 A shop's return policy has one right answer, and a late parcel has one approved way to handle it. Agents usually hold that knowledge in one of three places:
 
@@ -55,13 +55,13 @@ A shop's return policy has one right answer, and a late parcel has one approved 
 
 A playbook replaces all three. Each answer and each procedure is an entry with versions, a person publishes the version that agents receive, and your agent gets only the entries that fit the request.
 
-### FAQs work as a semantic cache of approved answers
+### FAQs as a semantic cache
 
 A semantic cache returns a stored answer when a new question means the same as an earlier one, so the model isn't called again. An FAQ does that job. "How long until I get my money back" finds the answer stored under "When will I get my refund?", and your agent can send it without a model call.
 
 The difference is what is stored. A cache stores what a model generated once. An FAQ stores an answer that a person approved and published, with versions you can roll back. Your agent can send the answer as it is, or give it to the model as the approved text to answer from.
 
-## What does the playbook do, and what does your agent do?
+## Playbook and agent roles
 
 The playbook stores, publishes, and finds entries. Your agent uses them. The playbook never calls a model or a tool:
 
@@ -76,7 +76,7 @@ The playbook stores, publishes, and finds entries. Your agent uses them. The pla
 
 A skill's steps run in your agent. The playbook returns the instructions, and your agent decides which tools it calls and what the user is allowed to do.
 
-## When should you use an FAQ instead of a skill?
+## FAQs and skills
 
 | The request                                                    | Use                                                                         | Example in the sample shop                                                |
 | -------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -111,7 +111,7 @@ The sample shop has six FAQs and one skill.
 
 [Agent Playbooks concepts](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/) defines each term in more detail.
 
-## How do publishing and discovery work?
+## Publishing and discovery
 
 ```mermaid
 graph LR
@@ -142,7 +142,7 @@ This design has four consequences for how you build with it:
 - **A draft can't reach an agent.** Versions that aren't published and open proposals aren't searchable.
 - **Agents can suggest, and people decide.** An agent's key can file a proposal. Accepting a proposal creates a version that isn't published, and publishing stays a separate step.
 
-## Why do versions and publishing matter?
+## Versions
 
 An approved answer changes over time: a policy is updated, a mistake is fixed, a procedure gains a step. A playbook keeps every change as a version, and a person chooses the one version that agents receive. Writing a change and serving a change are two separate steps, and that separation is what makes an approved answer safe to change:
 
@@ -161,7 +161,7 @@ graph LR
     S2 -->|Publish version 1 again| S1["Agents get version 1"]
 ```
 
-The same rules hold for a skill. An edit to its instructions or to a supporting file adds a version, and agents load the published one. You add a version, publish it, and roll it back in [Change an answer with a new version](#change-an-answer-with-a-new-version).
+The same rules hold for a skill. An edit to its instructions or to a supporting file adds a version, and agents load the published one. You add a version, publish it, and roll it back in [Update an answer](#update-an-answer).
 
 A few rules are worth knowing before you build a publishing step:
 
@@ -171,7 +171,7 @@ A few rules are worth knowing before you build a publishing step:
 
 [Versions](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/#versions) and [Publication](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/#publication) in the product documentation describe the model.
 
-## Where do new entries come from?
+## New entries
 
 A playbook grows from three sources. All three end at the same step: a person publishes.
 
@@ -674,7 +674,7 @@ None 0
 
 [Discovery](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/retrieval/#discovery) describes the request and the result.
 
-### Find a skill and load it
+### Find a skill
 
 <details open>
 <summary>CLI</summary>
@@ -802,7 +802,7 @@ None of these requests repeats an FAQ's question or the skill's description word
 
 One request can return an FAQ and a skill. Your agent chooses: an FAQ's answer settles a general question, and the skill handles one shopper's parcel. When nothing matches, your agent decides what happens next. A common choice is to hand the request to the model.
 
-### Narrow a request with a filter
+### Filter a request
 
 <details open>
 <summary>CLI</summary>
@@ -920,7 +920,7 @@ Without `min_score`, a search uses the playbook's minimum score for that kind of
 
 </details>
 
-### Pin an entry your agent must receive
+### Pin an entry
 
 <details open>
 <summary>CLI</summary>
@@ -968,11 +968,11 @@ discovered: skill delivery-issue-handling 1 0.75
 
 </details>
 
-## Change an answer with a new version
+## Update an answer
 
 A policy changes: the shop now issues refunds within 3 business days, not 5. The new answer becomes version 2 of the same entry. Agents keep receiving version 1 until a person publishes version 2, and one more command brings version 1 back.
 
-### Add, publish, and roll back a version
+### Manage versions
 
 <details open>
 <summary>CLI</summary>
@@ -1106,7 +1106,7 @@ A skill changes the same way, with `append_skill_version` and `publish_skill`. [
 
 </details>
 
-## Propose, review, and publish an FAQ
+## FAQ review
 
 A shopper asks about a student discount, and the playbook has no entry for it. Your agent can't publish, but its key can file a proposal for a person to review.
 
@@ -1236,7 +1236,7 @@ published | agents find: student-discount
 
 </details>
 
-### More that a reviewer can do
+### More review options
 
 Accepting is one of several things a reviewer can do with a proposal. Each command takes the proposal's ID from `proposals list`:
 
@@ -1302,7 +1302,7 @@ A playbook also has an MCP endpoint, so an agent or a client that speaks MCP can
 | Endpoint  | `<playbook-url>/iris/data/v1/agent-playbooks/playbooks/<playbook-id>/mcp` |
 | Header    | `Authorization: Bearer <agent-key>`                                       |
 
-`<playbook-url>` and `<playbook-id>` are the values of `IRIS_AGENT_PLAYBOOKS_URL` and `IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID` in your `.env`, and the key needs the `read` action. The endpoint offers three tools, which match the three steps of [Find a skill and load it](#find-a-skill-and-load-it):
+`<playbook-url>` and `<playbook-id>` are the values of `IRIS_AGENT_PLAYBOOKS_URL` and `IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID` in your `.env`, and the key needs the `read` action. The endpoint offers three tools, which match the three steps of [Find a skill](#find-a-skill):
 
 | Tool               | What it returns                                            |
 | ------------------ | ---------------------------------------------------------- |
@@ -1312,7 +1312,7 @@ A playbook also has an MCP endpoint, so an agent or a client that speaks MCP can
 
 The tools only read. Authoring, publishing, and proposals go through the CLI, the SDK, or the HTTP API. [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/mcp/) has a client you can run, and it shows how to read a skill's files as MCP resources.
 
-### Habits that keep a playbook reliable
+### Best practices
 
 A few habits keep a playbook reliable as it grows:
 
@@ -1326,7 +1326,7 @@ A few habits keep a playbook reliable as it grows:
 - **Handle a failed call apart from an empty result.** An empty result means the playbook has no entry for the request. A failed call means your agent doesn't know yet, so it shouldn't answer as if no approved answer exists. [Handle request errors](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/limits/#handle-request-errors) lists each error with what your agent does about it. For example, a `403` means the key lacks an action, and a `429` asks your agent to wait before it retries.
 - **Read the state before you repeat a write.** A timeout doesn't prove that a create or a new version failed, and a repeated call can add a second entry or version. List the entry first.
 
-## Limits to plan for
+## Limits
 
 A playbook has limits on its content and its requests. These are the defaults that shape how you write entries:
 

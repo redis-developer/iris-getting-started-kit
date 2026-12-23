@@ -122,7 +122,7 @@ The services are named `shop-agent-memory`, `shop-playbook`, `shop-gateway`, and
 python scripts/seed/setup.py set SHOP_NAME_PREFIX <your-word>
 ```
 
-## How the two private files differ
+## How do the two private files differ?
 
 `.env.cloud` holds the two Redis Cloud keys. Together they can manage your whole Redis Cloud account. Only the `services`, `databases`, `check`, and `delete` commands of `scripts/seed/setup.py` read that file, and `check` reports only whether each key is present. `.env` holds your database's address and one key per service, which is all the scripts that play the agent receive.
 

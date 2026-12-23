@@ -8,7 +8,7 @@ The examples use sample ecommerce data: a small online clothing shop with a shop
 
 This tutorial uses the CLI and Python. The [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/) shows the same calls in TypeScript and with cURL. Each section below links to the documentation page that goes deeper, and [Next steps](#next-steps) lists every page.
 
-## What Agent Memory is
+## What is Agent Memory?
 
 Agent Memory is a memory service for AI agents. One Agent Memory service is a store, and a store holds two kinds of memory:
 
@@ -54,7 +54,7 @@ A shopping assistant talks to the same shopper many times. Teams usually handle 
 
 A store answers each of these. Session memory keeps a conversation outside your app's process, and an optional summary keeps a long conversation short. Extraction turns what a user says into memories with no extra call from your agent. A recall returns only the few memories that fit the request, and one call forgets a user.
 
-## What the service does and what your agent does
+## What does the service do, and what does your agent do?
 
 Agent Memory stores memories and finds them. It doesn't write your agent's reply, and it doesn't decide which memories go into the model's prompt:
 
@@ -91,7 +91,7 @@ The last row matters most. An agent key that can read a store can read every use
 
 Your app supplies some of these IDs, and the store supplies others. [Identify users and conversations](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#identify-users-and-conversations) lists each ID with who sets it.
 
-## How a conversation becomes long-term memories
+## How does a conversation become long-term memories?
 
 Your agent never asks for an extraction. It saves the messages of a conversation, and the store does the rest:
 
@@ -104,7 +104,7 @@ Your agent never asks for an extraction. It saves the messages of a conversation
 
 A model writes the memories, so their wording differs from one run to the next, and the model doesn't write a memory for every sentence. Redis Cloud provides the model by default. To use your own provider's key, see [Configure AI models for Agent Memory](https://redis.io/docs/latest/operate/iris/agent-memory/model-configuration/).
 
-## How summarization keeps a long conversation short
+## How does summarization keep a long conversation short?
 
 A long conversation costs more on every turn, because your agent sends its history to the model again. Automatic summarization is a store setting that bounds the history. When a session reaches a number of messages that you set, Agent Memory replaces the older messages with a summary and keeps the most recent ones in full. Reading the session then returns the summary and the recent messages.
 
@@ -122,7 +122,7 @@ Agent Memory writes three kinds of summary, and each one serves a different need
 
 This tutorial shows the first and the third. A store writes recaps only when you turn them on, and [Store searchable session recaps](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps) shows how.
 
-## How exclusions keep sensitive data out of long-term memory
+## How do exclusions keep sensitive data out of long-term memory?
 
 A user can type a card number or a password into a chat. Sensitive-data exclusions are store settings that keep such text out of long-term memory, in three ways that you turn on separately:
 

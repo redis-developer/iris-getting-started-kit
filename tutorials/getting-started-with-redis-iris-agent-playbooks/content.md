@@ -8,7 +8,7 @@ The examples use sample ecommerce data: a small online clothing shop with a shop
 
 This tutorial uses the CLI and Python. The [Agent Playbooks documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/) shows the same calls with cURL, and describes the Model Context Protocol (MCP) endpoint that an agent can use in place of the SDK. Each section below links to the documentation page that goes deeper, and [Next steps](#next-steps) lists every page.
 
-## What Agent Playbooks is
+## What is Agent Playbooks?
 
 Agent Playbooks is a service that holds playbooks. A playbook is a registry of entries, and an entry is one of two kinds:
 
@@ -61,7 +61,7 @@ A semantic cache returns a stored answer when a new question means the same as a
 
 The difference is what is stored. A cache stores what a model generated once. An FAQ stores an answer that a person approved and published, with versions you can roll back. Your agent can send the answer as it is, or give it to the model as the approved text to answer from.
 
-## What the playbook does and what your agent does
+## What does the playbook do, and what does your agent do?
 
 The playbook stores, publishes, and finds entries. Your agent uses them. The playbook never calls a model or a tool:
 
@@ -76,7 +76,7 @@ The playbook stores, publishes, and finds entries. Your agent uses them. The pla
 
 A skill's steps run in your agent. The playbook returns the instructions, and your agent decides which tools it calls and what the user is allowed to do.
 
-## When to use an FAQ and when to use a skill
+## When should you use an FAQ instead of a skill?
 
 | The request                                                    | Use                                                                         | Example in the sample shop                                                |
 | -------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
@@ -111,7 +111,7 @@ The sample shop has six FAQs and one skill.
 
 [Agent Playbooks concepts](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/) defines each term in more detail.
 
-## How publishing and discovery work
+## How do publishing and discovery work?
 
 ```mermaid
 graph LR
@@ -142,7 +142,7 @@ This design has four consequences for how you build with it:
 - **A draft can't reach an agent.** Versions that aren't published and open proposals aren't searchable.
 - **Agents can suggest, and people decide.** An agent's key can file a proposal. Accepting a proposal creates a version that isn't published, and publishing stays a separate step.
 
-## Why versions and publishing matter
+## Why do versions and publishing matter?
 
 An approved answer changes over time: a policy is updated, a mistake is fixed, a procedure gains a step. A playbook keeps every change as a version, and a person chooses the one version that agents receive. Writing a change and serving a change are two separate steps, and that separation is what makes an approved answer safe to change:
 
@@ -171,7 +171,7 @@ A few rules are worth knowing before you build a publishing step:
 
 [Versions](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/#versions) and [Publication](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/concepts/#publication) in the product documentation describe the model.
 
-## Where new entries come from
+## Where do new entries come from?
 
 A playbook grows from three sources. All three end at the same step: a person publishes.
 

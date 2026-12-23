@@ -21,7 +21,7 @@ Then ask the agent for what you need:
 
 The agent asks one question at a time, shows each command before it runs, and answers from the tutorials in the kit. [Let a coding agent run the setup](#let-a-coding-agent-run-the-setup) describes each stage and which secrets you supply.
 
-## What Redis Iris is
+## What is Redis Iris?
 
 Agents in production often start without history, fill prompts with redundant context, and rebuild answers they have already produced. Redis Iris gives agents the right context at the right time: relevant memory, governed data access, and reusable answers and procedures.
 
@@ -45,7 +45,7 @@ An agent without a context layer gets its context the expensive way. It asks a m
 
 Intent Router, Agent Playbooks, Agent Memory, Context Gateway, and Lens are services you create in Redis Cloud. Agent Mesh is a library that runs in your app with your own Redis connections, so it has no service to create. It has its own [quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-mesh/quickstart/).
 
-### How one request uses the capabilities
+### How does one request use the capabilities?
 
 When a shopper sends a request to the shop's assistant, the request flows through Redis Iris like this:
 
@@ -72,7 +72,7 @@ The series uses the data of a small online clothing shop. A shopping assistant n
 
 The sample data is in the kit, the GitHub repository that comes with this series. You download it in [Download the sample kit](#download-the-sample-kit).
 
-### What the kit holds
+### What does the kit hold?
 
 The kit keeps the sample data in the `data` folder and the Python scripts in the `scripts` folder:
 
@@ -126,7 +126,7 @@ The other files create the services and call them:
 
 Run every command in this series from the kit's top folder, so the paths to the scripts and the data files resolve.
 
-### What the shop's records look like
+### What do the shop's records look like?
 
 `data/shop-data.json` holds the shop's records. The setup script writes each one to your database as a JSON document, at a key that starts with `shop:`:
 
@@ -165,7 +165,7 @@ An order looks like this:
 
 The customers and the products' brand names are invented. The examples follow the first customer, Maya Patel, whose ID is `cust-001`.
 
-### What the setup script does
+### What does the setup script do?
 
 `scripts/seed/setup.py` creates the four services and loads the sample data. After you finish [Install and set up](#install-and-set-up), one command runs the whole setup:
 
@@ -453,7 +453,7 @@ You can mix the two. The `services` step skips a service whose values are alread
 
 To read a step's full `iris` commands before anything is created, put `plan` in front of the step, such as `python scripts/seed/setup.py plan router`.
 
-### Which capabilities need a database
+### Which capabilities need a database?
 
 The setup script creates every service in the database that `SHOP_DATABASE_ID` names. In your own project, each capability takes its database in its own way:
 
@@ -461,7 +461,7 @@ The setup script creates every service in the database that `SHOP_DATABASE_ID` n
 - **Context Gateway** needs a database only for a Context Surface. Pass the ID of the database that holds your records with `--surface-database-id`. A Gateway that serves only MCP servers needs none.
 - **Lens** needs a Records database and a Content database, which you select in the console. You can select the same database for both.
 
-### How API keys work
+### How do API keys work?
 
 This series uses two kinds of key, and they do different jobs:
 

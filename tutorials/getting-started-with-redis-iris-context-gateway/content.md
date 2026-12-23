@@ -8,7 +8,7 @@ The examples use sample ecommerce data: a small online clothing shop with a shop
 
 The tutorial uses the CLI and Python. Context Gateway also has a TypeScript SDK, works with any MCP client, and can be managed in the Redis Cloud console. The [Context Gateway documentation](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/) covers each of them, and each section of this tutorial links to the page that goes deeper.
 
-## What Context Gateway is
+## What is Context Gateway?
 
 Context Gateway is an MCP gateway. A Gateway is one MCP endpoint for your agent, and each source of tools you connect to it is an Upstream. An Upstream is one of two kinds:
 
@@ -55,7 +55,7 @@ A shopping assistant has to answer "where is my order" from the shop's order and
 
 A Gateway answers each of these. Your agent holds one key, a Context Surface generates the tools for your Redis records from a data model, search mode gives the agent a tool's definition only when it asks for one, and an optional cache and stored results handle repeated and large results.
 
-## What the Gateway does and what your agent does
+## What does the Gateway do, and what does your agent do?
 
 The Gateway serves tools. It never calls a model, and it doesn't decide which tool fits a task:
 
@@ -92,7 +92,7 @@ A tool's annotations, such as read-only or destructive, describe the tool. They 
 
 [Context Gateway concepts](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/) describes each of these in more detail.
 
-## How a Context Surface turns records into tools
+## How does a Context Surface turn records into tools?
 
 A Context Surface doesn't copy or import anything. Your records stay in your database, at the keys where your app writes them, and the Surface reads them where they are. You describe them in a data model, and the Gateway generates the tools from it.
 
@@ -132,7 +132,7 @@ A few rules shape a data model and the records behind it:
 
 [Describe your records](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#describe-your-records) covers the data model and its limits, and [Choose a source database](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/manage-context-surfaces/#choose-a-source-database) covers these access boundaries.
 
-## How full mode and search mode differ
+## How do full mode and search mode differ?
 
 The tool exposure mode of a Gateway decides what your agent receives when it lists the tools:
 
@@ -147,7 +147,7 @@ A search takes a query of up to 200 characters. It returns the five best matches
 
 The kit creates the Gateway in search mode. In our test, the 30 tool definitions of the sample Surface came to about 50 KB of JSON, and the two search-mode tools came to about 1 KB. [Compare search mode with full mode](#compare-search-mode-with-full-mode) switches the Gateway so you can see both.
 
-## How caching and compression handle results
+## How do caching and compression handle results?
 
 A Gateway can do two more things with a tool's result. Both are off on the Gateway you create in this tutorial, because both need a second database:
 
@@ -1358,7 +1358,7 @@ The session lists the two search-mode tools. `search_tools` returns the definiti
 
 </details>
 
-### When a connection fails
+### What if a connection fails?
 
 The Gateway answers a request that it can't accept with an HTTP status, before any tool runs:
 

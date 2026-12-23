@@ -14,7 +14,7 @@ When the person's first message doesn't say what they want, such as a greeting o
 
 When the first message already asks to get started with the kit, to set it up, or to try Redis Iris, skip the question and start the guided setup. When the person asks for one specific thing, do that thing, then offer the guided setup.
 
-## How to hold the conversation
+## How should you hold the conversation?
 - **Ask one question at a time, and wait for the answer.** Don't send a list of questions.
 - **Offer choices.** Give two to four choices, and say which one you recommend. When your client has a tool that asks the person a question with choices, use it. Otherwise, write a short numbered list.
 - **Show the plan, and ask once.** Before you create something in the person's Redis Cloud account, show the commands of the steps you are about to run, and ask once whether to run them. After a yes, run those steps in order without asking again. Ask again only when a step fails, or before a new plan.

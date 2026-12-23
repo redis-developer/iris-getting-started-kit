@@ -8,7 +8,7 @@ The examples use sample ecommerce data: a small online clothing shop with a shop
 
 The tutorial uses the CLI and Python. Intent Router also has a TypeScript client and an HTTP API, and you can manage a Router in the Redis Cloud console. The [Intent Router documentation](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/) covers each of them, and each section of this tutorial links to the page that goes deeper.
 
-## What Intent Router is
+## What is Intent Router?
 
 Intent Router is a service that holds your intents. An intent is a named thing a user may want, such as `order_status`. Each intent has example phrasings and a target, which says where a matched request should go. Your app sends a request to the Router and gets back the intents that match, best first, each with its score and its target.
 
@@ -32,7 +32,7 @@ Shoppers ask one thing in many ways. "Where is my parcel", "has my order shipped
 
 Intent Router replaces both. You give each intent a few example phrasings, and the Router matches a request to the intent whose examples mean the same thing. A phrasing the Router hasn't seen still matches when its meaning is close to an example.
 
-## What the Router does and what your app does
+## What does the Router do, and what does your app do?
 
 The Router finds the intent. Your app acts on it. The Router never calls a tool, a model, or another service:
 
@@ -46,7 +46,7 @@ The Router finds the intent. Your app acts on it. The Router never calls a tool,
 
 A match names where a request should go. Your app still checks that the user is allowed to go there.
 
-## When to use Intent Router
+## When should you use Intent Router?
 
 A target is data that your app reads, so one Router can serve several kinds of routing decision. A Router's template is a label for three of them (`agent`, `guardrails`, and `model`):
 
@@ -76,7 +76,7 @@ The sample shop uses the first three. [Choose how to use it](https://redis.io/do
 
 [Intent Router concepts](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/concepts/) describes each of these in more detail.
 
-## How a match works
+## How does a match work?
 
 ```mermaid
 graph LR
@@ -701,7 +701,7 @@ The last call asks for 51 intents, which is over the limit, so the Router reject
 
 </details>
 
-### When a call fails
+### What if a call fails?
 
 | HTTP status | Problem type                       | What it means                                                                             | What to do                                                    |
 | ----------- | ---------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------- |

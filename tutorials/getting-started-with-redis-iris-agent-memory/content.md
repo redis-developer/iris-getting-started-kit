@@ -22,12 +22,12 @@ The agent asks one question at a time, and it shows each command before it runs.
 
 ## Overview
 
-Agent Memory is a memory service for AI agents. One Agent Memory service is a store, and a store holds two kinds of memory:
+Agent Memory is a memory service for AI agents. You create it as a store, and a store holds two kinds of memory:
 
-| Kind of memory                                | What it holds                                                                  | How your agent reads it                           | How long it lasts                                    |
-| --------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------- | ---------------------------------------------------- |
-| Session memory, also called short-term memory | The messages of one conversation, in order                                     | By the conversation's session ID                  | Until the store's short-term time to live (TTL) ends |
-| Long-term memory                              | Facts about a user, one per record, such as "User wears size 8 running shoes." | By meaning, with a search for one user's memories | Until the store's long-term TTL ends                 |
+| Kind of memory                                | What it holds                                                                                                                                                                       | How your agent reads it                           | How long it lasts                                    |
+| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------- |
+| Session memory, also called short-term memory | The messages of one conversation, in order                                                                                                                                          | By the conversation's session ID                  | Until the store's short-term time to live (TTL) ends |
+| Long-term memory                              | Facts, preferences, and events worth keeping after a conversation ends, one per record, such as "User wears size 8 running shoes." Each record belongs to an owner, such as a user. | By meaning, with a search of one owner's memories | Until the store's long-term TTL ends                 |
 
 Your agent writes each message of a conversation to session memory. Agent Memory reads those messages in the background and writes the facts worth keeping to long-term memory. Your agent can also write a fact to long-term memory directly.
 
@@ -85,21 +85,21 @@ The last row matters most. An agent key that can read a store can read every use
 
 ## Core concepts
 
-| Concept          | What it means                                                                                                                    |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Store            | One Agent Memory service: its sessions, its long-term memories, and its settings                                                 |
-| Session          | One conversation. Your app gives it a session ID, and uses a new ID for each new chat.                                           |
-| Event            | One message of a session, with its role, its text, the ID of the actor that sent it, and its time                                |
-| Owner            | The ID of the user that a session or a memory belongs to. A session's owner is the actor of its first event.                     |
-| Long-term memory | One fact as a record: its text, its type, its topics, and its owner                                                              |
-| Extraction       | The background job that writes long-term memories from a session's events                                                        |
-| Memory type      | The kind of a memory. `semantic` is a lasting fact or preference, and `episodic` is something that happened in one conversation. |
-| Topics           | Tags on a memory that a search can filter on                                                                                     |
-| Recall           | A search of one owner's long-term memories for the ones closest in meaning to a query                                            |
-| Session summary  | A short text that replaces the older messages of a long session, while the most recent messages stay in full                     |
-| Summary View     | A text that Agent Memory writes from a set of long-term memories you select, such as a profile of one user                       |
-| TTL              | How long a session or a memory is kept. A store has one TTL for sessions and one for long-term memories.                         |
-| Agent key        | The key your agent sends. It carries the `read` and `write` grants on one store.                                                 |
+| Concept          | What it means                                                                                                                                                             |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Store            | One Agent Memory service: its sessions, its long-term memories, and its settings                                                                                          |
+| Session          | One conversation. Your app gives it a session ID, and uses a new ID for each new chat.                                                                                    |
+| Event            | One message of a session, with its role, its text, the ID of the actor that sent it, and its time                                                                         |
+| Owner            | The ID of the user, or other entity, that a session or a memory belongs to. In this tutorial, each owner is a shopper. A session's owner is the actor of its first event. |
+| Long-term memory | One fact as a record: its text, its type, its topics, and its owner                                                                                                       |
+| Extraction       | The background job that writes long-term memories from a session's events                                                                                                 |
+| Memory type      | The kind of a memory. `semantic` is a lasting fact or preference, and `episodic` is something that happened in one conversation.                                          |
+| Topics           | Tags on a memory that a search can filter on                                                                                                                              |
+| Recall           | A search of one owner's long-term memories for the ones closest in meaning to a query                                                                                     |
+| Session summary  | A short text that replaces the older messages of a long session, while the most recent messages stay in full                                                              |
+| Summary View     | A text that Agent Memory writes from a set of long-term memories you select, such as a profile of one user                                                                |
+| TTL              | How long a session or a memory is kept. A store has one TTL for sessions and one for long-term memories.                                                                  |
+| Agent key        | The key your agent sends. It carries the `read` and `write` grants on one store.                                                                                          |
 
 Your app supplies some of these IDs, and the store supplies others. [Identify users and conversations](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#identify-users-and-conversations) lists each ID with who sets it.
 

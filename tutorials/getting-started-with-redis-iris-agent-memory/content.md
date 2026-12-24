@@ -4,7 +4,7 @@
 
 > **Sample kit:** This tutorial uses a GitHub repository, the [Redis Iris getting-started kit](https://github.com/redis-developer/iris-getting-started-kit). The kit holds the script that creates the store, the sample conversation, and instructions for coding agents.
 
-An agent that forgets its users makes them repeat themselves. A shopper states her shoe size in one chat and is asked for it again in the next. [Agent Memory](https://redis.io/agent-memory/) gives your agent two kinds of memory to prevent that: the conversation in progress, and what earlier conversations taught it about the user.
+An agent that forgets its users makes them repeat themselves. A shopper states her shoe size in one chat and is asked for it again in the next. [Agent Memory](https://redis.io/agent-memory/) gives your agent two kinds of memory to prevent that: the conversation in progress (session memory), and what earlier conversations taught it about the user (long-term memory).
 
 The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the store that lets the assistant remember what a shopper told it. Agent Memory is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and it works on its own.
 

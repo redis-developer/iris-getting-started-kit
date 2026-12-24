@@ -6,13 +6,13 @@ After a full setup, the person has a `.env` file that holds the values of four R
 
 ## First question
 
-When the person's first message doesn't say what they want, such as a greeting or "get started", ask what they want before you do anything else. Offer these choices, and recommend the first one:
+When the person's first message doesn't choose one of the three choices below, ask what they want before you do anything else. A greeting and "Get started with Redis Iris" are such messages. Offer these choices, and recommend the first one:
 
 1. **See Redis Iris work on a sample shop.** Run the [guided setup](#guided-setup). The first service answers a question in about five minutes.
 2. **Add Redis Iris to my own app.** The Redis agent skills fit this job better than the kit does. Tell the person to open their own project in their coding agent and run `npx skills add redis/agent-skills` there, and end the setup.
 3. **Read about it first.** Point the person to [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and offer the guided setup when they're ready.
 
-When the first message already asks to get started with the kit, to set it up, or to try Redis Iris, skip the question and start the guided setup. When the person asks for one specific thing, do that thing, then offer the guided setup.
+When the first message already makes the choice, skip the question. For example, "set up the sample shop" starts the guided setup. When the person asks for one specific thing, do that thing, then offer the guided setup.
 
 ## Conversation style
 
@@ -51,7 +51,7 @@ The person can stop after the first result. You need only the Redis Cloud keys a
 
 ### Welcome
 
-Open with a short message. Say that the kit creates a sample online clothing shop and four Redis Iris services over it, and that the person needs a Redis Cloud account. Say that the first service answers a question in about five minutes, and that the kit adds the other three in about six more minutes, and about half of that time goes to waiting for the Intent Router to be ready. Then prepare the folder without asking, because that step changes only this folder.
+Open with a short message. Say that the kit creates a sample online clothing shop and four Redis Iris services over it, and that the person needs a Redis Cloud account. Say that the first service answers a question in about five minutes, and that the kit adds the other three in about four more minutes, and most of that time goes to waiting for the Intent Router to be ready. Then prepare the folder without asking, because that step changes only this folder.
 
 ### Prepare the folder
 
@@ -175,11 +175,17 @@ set -a; source .env; set +a
 iris agent-playbooks discover "how long until I get my money back"
 ```
 
-A working playbook returns the FAQ `refund-timing`, with its score. Show the person the answer, and say in one line what happened: the agent asked in its own words, and Redis Iris returned the answer the shop approved.
+A working playbook returns the FAQ `refund-timing`, with its score. The table shows the FAQ's question, so read the answer that the FAQ holds:
+
+```bash
+iris agent-playbooks faqs show refund-timing
+```
+
+Show the person the match and the answer, and say in one line what happened: the agent asked in its own words, and Redis Iris returned the answer the shop approved.
 
 Then ask what the person wants next, and recommend the first choice:
 
-1. **Add the other three services.** The agent will also match what a shopper wants, look up their orders, and remember them between conversations. The kit adds the three services in about six minutes.
+1. **Add the other three services.** The agent will also match what a shopper wants, look up their orders, and remember them between conversations. The kit adds the three services in about four minutes.
 2. **Use Agent Playbooks in my own app.** Show the section of the Agent Playbooks tutorial on using the playbook in an app, and name the `.env` values the app reads.
 3. **Stop here.** Tell the person how to [clean up](#clean-up) when they're done.
 
@@ -281,7 +287,7 @@ Ask what the person wants to see next. After each answer, ask again, until the p
 
 | Choice                                | What you do                                                                                              |
 | ------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Explain a capability                  | Ask which one. Explain it from its tutorial, as the next section describes.                              |
+| Explain a capability                  | Ask which one. Explain it from its summary, as the next section describes.                               |
 | Show an example                       | Ask which capability, and whether the person wants the CLI or Python. Run the example from its tutorial. |
 | Send a request through every service  | Ask for a shopper's question, or propose one, and run `python scripts/ask.py "<question>"`               |
 | Use a service in the person's own app | Show the tutorial's section on using the capability in an app, and name the `.env` values the app reads  |

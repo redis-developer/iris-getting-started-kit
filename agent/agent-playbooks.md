@@ -6,7 +6,7 @@
 
 **Command to try.** `iris agent-playbooks discover "how long until I get my money back"`
 
-**How to read the output.** Iris lists the published entries that match, best first, each with its score and its version. When the list is empty, your agent hands the request to the model.
+**How to read the output.** Iris lists the published entries that match, best first, each with its score and its version. The list shows an FAQ's question, and `iris agent-playbooks faqs show refund-timing` prints its answer. When the list is empty, your agent hands the request to the model.
 
 **Values an app reads.** `IRIS_AGENT_PLAYBOOKS_URL`, `IRIS_AGENT_PLAYBOOKS_PLAYBOOK_ID` and `IRIS_AGENT_PLAYBOOKS_API_KEY`. Give your agent only the agent key. The content key can publish entries, so it stays with the people who approve answers.
 

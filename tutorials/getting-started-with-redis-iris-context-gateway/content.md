@@ -18,7 +18,7 @@ Context Gateway is an MCP gateway. A Gateway is one MCP endpoint for your agent,
 | Context Surface | Read-only tools that the Gateway generates from records in a Redis database | The database and a data model that describes them |
 
 Your agent sends one agent key to the Gateway. The Gateway checks the key, finds the tool, and calls the Upstream that owns it with that Upstream's own credential.
-The Gateway keeps your agent's key, and each Upstream receives only its own credential. An MCP server that you connect has to support the Streamable HTTP transport, and the Gateway has to be able to reach it.
+Your agent's key goes no further than the Gateway, and each Upstream sees only the credential you set up for it. An MCP server that you connect has to support the Streamable HTTP transport, and the Gateway has to be able to reach it.
 
 ```mermaid
 graph LR
@@ -904,6 +904,8 @@ One product matches. `match_mode` decides how the words combine:
 | `all`        | Every word                        |
 | `phrase`     | The words together, in order      |
 
+A call that leaves `match_mode` out matches any of the words, and the result's `effective_match_mode` names the mode the tool used.
+
 The tool matches words rather than meaning, so a search for "running shoes" misses a product described as "trainers for jogging".
 
 </details>
@@ -1400,7 +1402,7 @@ You need your Redis Cloud keys to delete the Gateway. Delete the Context Surface
 )
 ```
 
-When you delete the Surface, Iris drops the search indexes that the Surface created in your database and keeps your records. When you delete the Gateway, its key stays. List the Gateway's keys with `iris identity keys list --resource-id <gateway-id>`, and delete them with `iris identity keys revoke <key-id>`. A revoked key can keep working for up to five minutes. Then remove the `IRIS_CONTEXT_GATEWAY_*` lines from `.env`.
+When you delete the Surface, Iris drops the search indexes that the Surface created in your database and keeps your records. When you delete the Gateway, its key stays. List the Gateway's keys with `iris identity keys list --resource-id <gateway-id>`, and delete them with `iris identity keys revoke <key-id>`. A revoked key can keep working for a few minutes. Then remove the `IRIS_CONTEXT_GATEWAY_*` lines from `.env`.
 
 To see what a delete would do before you run it, add `--dry-run` to the `service delete` command. The dry run warns you when the Gateway still has an Upstream.
 

@@ -686,7 +686,7 @@ print(route("has my order shipped yet"))
 print(route("how long do refunds take"))
 print(route("tell me a joke"))
 print(route("what's the weather in Paris"))
-print(route("where is my parcel", limit=51))
+print(route(""))
 ```
 
 ```text
@@ -697,7 +697,7 @@ no intent: hand the request to the model
 failed call: HTTP 400
 ```
 
-The last call asks for 51 intents, more than one match can return, so the Router rejects it. The SDK raises an `IntentRouterError` for a call that the Router rejects. The error's `status_code` is the HTTP status, and its `data.type` names the problem, such as `/errors/invalid-data`. [Act on the result](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/match/#act-on-the-result) shows the same handler in TypeScript and with the CLI.
+The last call sends an empty request, so the Router rejects it. The SDK raises an `IntentRouterError` for a call that the Router rejects. The error's `status_code` is the HTTP status, and its `data.type` names the problem, such as `/errors/invalid-data`. [Act on the result](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/match/#act-on-the-result) shows the same handler in TypeScript and with the CLI.
 
 </details>
 
@@ -747,7 +747,7 @@ To delete the Router itself, use the two Redis Cloud keys in `.env.cloud`. A del
 (set -a; source .env.cloud; source .env; set +a; iris intent-router service delete "$IRIS_INTENT_ROUTER_ID")
 ```
 
-The Router finishes deleting after about two minutes, and its name stays taken until then. Deleting a Router keeps its key. List the Router's keys with `iris identity keys list --resource-id <router-id>`, and delete them with `iris identity keys revoke <key-id>`. Then remove the `IRIS_INTENT_ROUTER_*` lines from `.env`.
+The Router takes a short while to finish deleting, and its name stays taken until it's gone. Deleting a Router keeps its key. List the Router's keys with `iris identity keys list --resource-id <router-id>`, and delete them with `iris identity keys revoke <key-id>`. Then remove the `IRIS_INTENT_ROUTER_*` lines from `.env`.
 
 A revoked key can keep working for up to five minutes. To stop a Router and keep its intents, suspend it, as [Check the Router](#check-the-router) shows. In the Redis Cloud console, a Router's **Configuration** tab has the same delete under **Danger zone**. [Delete a Router](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-routers/#delete-a-router) describes what a delete removes.
 

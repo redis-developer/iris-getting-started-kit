@@ -122,12 +122,6 @@ A language model writes the memories, so the memories you see can be worded diff
 
 ## Summarization
 
-A long conversation costs more on every turn, because your agent sends its history to the model again. Automatic summarization is a store setting that bounds the history. When a session reaches a number of messages that you set, Agent Memory replaces the older messages with a summary and keeps the most recent ones in full. Reading the session then returns the summary and the recent messages.
-
-A summary serves the conversation it belongs to, and Agent Memory still writes long-term memories from the conversation's messages. The two work together: the summary keeps the current chat short, and the memories carry its facts into later chats.
-
-You turn summarization on when you create a store, with `--summarize`. `--summarize-after` sets the number of messages a session can hold, and `--keep-recent` sets the number that stay in full. The kit's store uses 6 and 2, which are low on purpose, so that a short sample conversation shows a summary. [Read a conversation summary](#read-a-conversation-summary) shows the result, and [Configure automatic summarization](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#configure-automatic-summarization) has the details.
-
 Agent Memory writes three kinds of summary, and each one serves a different need:
 
 | Summary                  | What it sums up                             | Where your agent reads it                                      | Use it to                                                    |
@@ -136,7 +130,27 @@ Agent Memory writes three kinds of summary, and each one serves a different need
 | Searchable session recap | One whole conversation                      | In long-term memory, as a memory of the type `session_summary` | Recall an earlier conversation in a later one                |
 | Summary View             | A set of long-term memories that you select | In the view's result                                           | Add a standing text, such as a user's profile, to the prompt |
 
-This tutorial shows the first and the third. Agent Memory writes recaps only when you turn them on, and [Store searchable session recaps](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps) shows how.
+This tutorial has hands-on steps for session summaries and Summary Views, and it describes recaps.
+
+### Session summaries
+
+A long conversation costs more on every turn, because your agent sends its history to the model again. Automatic summarization is a store setting that bounds the history. When a session reaches a number of messages that you set, Agent Memory replaces the older messages with a summary and keeps the most recent ones in full. Reading the session then returns the summary and the recent messages.
+
+A session summary serves the conversation it belongs to, and Agent Memory still writes long-term memories from the conversation's messages. The two work together: the summary keeps the current chat short, and the memories carry its facts into later chats.
+
+You turn summarization on when you create a store, with `--summarize`. `--summarize-after` sets the number of messages a session can hold, and `--keep-recent` sets the number that stay in full. The kit's store summarizes a session when it reaches 6 messages, and keeps the 2 most recent in full. Both numbers are low on purpose, so that a short sample conversation shows a summary. [Read a conversation summary](#read-a-conversation-summary) shows the result, and [Configure automatic summarization](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#configure-automatic-summarization) has the details.
+
+### Searchable session recaps
+
+A session summary stays inside its conversation, so a later conversation can't search for it. A searchable session recap fills that gap. It is a short account of one whole conversation, which Agent Memory saves as a long-term memory of the type `session_summary`. Your agent finds a recap with a search of long-term memory, in the same way as any other memory.
+
+A new store writes no recaps. You turn them on with a store setting, and [Store searchable session recaps](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps) in the product documentation shows the setting and the search.
+
+### Summary Views
+
+A recall returns the few memories closest to one question. A Summary View serves a different need: one summary of a set of long-term memories that you select, such as a profile of a shopper built from all of her memories. Your agent adds that one text to the prompt, instead of adding every matching memory to each request.
+
+You define a view once, with a filter that selects its memories and instructions for the summary. Agent Memory writes the result, and can refresh it as the memories change. A view's result isn't a long-term memory, so a recall never returns it, and the memories it came from stay as they are. [Summarize a shopper's memories](#summarize-a-shoppers-memories) creates a view, and [Summary Views](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/) has the details.
 
 ## Exclusions
 

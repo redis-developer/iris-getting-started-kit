@@ -114,7 +114,7 @@ Your agent never asks Agent Memory to extract memories. Your agent saves the mes
 3. A language model writes each fact worth keeping as a separate memory, a sentence or two long, and gives it a type. Agent Memory compares the new facts with the memories the store already holds, to avoid saving the same fact twice. When a later conversation changes a fact, such as a shopper's shoe size, Agent Memory updates the memory it already holds instead of adding a second one.
 4. Agent Memory stores each memory with the session's owner, the session's ID, and a link to the events it came from, and indexes its text for search by meaning.
 
-[Background summarization and extraction](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/#background-summarization-and-extraction) shows the two background jobs in one diagram. You choose the interval with `--extraction-cadence` when you create a store. The kit's store extracts memories about once a minute. Until Agent Memory runs the next extraction, a new fact is only in the session. Your agent still has it for the rest of that conversation, because it reads the session on every turn.
+[Background summarization and extraction](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/#background-summarization-and-extraction) shows the two background jobs in one diagram. You choose the interval with `--extraction-cadence` when you create a store, and the kit sets it to 60 seconds. Until Agent Memory runs the next extraction, a new fact is only in the session. Your agent still has it for the rest of that conversation, because it reads the session on every turn.
 
 You control what extraction writes with two store settings. A custom memory type has fields of your own and an extraction prompt that tells the model what to look for, such as a shopper's size for each kind of clothing. Exclusions keep text such as a card number out of long-term memory. [Custom memory types](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#custom-memory-types) and [Exclusions](#exclusions) describe them.
 
@@ -219,6 +219,7 @@ iris agent-memory service create \
     --name shop-agent-memory \
     --database-id <database-id> \
     --summarize --summarize-after 6 --keep-recent 2 \
+    --extraction-cadence 60s \
     --write-env .env
 ```
 
@@ -236,6 +237,7 @@ If `.env` already holds a store's values, the script says so and creates nothing
 | `--name`                                            | The store's name                                                                                                                       |
 | `--database-id`                                     | The database that holds the store's sessions and memories                                                                              |
 | `--summarize`, `--summarize-after`, `--keep-recent` | Turns on automatic summarization: a session that reaches 6 messages keeps its 2 most recent in full and a summary of the rest          |
+| `--extraction-cadence`                              | How often extraction runs: every 60 seconds, so the memories of a conversation appear soon after you save it                           |
 | `--write-env`                                       | Creates the agent's key, and writes `IRIS_AGENT_MEMORY_URL`, `IRIS_AGENT_MEMORY_STORE_ID`, and `IRIS_AGENT_MEMORY_API_KEY` to the file |
 
 The command leaves the store's other settings at their defaults. Each setting has an option of its own:
@@ -244,7 +246,6 @@ The command leaves the store's other settings at their defaults. Each setting ha
 | ------------------------------------ | --------------------------------------------------------------------------------- |
 | `--short-term-ttl`                   | How long a session is kept                                                        |
 | `--long-term-ttl`                    | How long a long-term memory is kept                                               |
-| `--extraction-cadence`               | How often extraction runs                                                         |
 | `--summarize-after`, `--keep-recent` | The two message counts of automatic summarization, when `--summarize` turns it on |
 | `--exclusions-prompt`                | What extraction must keep out of long-term memory                                 |
 

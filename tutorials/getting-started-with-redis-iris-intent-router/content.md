@@ -1,6 +1,6 @@
 # Getting Started with Redis Iris Intent Router
 
-> **TL;DR:** Intent Router is the Redis Iris capability that tells your app what a request is asking for. You define intents with a few example phrasings each, and the Router matches a request to an intent by meaning and returns the intent's target. This tutorial explains how a match works, then creates a Router for a sample shop, loads its intents, and matches real requests. It also checks the Router, compares every intent's score, tunes a minimum score, and sends each match to its target. Every step is shown with the `iris` command-line interface (CLI) and with Python.
+> **TL;DR:** Intent Router is the Redis Iris capability that tells your app what a request is asking for. You define intents with a few example phrasings each, and the Router matches a request to an intent by meaning and returns the intent's target. This tutorial explains how a match works, then shows you how to create a Router for a sample shop, load its intents, and match real requests. The tutorial also shows you how to check the Router, compare every intent's score, tune a minimum score, and send each match to its target. Every step is shown with the `iris` command-line interface (CLI) and with Python.
 
 An agent has to decide where each request goes before it can answer. [Intent Router](https://redis.io/intent-router/) makes that decision from the meaning of the request, with one embedding call and one vector search. No large language model (LLM) reads the request.
 
@@ -8,7 +8,7 @@ The examples use sample ecommerce data: a small online clothing shop with a shop
 
 The tutorial uses the CLI and Python. Intent Router also has a TypeScript client and an HTTP API, and you can manage a Router in the Redis Cloud console. The [Intent Router documentation](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/) covers each of them, and each section of this tutorial links to the page that goes deeper.
 
-## What Intent Router is
+## Overview
 
 Intent Router is a service that holds your intents. An intent is a named thing a user may want, such as `order_status`. Each intent has example phrasings and a target, which says where a matched request should go. Your app sends a request to the Router and gets back the intents that match, best first, each with its score and its target.
 
@@ -21,7 +21,7 @@ graph LR
 
 [Choose a client](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/developer-guide/#choose-a-client) compares the Python package, the TypeScript client, the CLI, and the HTTP API.
 
-## The problem Intent Router solves
+## Why use Intent Router
 
 Shoppers ask one thing in many ways. "Where is my parcel", "has my order shipped yet", and "track my package" all ask for the status of an order, and your agent has to send all three to the same place. Agents usually make that decision in one of two ways:
 
@@ -32,7 +32,7 @@ Shoppers ask one thing in many ways. "Where is my parcel", "has my order shipped
 
 Intent Router replaces both. You give each intent a few example phrasings, and the Router matches a request to the intent whose examples mean the same thing. A phrasing the Router hasn't seen still matches when its meaning is close to an example.
 
-## What the Router does and what your app does
+## Router and app roles
 
 The Router finds the intent. Your app acts on it. The Router never calls a tool, a model, or another service:
 
@@ -44,9 +44,9 @@ The Router finds the intent. Your app acts on it. The Router never calls a tool,
 | No match      | Returns an empty list                                                       | Hands the request to the model, or asks the user what they need      |
 | Close matches | Returns each matching intent with its score, best first                     | Takes the best one, or asks the user which one they mean             |
 
-A match names where a request should go. Your app still checks that the user is allowed to go there.
+Intent Router names where a request should go. Your app still checks that the user is allowed to go there.
 
-## When to use Intent Router
+## Use cases
 
 A target is data that your app reads, so one Router can serve several kinds of routing decision. A Router's template is a label for three of them (`agent`, `guardrails`, and `model`):
 
@@ -67,7 +67,7 @@ The sample shop uses the first three. [Choose how to use it](https://redis.io/do
 | Router        | One set of intents, with one embedding model and one minimum score                                                                           | `shop-router`                                                                            |
 | Intent        | A named thing a user may want                                                                                                                | `search_products`, `order_status`, `returns_policy`, `off_topic`                         |
 | Example       | One phrasing of an intent                                                                                                                    | `where is my order`                                                                      |
-| Target        | Where a matched request should go: a type, a reference, and optional arguments. The Router returns it and never runs it.                     | `tool: order_status`                                                                     |
+| Target        | Where a matched request should go: a type, a reference, and optional arguments. The Router returns it, and your app runs it.                  | `tool: order_status`                                                                     |
 | Minimum score | The lowest score that counts as a match. You set it on the Router, on one intent, or on one request.                                         | The Router's is 0.70. `off_topic` sets a stricter 0.72.                                  |
 | Description   | A sentence that says when the intent should win. People read it, and a match returns it.                                                     | "The shopper asks where an order or parcel is, when it arrives, or what happened to it." |
 | Metadata      | Labels on an intent, such as an owner or tags                                                                                                | None                                                                                     |
@@ -76,7 +76,7 @@ The sample shop uses the first three. [Choose how to use it](https://redis.io/do
 
 [Intent Router concepts](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/concepts/) describes each of these in more detail.
 
-## How a match works
+## Matching
 
 ```mermaid
 graph LR
@@ -89,21 +89,21 @@ graph LR
 ```
 
 1. The Router turns the request into a vector with its embedding model.
-2. A vector search finds the example phrasings closest in meaning, across all intents.
+2. The Router runs a vector search to find the example phrasings closest in meaning, across all intents.
 3. Each intent takes the score of its closest example, from 0 to 1.
 4. The Router drops every intent under the minimum score in force: the request's, or else the intent's, or else the Router's.
 5. The Router returns the remaining intents, best first, each with its score, its target, and the example that was closest.
 
 No large language model (LLM) reads the request. The only model involved is the embedding model, so a match costs one embedding call and one vector search.
 
-This design has four consequences for how you build with it:
+The Router's design has four consequences for how you build with it:
 
-- **Examples decide every match.** An intent's name and description don't count, and an intent with no examples never matches.
+- **Examples decide every match.** The Router scores only an intent's examples, so its name and description don't count, and an intent matches only once it has examples.
 - **Examples are how you tune.** When a request you expect to match returns nothing, add it as an example. One close example is enough for a high score.
-- **Your app acts on the match.** The Router returns the target and stops there. It doesn't call a tool, a model, or another Iris service.
+- **Your app acts on the match.** The Router returns the target and stops there, and your app makes every call to a tool, a model, or another Iris service.
 - **A guardrail is an intent.** `off_topic` is an ordinary intent whose target your app treats as "answer with a polite redirect".
 
-Three numbers shape a match. The Router reads the 50 examples closest to the request, unless a self-managed deployment sets another number. It returns up to five intents unless your app asks for more, and it rejects a request for more than 50. A score is 1 minus the cosine distance between the request and an example, so it runs from 0 to 1, and a higher score is a closer match.
+The Router reads the examples closest to the request and returns the best few intents. To change how many intents a match returns, set `--limit` in the CLI or `limit` in Python. A score is 1 minus the cosine distance between the request and an example, so it runs from 0 to 1, and a higher score is a closer match.
 
 An intent whose minimum score is 0 uses the Router's minimum score. Only a request can lower the minimum score to 0, which returns the closest intents whatever their scores. [Matching](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/concepts/#matching) describes the scoring in full.
 
@@ -166,8 +166,8 @@ iris intent-router service create \
 | `--template`                            | A label that says what the Router is for: `custom`, `model`, `guardrails`, or `agent`. Every template matches the same way.          |
 | `--min-score`                           | The Router's minimum score                                                                                                           |
 | `--url`                                 | The Router's endpoint, which the CLI writes to `.env`                                                                                |
-| `--wait`, `--wait-timeout`              | Returns only when the Router is ready to take intents, and gives up after this many seconds. The default is 120.                     |
-| `--reuse`                               | Uses the Router that already has this name instead of failing. The command can also run again after a wait that timed out.           |
+| `--wait`, `--wait-timeout`              | Returns only when the Router is ready to take intents, and gives up after this many seconds.                                          |
+| `--reuse`                               | Uses the Router that already has this name instead of failing. With it, you can also run the command again after a wait that timed out. |
 | `--write-env`                           | Creates the Router's key, and writes `IRIS_INTENT_ROUTER_URL`, `IRIS_INTENT_ROUTER_ID`, and `IRIS_INTENT_ROUTER_API_KEY` to the file |
 
 You can't change the database or the embedding model after you create the Router. A new Router can take a few minutes to become ready, so the script waits for it.
@@ -183,7 +183,7 @@ PROVIDER  MODEL                   PURPOSE    DIMENSIONS
 openai    text-embedding-3-small  EMBEDDING  1536
 ```
 
-The Router's key can do everything on this one Router, because `--role` defaults to `full`. The kit's script needs to define intents, which takes `write`. For an app that only matches requests, create the key with `--role read`.
+The key that the script creates has the `full` role, so it can do everything on this one Router. The kit's script needs to define intents, which takes `write`. For an app that only matches requests, create the key with `--role read`.
 
 A key's role decides what the key can do on its Router:
 
@@ -193,11 +193,11 @@ A key's role decides what the key can do on its Router:
 | `write` | Everything `read` can do. It can also create, change, and delete intents and examples, and clear the Router. |
 | `full`  | Everything `write` can do. The documentation lists no operation that needs more than `write`.                |
 
-We tested the first two roles on a test Router. With a `read` key, a match works, and adding an example fails with HTTP 403. With a `write` key, clearing the Router works.
+A `read` key can match a request, and an attempt to add an example with it fails with HTTP 403. A `write` key can clear the Router.
 
-To give an app its own key, run `iris intent-router service key <router-id> --role read --name <key-name> --write <file>` with your Redis Cloud keys loaded. The command saves the new key as `IRIS_INTENT_ROUTER_API_KEY` in the file you name, so name a file other than `.env`. A key expires after 90 days unless you set `--expires`. [Issue agent keys](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-routers/#issue-agent-keys) describes the roles.
+To give an app its own key, run `iris intent-router service key <router-id> --role read --name <key-name> --write <file>` with your Redis Cloud keys loaded. The command saves the new key as `IRIS_INTENT_ROUTER_API_KEY` in the file you name, so name a file other than `.env`. Every key expires, and `--expires` sets when. [Issue agent keys](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-routers/#issue-agent-keys) describes the roles.
 
-To create a Router in a browser, follow [Create an Intent Router](https://redis.io/docs/latest/operate/iris/intent-router/create-router/) for the Redis Cloud console. In the console, every template except **Custom** adds starter intents to a new Router. A Router that you create with the CLI starts with no intents: we created one with `--template agent`, and its list of intents was empty. The console doesn't set an intent's target or an intent's own minimum score, so set those with the CLI or the SDK. To run Intent Router on your own Kubernetes cluster, see the [self-managed guide](https://redis.io/docs/latest/operate/iris/intent-router/self-managed/). [Manage Routers](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-routers/) covers every setting of a Router.
+To create a Router in a browser, follow [Create an Intent Router](https://redis.io/docs/latest/operate/iris/intent-router/create-router/) for the Redis Cloud console. In the console, every template except **Custom** adds starter intents to a new Router. A Router that you create with the CLI starts with an empty list of intents, even with `--template agent`. The console doesn't set an intent's target or an intent's own minimum score, so set those with the CLI or the SDK. To run Intent Router on your own Kubernetes cluster, see the [self-managed guide](https://redis.io/docs/latest/operate/iris/intent-router/self-managed/). [Manage Routers](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-routers/) covers every setting of a Router.
 
 ### Check the Router
 
@@ -248,7 +248,7 @@ To change a Router after you create it, run `iris intent-router service update` 
 | `iris intent-router service update "$IRIS_INTENT_ROUTER_ID" --state suspended` | Stops the Router from serving, and keeps its intents |
 | `iris intent-router service update "$IRIS_INTENT_ROUTER_ID" --state ready`     | Lets a suspended Router serve again                  |
 
-A change to a Router doesn't reach matching at once. In our tests, each change took between one and three minutes to reach matching, and until then the Router answered with its old setting. A change to an intent or to an example is different: the next match uses it. [Update a Router](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-routers/#update-a-router) and [Suspend and resume a Router](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-routers/#suspend-and-resume-a-router) describe these commands, and [View and manage an Intent Router](https://redis.io/docs/latest/operate/iris/intent-router/manage-router/) shows the same settings in the Redis Cloud console.
+The Router takes a few minutes to apply a change to its own settings, and until then it answers with the old setting. A change to an intent or to an example applies at once: the next match uses it. [Update a Router](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-routers/#update-a-router) and [Suspend and resume a Router](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-routers/#suspend-and-resume-a-router) describe these commands, and [View and manage an Intent Router](https://redis.io/docs/latest/operate/iris/intent-router/manage-router/) shows the same settings in the Redis Cloud console.
 
 ## Load the sample data
 
@@ -303,9 +303,9 @@ returns_policy   16        tool:shop_policy      -
 off_topic        8         handler:off_topic     0.72
 ```
 
-The kit's script defines the intents with `iris intent-router intents add --file data/iris/intents.json`, which stores each intent's target, so your app can read where to send the request. To add an intent of your own, add it to that file and run the step again.
+The kit's script defines the intents with `iris intent-router intents add --file data/iris/intents.json`, which stores each intent's target, so your app can read where to send the request. To add an intent of your own, add it to that file and run the step again. An intent's name uses letters, digits, `.`, `_`, and `-`, and starts with a letter or a digit.
 
-`intents add` replaces an intent that has the same name, and it clears the fields you leave out. The Router checks every intent in the file before it writes one, so one invalid intent stops the whole file. While it replaces an intent, the Router writes the new examples before it removes the old ones, so a match at that moment never finds the intent empty. [Add several intents](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#add-several-intents) describes the file, which can hold up to 100 intents.
+`intents add` replaces an intent that has the same name, and it clears the fields you leave out. The Router checks every intent in the file before it writes one, so one invalid intent stops the whole file. While it replaces an intent, the Router writes the new examples before it removes the old ones, so a match at that moment never finds the intent empty. [Add several intents](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#add-several-intents) describes the file.
 
 </details>
 
@@ -344,11 +344,11 @@ returns_policy 16 tool shop_policy None
 off_topic 8 handler off_topic 0.72
 ```
 
-`define` replaces the whole intent, as `intents add` does. To add several intents in one request, pass a list of dictionaries to `define_many`. Each dictionary takes the keys `name`, `description`, `target`, `examples`, `min_score`, and `metadata`, so rename the file's `minScore` first. [Create or replace an intent](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#create-or-replace-an-intent) lists every field of an intent.
+`define` replaces the whole intent, as `intents add` does. To add several intents in one request, pass a list of dictionaries to `define_many`. Each dictionary takes the keys `name`, `description`, `target`, `examples`, `min_score`, and `metadata`, so rename the file's `minScore` key first. [Create or replace an intent](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#create-or-replace-an-intent) lists every field of an intent.
 
 </details>
 
-### Inspect an intent and its examples
+### Inspect an intent
 
 <details open>
 <summary>CLI</summary>
@@ -373,7 +373,7 @@ exm_a425b529bc48464d9d1d02cfe62ca2eb  has my parcel shipped yet
 more: --cursor bzoz
 ```
 
-A `-` under the minimum score means that the intent uses the Router's. The revision changes each time you write the intent, so yours differs. The last line says that more examples follow, and `--all` lists every one. An example's ID comes from its text, so adding the same phrasing twice keeps one example.
+A `-` under the minimum score means that the intent uses the Router's. The revision changes each time you write the intent, so your revision differs. The last line says that more examples follow, and `--all` lists every one. An example's ID comes from its text, so adding the same phrasing twice keeps one example.
 
 </details>
 
@@ -468,7 +468,7 @@ None
 
 ### Compare more requests
 
-With the shop's intents, we got these results:
+With the shop's intents, the Router returns these results:
 
 | Request                                | Result                                     | Closest example                                |
 | -------------------------------------- | ------------------------------------------ | ---------------------------------------------- |
@@ -480,11 +480,11 @@ With the shop's intents, we got these results:
 | what's the weather in Paris            | No match                                   | None                                           |
 | can I send these back                  | No match. The closest example scored 0.68. | can I return them if they don't fit            |
 
-Only `tell me a joke` is one of the examples. The Router matches by meaning, so a request doesn't have to repeat an example word for word. Scores depend on the embedding model, so your numbers can differ.
+Only `tell me a joke` is one of the examples. The Router matches by meaning, so a request can use different words from every example. Scores depend on the embedding model, so your numbers can differ.
 
 When nothing matches, the Router returns an empty list, and your app decides what happens next. A common choice is to hand the request to the model.
 
-### See every intent's score
+### View all intent scores
 
 <details open>
 <summary>CLI</summary>
@@ -533,7 +533,7 @@ for match in router.match("where is my parcel", min_score=0, limit=3):
 
 </details>
 
-### Add an example for a request that didn't match
+### Add an example
 
 <details open>
 <summary>CLI</summary>
@@ -576,9 +576,9 @@ returns_policy 0.73 can I send these back
 
 </details>
 
-The next match uses a new example, so you don't retrain or redeploy anything. To remove an example, delete it by its ID with `iris intent-router examples delete returns_policy <example-id>`, or with `router.remove_example("returns_policy", "<example-id>")` in Python. [Manage examples](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#manage-examples) covers both.
+The next match uses a new example, with nothing to retrain or redeploy. To remove an example, delete it by its ID with `iris intent-router examples delete returns_policy <example-id>`, or with `router.remove_example("returns_policy", "<example-id>")` in Python. [Manage examples](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#manage-examples) covers both.
 
-### Set a stricter minimum score on one intent
+### Set a minimum score
 
 <details open>
 <summary>CLI</summary>
@@ -608,7 +608,7 @@ SCORE  INTENT          TARGET            EXAMPLE
 0.72   returns_policy  tool:shop_policy  how do refunds work
 ```
 
-`intents update` changes only the options you pass, and it doesn't embed the examples again. A minimum score of 0 on an intent means "use the Router's".
+`intents update` changes only the options you pass, and it keeps the examples' existing embeddings. A minimum score of 0 on an intent means "use the Router's".
 
 </details>
 
@@ -641,14 +641,14 @@ returns_policy 0.72
 
 </details>
 
-To change an intent only if nobody else changed it first, send the revision you read: `--expected-revision <revision>` with the CLI, or `expected_revision` in Python. A revision that is out of date fails with HTTP 412. [Update an intent's configuration](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#update-an-intents-configuration) and [Avoid overwriting concurrent changes](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#avoid-overwriting-concurrent-changes) describe both.
+To change an intent only if nobody else changed it first, send the revision you read: `--expected-revision <revision>` with the CLI, or `expected_revision` in Python. A change that sends an out-of-date revision fails with HTTP 412. [Update an intent's configuration](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#update-an-intents-configuration) and [Avoid overwriting concurrent changes](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#avoid-overwriting-concurrent-changes) describe both.
 
 ### Choose what to change
 
 | What you see                            | What to change                                                                                          |
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | One intent matches too easily           | Raise that intent's minimum score                                                                       |
-| One intent misses real requests         | Add examples that use the missed wording. Lower the intent's minimum score only if examples don't help. |
+| One intent misses real requests         | Add examples that use the missed wording, and lower the intent's minimum score only as a last resort.   |
 | Every intent is too strict or too loose | Change the Router's minimum score                                                                       |
 | An intent matches requests it shouldn't | Read the closest example in the match, then reword or remove that example                               |
 | Two intents match the same requests     | Add examples that tell them apart, or raise their minimum scores                                        |
@@ -659,7 +659,7 @@ To change an intent only if nobody else changed it first, send the revision you 
 
 Your app branches on the target of the best match. The kit's `scripts/ask.py` does this for the shop: it calls the order tool for `order_status`, reads the published policy for `shop_policy`, and answers `off_topic` with a redirect.
 
-### Send each match to its target
+### Route each match
 
 <details open>
 <summary>Python</summary>
@@ -697,15 +697,15 @@ no intent: hand the request to the model
 failed call: HTTP 400
 ```
 
-The last call asks for 51 intents, which is over the limit, so the Router rejects it. The SDK raises an `IntentRouterError` for a call that the Router rejects. The error's `status_code` is the HTTP status, and its `data.type` names the problem, such as `/errors/invalid-data`. [Act on the result](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/match/#act-on-the-result) shows the same handler in TypeScript and with the CLI.
+The last call asks for 51 intents, more than one match can return, so the Router rejects it. The SDK raises an `IntentRouterError` for a call that the Router rejects. The error's `status_code` is the HTTP status, and its `data.type` names the problem, such as `/errors/invalid-data`. [Act on the result](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/match/#act-on-the-result) shows the same handler in TypeScript and with the CLI.
 
 </details>
 
-### When a call fails
+### Call failures
 
 | HTTP status | Problem type                       | What it means                                                                             | What to do                                                    |
 | ----------- | ---------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| 400         | `/errors/invalid-data`             | The request is empty or longer than 2,048 characters, or it asks for more than 50 intents | Fix the request                                               |
+| 400         | `/errors/invalid-data`             | The request is empty or too long, or it asks for more intents than a match can return    | Fix the request                                               |
 | 401         | `/errors/authentication-failed`    | The key is missing, wrong, expired, or revoked                                            | Check the key                                                 |
 | 403         | `/errors/insufficient-permissions` | The key's role doesn't allow the call, such as a `read` key that adds an example          | Use a key with the right role                                 |
 | 404         | `/errors/resource-not-found`       | The intent or the Router doesn't exist                                                    | Check the name                                                |
@@ -715,37 +715,18 @@ The last call asks for 51 intents, which is over the limit, so the Router reject
 | 424         | `/errors/dependency-unavailable`   | The embedding provider didn't answer                                                      | Try again after a pause                                       |
 | 503         | `/errors/service-unavailable`      | The search index is rebuilding, or the database didn't answer                             | Wait for the time in the `Retry-After` header, then try again |
 
-We reproduced the first seven on a test Router. [Handle request errors](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/limits/#handle-request-errors) has the full list.
+[Handle request errors](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/limits/#handle-request-errors) has the full list.
 
-### Habits that keep routing reliable
+### Best practices
 
 A few habits keep routing reliable as your intents grow:
 
 - **Treat the score as similarity.** A score says how close the request is to an example. It doesn't say how likely the intent is to be right, so test real requests before you change a minimum score.
 - **Add an example before you lower a minimum score.** A lower minimum also lets unrelated requests match.
 - **Test requests that should match nothing.** Unrelated requests and requests that sit between two intents show whether your examples overlap.
-- **Handle a failed call apart from an empty list.** An empty list means the Router found no intent. A failed call means your app doesn't know the intent yet, so it shouldn't run an action that needs one.
+- **Handle a failed call apart from an empty list.** An empty list means the Router found no intent. A failed call means your app doesn't know the intent yet, so your app holds back any action that needs one.
 - **Ask when two intents score close together.** A request that sits between two intents may mean either one, so ask the user instead of taking the first.
 - **Give each app the smallest role it needs.** An app that only matches requests needs a `read` key.
-
-## Limits to plan for
-
-A Router has limits on its intents, its examples, and its matches. These are the ones that shape how you write intents:
-
-| Limit                                                 | Value                                                                                 |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| Intents in one Router                                 | 1,000                                                                                 |
-| Examples in one intent                                | 256                                                                                   |
-| Intents in one file or one `define_many` call         | 100                                                                                   |
-| Examples in one `examples add` or `add_examples` call | 256                                                                                   |
-| An intent's name                                      | 128 characters: letters, digits, `.`, `_`, and `-`, starting with a letter or a digit |
-| An example, or the request of a match                 | 2,048 characters                                                                      |
-| A description                                         | 1,024 characters                                                                      |
-| Intents that one match returns                        | 5 unless you ask for more, and 50 at most                                             |
-| The time a new Router has to become ready             | 10 minutes                                                                            |
-| The time until a revoked key stops working            | Up to 5 minutes                                                                       |
-
-We tested two of them: a match that asks for 51 intents fails with HTTP 400, and so does a request of 2,049 characters. [Service limits and errors](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/limits/) has the full list and the defaults that a self-managed deployment can change.
 
 ## Clean up
 
@@ -766,7 +747,7 @@ To delete the Router itself, use the two Redis Cloud keys in `.env.cloud`. A del
 (set -a; source .env.cloud; source .env; set +a; iris intent-router service delete "$IRIS_INTENT_ROUTER_ID")
 ```
 
-The Router finishes deleting after about two minutes. Until then, its name is still taken. Deleting a Router keeps its key. List the Router's keys with `iris identity keys list --resource-id <router-id>`, and delete them with `iris identity keys revoke <key-id>`. Then remove the `IRIS_INTENT_ROUTER_*` lines from `.env`.
+The Router finishes deleting after about two minutes, and its name stays taken until then. Deleting a Router keeps its key. List the Router's keys with `iris identity keys list --resource-id <router-id>`, and delete them with `iris identity keys revoke <key-id>`. Then remove the `IRIS_INTENT_ROUTER_*` lines from `.env`.
 
 A revoked key can keep working for up to five minutes. To stop a Router and keep its intents, suspend it, as [Check the Router](#check-the-router) shows. In the Redis Cloud console, a Router's **Configuration** tab has the same delete under **Danger zone**. [Delete a Router](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-routers/#delete-a-router) describes what a delete removes.
 
@@ -789,7 +770,7 @@ print(len(router.intents()))
 0
 ```
 
-`clear` keeps the Router, and `router.remove("<intent-name>")` removes one intent. Deleting the Router takes the CLI, because a delete needs your Redis Cloud keys, and your app holds only the Router's own key.
+`clear` keeps the Router, and `router.remove("<intent-name>")` removes one intent. You delete the Router with the CLI, because a delete needs your Redis Cloud keys, and your app holds only the Router's own key.
 
 </details>
 

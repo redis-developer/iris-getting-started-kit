@@ -41,7 +41,9 @@ graph LR
 
 A store keeps its sessions and memories in a Redis database in your Redis Cloud account, which you choose when you create the store.
 
-Your agent reaches a store through the Python or TypeScript SDK, the store's [REST API](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/api-reference/), or its [MCP server](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/), and you inspect a store with the `iris` CLI. A store works with any agent framework and any model provider.
+Your agent reaches a store through the Python or TypeScript SDK, the store's [REST API](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/api-reference/), or its [MCP server](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/). A store works with any agent framework and any model provider.
+
+You inspect a store with the `iris` CLI, or on the store's **Memory Inspector** tab in the Redis Cloud console, which [View and edit service configuration](https://redis.io/docs/latest/operate/iris/agent-memory/view-service/) describes. The store's sessions and memories are also keys in your database, and their names start with `memory:`, so a tool such as [Redis Insight](https://redis.io/insight/) shows them too.
 
 The two kinds of memory work like a person's memory. This comparison follows the [Agent Memory overview](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/#memory-types):
 
@@ -57,14 +59,14 @@ To watch both kinds of memory change during a conversation before you create any
 
 A shopping assistant talks to the same shopper many times. Teams usually handle what the assistant should remember in one of these ways:
 
-| How the agent remembers today                                                                      | What goes wrong                                                                                                       |
-| -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| The conversation lives in the memory of the app's process                                          | A restart or a second server loses it, and the user starts again                                                      |
-| The agent sends the whole conversation to the model on every turn                                  | The prompt grows with each turn, and so do its cost and the time the model takes                                      |
-| The agent keeps nothing when a conversation ends                                                   | The user repeats her size, her address, and what she doesn't want in every new chat                                   |
-| A team builds its own memory: a vector index, a prompt that extracts facts, and a job that runs it | The team also has to remove duplicates, expire old facts, and delete a user's data on request, and then run all of it |
+| How the agent remembers today                                                                      | What goes wrong                                                                                                                                                |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The conversation lives in the memory of the app's process                                          | A restart or a second server loses it, and the user starts again                                                                                               |
+| The agent sends the whole conversation to the model on every turn                                  | The prompt grows with each turn, and so do its cost and the time the model takes                                                                               |
+| The agent keeps nothing when a conversation ends                                                   | The user repeats her size, her address, and what she doesn't want in every new chat                                                                            |
+| A team builds its own memory: a vector index, a prompt that extracts facts, and a job that runs it | The team also has to remove duplicates, update a fact that a user later changes, expire old facts, and delete a user's data on request, and then run all of it |
 
-Agent Memory answers each of these problems. Session memory keeps a conversation outside your app's process, and an optional summary keeps a long conversation short. Agent Memory turns what a user says into memories with no extra call from your agent. When your agent recalls, Agent Memory returns only the few memories that fit the request, and your app forgets a user with one call.
+Agent Memory answers each of these problems. Session memory keeps a conversation outside your app's process, and an optional summary keeps a long conversation short. Agent Memory turns what a user says into memories with no extra call from your agent, and it updates a memory when the user later changes that fact. When your agent recalls, Agent Memory returns only the few memories that fit the request. When a user asks to be forgotten, one call from your app deletes every session and memory of that user.
 
 ## Service and agent roles
 
@@ -1103,7 +1105,7 @@ delete: this deletes what the setup created:
 delete: a delete can't be undone. Type yes to continue:
 ```
 
-The command revokes the store's key, deletes the store with every session and memory in it, and removes the store's values from `.env`. The command prints every `iris` command before it runs it, and it ends with this line:
+The command deletes Maya's sessions and memories, revokes the store's key, deletes the store, and removes the store's values from `.env`. The command prints every `iris` command before it runs it, and it ends with this line:
 
 ```text
 delete: done. Your database, your Redis Cloud keys, and Lens are left as they are.
@@ -1158,7 +1160,7 @@ Forgetting a shopper keeps the store. The next steps delete the store, and they 
 
 #### Delete the store
 
-The command deletes the store with every session and memory in it, and it asks you to confirm:
+The command deletes the store's settings and its sessions, and it asks you to confirm. A deleted store's long-term memories stay in your database, which is why you forget the sample shopper first:
 
 ```bash
 (set -a; source .env.cloud; source .env; set +a; iris agent-memory service delete "$IRIS_AGENT_MEMORY_STORE_ID")

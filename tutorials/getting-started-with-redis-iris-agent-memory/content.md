@@ -68,7 +68,7 @@ A shopping assistant talks to the same shopper many times. Teams usually handle 
 
 Agent Memory answers each of these problems. Session memory keeps a conversation outside your app's process, and an optional summary keeps a long conversation short. Agent Memory turns what a user says into memories with no extra call from your agent, and it updates a memory when the user later changes that fact. When your agent recalls, Agent Memory returns only the few memories that fit the request. When a user asks to be forgotten, one call from your app deletes every session and memory of that user.
 
-## Service and agent roles
+## Store and agent roles
 
 Agent Memory stores memories and returns the ones that fit a request. Your agent still chooses which of the returned memories go into the model's prompt, and it writes the reply. This table shows what each side does at every step:
 

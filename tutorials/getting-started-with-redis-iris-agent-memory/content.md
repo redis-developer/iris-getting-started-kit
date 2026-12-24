@@ -103,7 +103,7 @@ The last row matters most. An agent key that can read a store can read every use
 | TTL              | How long a session or a memory is kept. A store has one TTL for sessions and one for long-term memories.                                                                  |
 | Agent key        | The key your agent sends. It carries the `read` and `write` grants on one store.                                                                                          |
 
-The concepts above use several IDs, and they are separate from the store's ID in `.env`, which the setup writes for you. Your app sets two of them: the owner's ID, which is the user's ID in your own system, and the session ID of each conversation. Agent Memory sets the ID of each event and of each memory it extracts. [Identify users and conversations](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#identify-users-and-conversations) lists every ID with who sets it.
+The concepts above use several IDs, and they are separate from the store's ID in `.env`, which the setup writes for you. Your app chooses the IDs that identify people and conversations: the owner's ID, which is the user's ID in your own system, and the session ID of each conversation. Agent Memory never chooses an owner. A session takes its owner from its first message, and an extracted memory takes the owner of its session. Agent Memory generates only record IDs: one for each event your agent saves, such as `evt_d75a...`, and one for each memory it extracts. [Identify users and conversations](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#identify-users-and-conversations) lists every ID with who sets it.
 
 ## Memory extraction
 

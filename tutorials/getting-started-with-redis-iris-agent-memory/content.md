@@ -70,18 +70,18 @@ Agent Memory answers each of these problems. Session memory keeps a conversation
 
 ## Service and agent roles
 
-Agent Memory stores memories and finds them. It doesn't write your agent's reply, and it doesn't decide which memories go into the model's prompt:
+Agent Memory stores memories and returns the ones that fit a request. Your agent still writes the reply and chooses which of the returned memories go into the model's prompt:
 
-| Step      | Agent Memory                                                                            | Your agent or your team                                                                                  |
-| --------- | --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Record    | Stores each message as an event of its session, with its role, its sender, and its time | Your agent sends each message once, when it happens                                                      |
-| Resume    | Returns a session's events, with a summary of the older ones when summarization is on   | Your agent reads the session before it calls the model, and chooses what the model sees                  |
-| Extract   | Reads new events in the background and writes long-term memories from them              | Your team sets how often extraction runs and what it must leave out                                      |
-| Recall    | Searches the long-term memories by meaning, within the filters of the request           | Your agent sends the user's message and the user's ID, and puts the result in the prompt                 |
-| Write     | Stores a memory that your app sends, and makes it searchable at once                    | Your app chooses the text, the owner, and the memory's ID                                                |
-| Expire    | Deletes a session or a memory when its TTL ends                                         | Your team sets the two TTLs                                                                              |
-| Forget    | Deletes every session and every memory of one user                                      | Your app decides when a user is forgotten                                                                |
-| Authorize | Checks the agent key on every request                                                   | Your app sets the owner from the signed-in user, and checks a session's owner before it uses the session |
+| Step      | Agent Memory                                                                            | Your agent or your team                                                                                                                                                                    |
+| --------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Record    | Stores each message as an event of its session, with its role, its sender, and its time | Your agent sends each message once, when it happens                                                                                                                                        |
+| Resume    | Returns a session's events, with a summary of the older ones when summarization is on   | Your agent reads the session before it calls the model, and chooses what the model sees                                                                                                    |
+| Extract   | Reads new events in the background and writes long-term memories from them              | Your team sets how often extraction runs and what it must leave out, in the store's settings                                                                                               |
+| Recall    | Searches the long-term memories by meaning, within the filters of the request           | Before it calls the model, your agent's code sends the user's message and the user's ID, and puts the result in the prompt. Your app can also give the model a tool that recalls memories. |
+| Write     | Stores a memory that your app sends, and makes it searchable at once                    | Your app chooses the text, the owner, and the memory's ID                                                                                                                                  |
+| Expire    | Deletes a session or a memory when its TTL ends                                         | Your team sets the two TTLs, in the store's settings                                                                                                                                       |
+| Forget    | Deletes every session and every memory of one user                                      | Your app decides when a user is forgotten                                                                                                                                                  |
+| Authorize | Checks the agent key on every request                                                   | Your app sets the owner from the signed-in user, and checks a session's owner before it uses the session                                                                                   |
 
 The last row matters most. An agent key that can read a store can read every user's memories in it. Agent Memory returns one user's memories because your app sends that user's ID as the owner, so your app has to take the ID from the user it signed in. [Use memories in your agent](#use-memories-in-your-agent) shows the pattern.
 

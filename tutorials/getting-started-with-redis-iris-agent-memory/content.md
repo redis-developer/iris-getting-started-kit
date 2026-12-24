@@ -2,11 +2,23 @@
 
 > **TL;DR:** Agent Memory is the Redis Iris capability that lets your agent remember its users. It keeps each conversation as a session, extracts lasting facts about each user from those conversations in the background, and finds the facts that fit a new request by meaning. This tutorial explains session memory, long-term memory, extraction, and owners, then creates a memory store for a sample shop, saves a conversation with a shopper, reads the memories the service extracted from it, recalls them in a later conversation, reads the summary of a long conversation, and sums up a shopper's memories in a Summary View. Each read is shown with the `iris` command-line interface (CLI) and with Python. Each write is shown with Python, because the CLI reads memories and doesn't write them.
 
+> **Sample kit:** This tutorial uses a GitHub repository, the [Redis Iris getting-started kit](https://github.com/redis-developer/iris-getting-started-kit). The kit holds the script that creates the store, the sample conversation, and instructions for coding agents.
+
 An agent that forgets its users makes them repeat themselves. A shopper states her shoe size in one chat and is asked for it again in the next. [Agent Memory](https://redis.io/agent-memory/) gives your agent two kinds of memory to prevent that: the conversation in progress, and what earlier conversations taught it about the user.
 
 The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the store that lets the assistant remember what a shopper told it. Agent Memory is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and it works on its own.
 
 This tutorial uses the CLI and Python. The [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/) shows the same calls in TypeScript and with cURL. Each section below links to the documentation page that goes deeper, and [Next steps](#next-steps) lists every page.
+
+You can run every step yourself, or let a coding agent run the steps with you. To use an agent, clone the kit, and open its folder in an agent such as Claude Code, Codex, or Cursor. Then ask the agent for what you need:
+
+| You want to                           | Ask the agent                                                   |
+| ------------------------------------- | --------------------------------------------------------------- |
+| Create only Agent Memory              | Set up only Agent Memory for the sample shop. Follow AGENTS.md. |
+| Understand Agent Memory               | What does Agent Memory do, and when should I use it?            |
+| See an example, once the store exists | Show me an Agent Memory example in Python.                      |
+
+The agent asks one question at a time, and it shows each command before it runs. You type your two Redis Cloud keys into a file yourself, so the keys stay out of the chat.
 
 ## Overview
 
@@ -97,7 +109,7 @@ Your agent never asks Agent Memory to extract memories. Your agent saves the mes
 
 1. Your agent appends each message to the session. The message is in session memory at once.
 2. On the store's extraction interval, Agent Memory reads the session's new events together with the earlier ones, so a later message can complete an earlier one.
-3. A language model writes each fact worth keeping as one short memory, and gives it a type. Agent Memory compares the new facts with the memories the store already holds, to avoid saving the same fact twice.
+3. A language model writes each fact worth keeping as one short memory, and gives it a type. Agent Memory compares the new facts with the memories the store already holds, to avoid saving the same fact twice. When a later conversation changes a fact, such as a shopper's shoe size, Agent Memory updates the memory it already holds instead of adding a second one.
 4. Agent Memory stores each memory with the session's owner, the session's ID, and a link to the events it came from, and indexes its text for search by meaning.
 
 [Background summarization and extraction](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/#background-summarization-and-extraction) shows the two background jobs in one diagram. You choose the interval as a store setting, and the kit's store extracts memories about once a minute. Until Agent Memory runs the next extraction, a new fact is only in the session. Your agent still has it for the rest of that conversation, because it reads the session on every turn.
@@ -149,9 +161,16 @@ This tutorial uses sessions, summarization, extraction, recall, hybrid search, d
 | Ingestion webhooks        | A call to your own service, which reviews a message or a new memory before the store saves it                                              | [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/)                                                                                                            |
 | MCP server                | Memory tools for any client that speaks the Model Context Protocol (MCP), such as a coding assistant                                       | [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/)                                                                                                                             |
 
+## Prerequisites
+
+- A [Redis Cloud](https://redis.io/try-free/) account.
+- Two Redis Cloud API keys, which the CLI signs in with: the **API account key** and an **API user key**. Only an account owner can see and create these keys, so if you're a member without the owner role, ask an owner for them. [Connect the CLI to Redis Cloud](https://redis.io/tutorials/getting-started-with-redis-iris/#connect-the-cli-to-redis-cloud) shows where to copy them.
+- Python 3.11 or later, for the `redis-iris` SDK and the `iris` CLI.
+- Git, to download the sample kit.
+
 ## Install and set up
 
-You need a Redis Cloud database for the store, the sample kit, and the `iris` CLI connected to your Redis Cloud account. If you followed [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), you have all three, so continue at [Create a store](#create-a-store).
+You need a Redis Cloud database for the store, the sample kit, and the `iris` CLI connected to your Redis Cloud account. If you followed [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), you have all three, so continue at [Create a store](#create-a-store).
 
 Otherwise, download the kit and install the CLI:
 
@@ -166,9 +185,11 @@ source .venv/bin/activate
 python -m pip install redis-iris redis
 ```
 
+> **Tip:** If an `iris` command fails with `CERTIFICATE_VERIFY_FAILED`, your Python installation has no certificate bundle. Run `export SSL_CERT_FILE=$(python -m certifi)`, and run the command again.
+
 Then connect the CLI to your account:
 
-1. Create a database in the [Redis Cloud console](https://cloud.redis.io/), as [Create a database](https://redis.io/tutorials/getting-started-with-redis-iris/#create-a-database) describes, and add its `REDIS_URL` to `.env`.
+1. Create a database in the [Redis Cloud console](https://cloud.redis.io/), as [Create a database](https://redis.io/tutorials/getting-started-with-redis-iris/#create-a-database) describes. Agent Memory needs only the database's ID, which you save in step 3, so you can skip the step that copies the database's URL.
 2. Add your two Redis Cloud API keys to `.env.cloud`, as [Connect the CLI to Redis Cloud](https://redis.io/tutorials/getting-started-with-redis-iris/#connect-the-cli-to-redis-cloud) describes.
 3. List your databases, and save the ID of the one you created:
 
@@ -239,7 +260,7 @@ The `iris` commands and the Python snippets read the store's values from your sh
 set -a; source .env; set +a
 ```
 
-The step has a CLI section and a Python section that do the same work. The CLI section is open. Run only one of them, because each run adds the three messages to the session again. If you already saved this conversation in [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), skip the step.
+The step has a CLI section and a Python section that do the same work. The CLI section is open. Run only one of them, because each run adds the three messages to the session again. If you already saved this conversation in [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), skip the step.
 
 ### Save a conversation
 
@@ -1058,16 +1079,48 @@ A few habits keep an agent with memory correct and safe:
 - **Tell an empty recall from a failed one.** An empty recall means the store knows nothing yet, and your agent answers from the session. An error means the store didn't answer, so your agent shouldn't conclude that the user is new. [Handle typed errors and partial results](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#handle-typed-errors-and-partial-results) lists each error with what your agent does about it.
 - **Keep the key on your server.** The agent's key belongs with your agent's runtime, not in a browser or in a prompt.
 - **Keep secrets out of the messages you save.** Agent Memory's exclusions protect long-term memory, and a session keeps its messages as your agent sent them.
-- **Forget a user on request.** Your app deletes every session and memory of an owner with one call, as the next section shows.
+- **Forget a user on request.** Your app deletes every session and memory of an owner with one call, as [Forget the sample shopper](#forget-the-sample-shopper) shows.
 
 </details>
 
 ## Clean up
 
+You can delete what this tutorial created with one command, or one step at a time. Both ways delete only the store, its key, and the sessions and memories in it, and they leave every other service and key in your account as it is. You can't undo a delete.
+
+### Delete the store and its data
+
+One command deletes what the setup created for Agent Memory:
+
+```bash
+python scripts/seed/setup.py delete memory
+```
+
+The command lists what it will delete, and it deletes nothing until you type `yes`:
+
+```text
+delete: this deletes what the setup created:
+  Agent Memory <store-id>, with its keys and its values in .env
+delete: a delete can't be undone. Type yes to continue:
+```
+
+The command revokes the store's key, deletes the store with every session and memory in it, and removes the store's values from `.env`. The command prints every `iris` command before it runs it, and it ends with this line:
+
+```text
+delete: done. Your database, your Redis Cloud keys, and Lens are left as they are.
+```
+
+Then continue at [Delete console resources](#delete-console-resources).
+
+### Delete one step at a time
+
+In these steps, you do the same clean-up with one command for each thing, so you can see each `iris` command or use it in your own project. Do the steps in this order.
+
+#### Forget the sample shopper
+
 <details open>
 <summary>CLI</summary>
 
-Forget the sample shopper. The command deletes every session and every long-term memory that the owner holds, asks you to confirm first, and can't be undone:
+The command deletes every session and every long-term memory that the owner holds. It asks you to confirm first, and you can't undo it:
 
 ```bash
 iris agent-memory memories forget --owner cust-001
@@ -1076,14 +1129,6 @@ iris agent-memory memories forget --owner cust-001
 ```text
 forgot owner cust-001: 2 sessions, 7 memories
 ```
-
-To delete the store, you need your Redis Cloud keys. The command deletes the store with every session and memory in it:
-
-```bash
-(set -a; source .env.cloud; source .env; set +a; iris agent-memory service delete "$IRIS_AGENT_MEMORY_STORE_ID")
-```
-
-The delete leaves the store's key in place. List the store's keys with `iris identity keys list --resource-id <store-id>`, and delete them with `iris identity keys revoke <key-id>`. A revoked key can keep working for a few minutes. Then remove the `IRIS_AGENT_MEMORY_*` lines from `.env`.
 
 </details>
 
@@ -1107,9 +1152,50 @@ print(memory.recall("What shoe size and colors does the shopper prefer?", owner=
 What we know: nothing yet.
 ```
 
-The snippet keeps the store. To delete the store, use the CLI, because a delete needs your Redis Cloud keys, and your code holds only the agent's key.
-
 </details>
+
+Forgetting a shopper keeps the store. The next steps delete the store, and they use the CLI, because a delete needs your Redis Cloud keys, and your code holds only the agent's key.
+
+#### Delete the store
+
+The command deletes the store with every session and memory in it, and it asks you to confirm:
+
+```bash
+(set -a; source .env.cloud; source .env; set +a; iris agent-memory service delete "$IRIS_AGENT_MEMORY_STORE_ID")
+```
+
+#### Delete the key
+
+When you delete a store, Iris keeps its API key. List the store's keys:
+
+```bash
+(set -a; source .env.cloud; source .env; set +a; iris identity keys list --resource-id "$IRIS_AGENT_MEMORY_STORE_ID")
+```
+
+Delete each listed key by its `KEY ID`:
+
+```bash
+(set -a; source .env.cloud; set +a; iris identity keys revoke <key-id>)
+```
+
+A revoked key can keep working for a few minutes. You can also delete the key in **Access & Identity** under **Redis Iris** in the console.
+
+#### Clean the environment file
+
+The setup script skips a service whose values are in `.env`. Remove the store's values, so a later setup creates a store again:
+
+```bash
+python scripts/seed/setup.py unset memory
+```
+
+### Delete console resources
+
+The last items are in the Redis Cloud console. Delete each one only if you created it for this tutorial, and keep both if you continue with another tutorial of this series:
+
+- **The database:** delete it in the console. Redis Cloud deletes everything stored in the database, so keep a database that holds other data.
+- **The API user key:** delete it on the [**API Keys** tab](https://cloud.redis.io/#/access-management/api-keys) of **Access Management**. Keep the key if another tool signs in with it.
+
+The kit's folder on your computer still holds `.env.cloud` with your two Redis Cloud keys. Delete the folder, or that file, when you no longer need it.
 
 ## Next steps
 
@@ -1138,6 +1224,6 @@ Each page of the [Agent Memory documentation](https://redis.io/docs/latest/devel
 ### More tutorials
 
 - [Build agent memory with Redis Agent Memory and LangGraph](https://redis.io/tutorials/redis-agent-memory-with-langgraph/)
-- [Getting started with Redis Iris Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/), the capability that gives the assistant tools over the shop's records
-- [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together
+- [Getting Started with Redis Iris Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/), the capability that gives the assistant tools over the shop's records
+- [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together
 - [AI agent builder](https://redis.io/docs/latest/develop/ai/agent-builder/), which generates a complete conversational agent that uses Agent Memory

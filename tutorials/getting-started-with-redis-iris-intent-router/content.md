@@ -109,7 +109,7 @@ An intent whose minimum score is 0 uses the Router's minimum score. Only a reque
 
 ## Install and set up
 
-You need a Redis Cloud database for the Router's intents, the sample kit, and the `iris` CLI connected to your Redis Cloud account. If you followed [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), you have all three, so continue at [Create an Intent Router](#create-an-intent-router).
+You need a Redis Cloud database for the Router's intents, the sample kit, and the `iris` CLI connected to your Redis Cloud account. If you followed [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), you have all three, so continue at [Create an Intent Router](#create-an-intent-router).
 
 Otherwise, download the kit and install the CLI:
 
@@ -797,7 +797,7 @@ The product documentation covers each part of Intent Router in more depth, with 
 
 ### More tutorials
 
-- [Getting started with Redis Iris Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/), the capability that holds the approved answers and procedures a target can point to
-- [Getting started with Redis Iris Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/), the capability that gives the shop's agent the tools a target can name
-- [Getting started with Redis Iris Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/), the capability that remembers each shopper across conversations
-- [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together
+- [Getting Started with Redis Iris Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/), the capability that holds the approved answers and procedures a target can point to
+- [Getting Started with Redis Iris Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/), the capability that gives the shop's agent the tools a target can name
+- [Getting Started with Redis Iris Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/), the capability that remembers each shopper across conversations
+- [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together

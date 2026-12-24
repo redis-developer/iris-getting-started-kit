@@ -177,7 +177,7 @@ Both features store their data in a Gateway database, which must be a different 
 
 ## Install and set up
 
-You need a Redis Cloud database for the shop's records, the sample kit, and the `iris` CLI connected to your Redis Cloud account. If you followed [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), you have all three, so continue at [Create a Gateway](#create-a-gateway).
+You need a Redis Cloud database for the shop's records, the sample kit, and the `iris` CLI connected to your Redis Cloud account. If you followed [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), you have all three, so continue at [Create a Gateway](#create-a-gateway).
 
 Otherwise, download the kit and install the CLI:
 
@@ -1459,7 +1459,7 @@ The product documentation covers each part of Context Gateway in more depth, wit
 
 ### More tutorials
 
-- [Getting started with Redis Iris Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/), the capability that holds the shop's approved answers and procedures
-- [Getting started with Redis Iris Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/), the capability that remembers each shopper across conversations
-- [Getting started with Redis Iris Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/), the capability that decides what a shopper's message is about
-- [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together
+- [Getting Started with Redis Iris Agent Playbooks](https://redis.io/tutorials/getting-started-with-redis-iris-agent-playbooks/), the capability that holds the shop's approved answers and procedures
+- [Getting Started with Redis Iris Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/), the capability that remembers each shopper across conversations
+- [Getting Started with Redis Iris Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/), the capability that decides what a shopper's message is about
+- [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together

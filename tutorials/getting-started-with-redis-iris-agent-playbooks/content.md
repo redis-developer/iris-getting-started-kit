@@ -189,14 +189,14 @@ This tutorial files one proposal from an agent and reviews it, and leaves extrac
 
 - **Extraction reads one Agent Memory service.** A playbook connects to one whole service in the same account, and you can't select some of its namespaces.
 - **Extraction suggests FAQs, and never skills.** A skill proposal comes from your team, your agent, or your own pipeline.
-- **A conversation has to be saved and idle.** Your agent saves each conversation to Agent Memory, as [Getting started with Redis Iris Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/) shows. Retrieving from the playbook doesn't record a conversation. The worker reads a conversation after it has been idle for a set time.
+- **A conversation has to be saved and idle.** Your agent saves each conversation to Agent Memory, as [Getting Started with Redis Iris Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/) shows. Retrieving from the playbook doesn't record a conversation. The worker reads a conversation after it has been idle for a set time.
 - **Not every conversation produces a proposal.** A conversation with no reusable answer, or one that a published FAQ already covers, adds nothing.
 
 [Automate proposal generation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/proposals/#automate-proposal-generation) covers extraction and proposals from your own sources, and [Automatic FAQ extraction](https://redis.io/docs/latest/operate/iris/agent-playbook/manage-playbook/#automatic-faq-extraction) covers the setup in the Redis Cloud console.
 
 ## Install and set up
 
-You need a Redis Cloud database for the playbook's entries, the sample kit, and the `iris` CLI connected to your Redis Cloud account. If you followed [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), you have all three, so continue at [Create a playbook](#create-a-playbook).
+You need a Redis Cloud database for the playbook's entries, the sample kit, and the `iris` CLI connected to your Redis Cloud account. If you followed [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), you have all three, so continue at [Create a playbook](#create-a-playbook).
 
 Otherwise, download the kit and install the CLI:
 
@@ -1414,6 +1414,6 @@ Each page of the [Agent Playbooks documentation](https://redis.io/docs/latest/de
 
 ### More tutorials
 
-- [Getting started with Redis Iris Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/), the capability that decides when a request goes to the playbook
-- [Getting started with Redis Iris Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/), the capability whose saved conversations a playbook can turn into FAQ proposals
-- [Getting started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together
+- [Getting Started with Redis Iris Intent Router](https://redis.io/tutorials/getting-started-with-redis-iris-intent-router/), the capability that decides when a request goes to the playbook
+- [Getting Started with Redis Iris Agent Memory](https://redis.io/tutorials/getting-started-with-redis-iris-agent-memory/), the capability whose saved conversations a playbook can turn into FAQ proposals
+- [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together

@@ -12,7 +12,7 @@ When the person's first message doesn't choose one of the three choices below, a
 2. **Add Redis Iris to my own app.** The Redis agent skills fit this job better than the kit does. Tell the person to open their own project in their coding agent and run `npx skills add redis/agent-skills` there, and end the setup.
 3. **Read about it first.** Point the person to [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and offer the guided setup when they're ready.
 
-When the first message already makes the choice, skip the question. For example, "set up the sample shop" starts the guided setup. When the person asks for one specific thing, do that thing, then offer the guided setup.
+When the first message already makes the choice, skip the question. For example, "set up the sample shop" starts the guided setup. When the person asks for one specific thing, do that thing, then offer the guided setup. When that thing is one service, follow [One service only](#one-service-only).
 
 ## Conversation style
 
@@ -191,14 +191,6 @@ Then ask what the person wants next, and recommend the first choice:
 
 ### Add the other services
 
-The `data` step loads the shop's records, and it needs the database's URL. When the check shows `REDIS_URL` as `missing`, ask the person to follow these steps, and wait:
-
-1. On the database's page in the console, select **Connect**. The panel shows a `redis-cli -u redis://default:...` command.
-2. Select the eye icon to show the password, and copy the URL that starts with `redis://`.
-3. In `.env`, set `REDIS_URL` to that URL, and save the file.
-
-The URL must belong to the database that the person chose. Run the check again, and continue when `REDIS_URL` shows `set`.
-
 Ask whether to add all three services or only some. Recommend all three, because the request that goes through every service needs all of them.
 
 | Choice          | Steps to run, in this order                 |
@@ -208,7 +200,17 @@ Ask whether to add all three services or only some. Recommend all three, because
 | Context Gateway | `data gateway`                              |
 | Intent Router   | `router intents`                            |
 
-The `skills` step adds the shop's skill to the playbook from the first result. Show the plan for the chosen steps, and ask once whether to run them:
+The `skills` step adds the shop's skill to the playbook from the first result.
+
+The `data` step loads the shop's records, and it needs the database's URL. When the chosen steps include `data` and the check shows `REDIS_URL` as `missing`, ask the person to follow these steps, and wait:
+
+1. On the database's page in the console, select **Connect**. The panel shows a `redis-cli -u redis://default:...` command.
+2. Select the eye icon to show the password, and copy the URL that starts with `redis://`.
+3. In `.env`, set `REDIS_URL` to that URL, and save the file.
+
+The URL must belong to the database that the person chose. Run the check again, and continue when `REDIS_URL` shows `set`. When the chosen steps don't include `data`, skip the URL. The check then keeps showing `REDIS_URL` as `missing`, and the steps run without it.
+
+Show the plan for the chosen steps, and ask once whether to run them:
 
 ```bash
 python scripts/seed/setup.py plan data memory gateway router intents skills
@@ -281,6 +283,17 @@ The script prints the intent that the Router matched, then the answer from Conte
 
 Tell the person the names of the services, that their values are in `.env`, and that the services also appear under **Redis Iris** in the Redis Cloud console.
 
+### One service only
+
+When the person asks for one service, such as "set up only Agent Memory", create only that service, and skip the first result:
+
+1. Do the [Welcome](#welcome), [Redis Cloud keys](#check-the-redis-cloud-keys), and [database](#choose-the-database) stages as written. In the welcome, name the one service that the person asked for.
+2. Take the service's steps from the table in [Add the other services](#add-the-other-services). The steps for Agent Playbooks are `playbook faqs skills`. Ask for `REDIS_URL` only when the steps include `data`.
+3. Show the plan for those steps, such as `python scripts/seed/setup.py plan memory`. Name the service in the plan, say that the person can choose another first word as [First result](#first-result) describes, and ask once whether to run the steps. When the person chooses another first word, save it, and show the plan again before you run the steps.
+4. Run the steps as [Run the plan](#run-the-plan) describes. Then run that service's command from the block above, and show its output.
+
+Then offer the examples of that service, and the guided setup for the other services.
+
 ## After setup
 
 Ask what the person wants to see next. After each answer, ask again, until the person says they've finished.
@@ -338,7 +351,7 @@ The kit has no steps for the two other capabilities. Lens is created in the Redi
 
 Delete something only when the person asks for it. You can't undo a delete, so name what you're about to delete, and ask the person to confirm.
 
-`python scripts/seed/setup.py delete` deletes what the setup created, and nothing else. For each service whose ID is in `.env`, it revokes the service's keys, deletes the service, and removes its values from `.env`. Then it deletes the shop's records from the database. To delete only some parts, name them: `router`, `gateway`, `playbook`, `memory`, or `data`.
+`python scripts/seed/setup.py delete` deletes what the setup created, and nothing else. For each service whose ID is in `.env`, it revokes the service's keys, deletes the service, and removes its values from `.env`. Before it deletes Agent Memory, it deletes the sample customer's sessions and memories. Then it deletes the shop's records from the database, when `REDIS_URL` is in `.env`. To delete only some parts, name them: `router`, `gateway`, `playbook`, `memory`, or `data`.
 
 Run the command without `--yes` first. In your shell the command can't ask at a keyboard, so it lists what it would delete and deletes nothing. Show that list to the person. After the person has confirmed in the chat, run the same command with `--yes`:
 

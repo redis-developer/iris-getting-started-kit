@@ -99,11 +99,11 @@ The last row matters most. An agent key that can read a store can read every use
 | Topics           | Tags on a memory that a search can filter on                                                                                                                              |
 | Recall           | A search of one owner's long-term memories for the ones closest in meaning to a query                                                                                     |
 | Session summary  | A short text that replaces the older messages of a long session, while the most recent messages stay in full                                                              |
-| Summary View     | A text that Agent Memory writes from a set of long-term memories you select, such as a profile of one user                                                                |
+| Summary View     | A summary that Agent Memory writes from a set of long-term memories you select, such as a profile of one user                                                             |
 | TTL              | How long a session or a memory is kept. A store has one TTL for sessions and one for long-term memories.                                                                  |
 | Agent key        | The key your agent sends. It carries the `read` and `write` grants on one store.                                                                                          |
 
-Your app supplies some of these IDs, and the store supplies others. [Identify users and conversations](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#identify-users-and-conversations) lists each ID with who sets it.
+The concepts above use several IDs, and they are separate from the store's ID in `.env`, which the setup writes for you. Your app sets two of them: the owner's ID, which is the user's ID in your own system, and the session ID of each conversation. Agent Memory sets the ID of each event and of each memory it extracts. [Identify users and conversations](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#identify-users-and-conversations) lists every ID with who sets it.
 
 ## Memory extraction
 

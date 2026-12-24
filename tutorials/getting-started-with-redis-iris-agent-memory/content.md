@@ -70,9 +70,9 @@ Agent Memory answers each of these problems. Session memory keeps a conversation
 
 ## Service and agent roles
 
-Agent Memory stores memories and returns the ones that fit a request. Your agent still writes the reply and chooses which of the returned memories go into the model's prompt:
+Agent Memory stores memories and returns the ones that fit a request. Your agent still chooses which of the returned memories go into the model's prompt, and it writes the reply. This table shows what each side does at every step:
 
-| Step      | Agent Memory                                                                            | Your agent or your team                                                                                                                                                                    |
+| Step      | What Agent Memory does                                                                  | What your agent or your team does                                                                                                                                                          |
 | --------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Record    | Stores each message as an event of its session, with its role, its sender, and its time | Your agent sends each message once, when it happens                                                                                                                                        |
 | Resume    | Returns a session's events, with a summary of the older ones when summarization is on   | Your agent reads the session before it calls the model, and chooses what the model sees                                                                                                    |

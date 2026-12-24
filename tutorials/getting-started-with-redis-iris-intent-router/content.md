@@ -36,7 +36,7 @@ Intent Router replaces both. You give each intent a few example phrasings, and t
 
 The Router finds the intent. Your app acts on it. The Router never calls a tool, a model, or another service:
 
-| Step          | Intent Router                                                               | Your app                                                             |
+| Step          | What Intent Router does                                                     | What your app does                                                   |
 | ------------- | --------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | Define        | Stores your intents, their examples, and their targets                      | Decides which intents exist and what each target means               |
 | Match         | Embeds the request, searches the examples, and returns the matching intents | Sends the request and reads the result                               |

@@ -59,7 +59,7 @@ A Gateway answers each of these. Your agent holds one key, and a Context Surface
 
 The Gateway serves tools. Your agent or the model decides which tool fits a task, and the Gateway never calls a model:
 
-| Step      | Context Gateway                                                                           | Your agent or your team                                                         |
+| Step      | What Context Gateway does                                                                 | What your agent or your team does                                               |
 | --------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Connect   | Checks the agent key on every request                                                     | Your agent sends one key to one endpoint                                        |
 | Register  | Stores each Upstream, its credential, and the catalog of its tools                        | Your team registers MCP servers and creates Context Surfaces                    |

@@ -65,7 +65,7 @@ The two differ in what they store. A cache stores what a model generated once. A
 
 The playbook stores, publishes, and finds entries. Your agent uses them. The playbook never calls a model or a tool:
 
-| Step     | Agent Playbooks                                                                               | Your agent or your team                                                              |
+| Step     | What Agent Playbooks does                                                                     | What your agent or your team does                                                    |
 | -------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | Author   | Stores each entry and every version of it                                                     | Your team, or your content pipeline, writes the FAQs and the skills                  |
 | Publish  | Serves the one version you published                                                          | A person with the content key chooses that version                                   |

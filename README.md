@@ -57,7 +57,7 @@ The tutorials explain every step, every command, and every option. They're writt
 | `.env.cloud.example`             | Your two Redis Cloud keys, which let the CLI create services. Copy it to `.env.cloud`.                                           |
 | `.env.example`                   | The values the scripts read. Copy it to `.env`. The CLI adds each service's values to it.                                        |
 | `AGENTS.md`                      | The guided setup that a coding agent follows, such as Claude Code, Codex, or Cursor                                              |
-| `agent/`                         | One short summary per capability, which the agent explains it from                                                               |
+| `agent/`                         | One short summary per capability, which the agent explains the capability from                                                   |
 
 The `data` folder holds the shop's own records. The `data/iris` folder holds the files that the Redis Iris services are created from or called with.
 

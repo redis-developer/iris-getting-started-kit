@@ -19,7 +19,7 @@ Then ask the agent for what you need:
 | Understand a capability | What does Agent Memory do, and when should I use it? |
 | See an example, once the services exist | Show me an Intent Router example in Python. |
 
-The agent asks one question at a time, shows each command before it runs, and answers from the tutorials in the kit. [Use a coding agent](#use-a-coding-agent) describes each stage and which secrets you supply.
+The agent asks one question at a time, shows each command before it runs, and answers from the summaries and tutorials in the kit. [Use a coding agent](#use-a-coding-agent) describes each stage and which secrets you supply.
 
 ## Overview
 
@@ -91,6 +91,7 @@ iris-getting-started-kit/
 │   │   └── setup.py
 │   ├── try_memory.py
 │   └── ask.py
+├── agent/
 ├── tutorials/
 ├── iris.toml
 ├── .env.example
@@ -118,7 +119,8 @@ The other files create the services and call them:
 | --- | --- |
 | scripts/seed/setup.py | The script that loads the records, creates the four services, and loads the intents, the FAQs, and the skill |
 | scripts/ask.py | A script that sends one shopper request through the Router, then Agent Playbooks or Context Gateway, then Agent Memory |
-| tutorials/ | A copy of this series, which a coding agent reads to answer your questions |
+| agent/ | A short summary of each capability, which a coding agent explains the capability from |
+| tutorials/ | A copy of this series, which a coding agent reads when you ask for more detail or an example |
 | iris.toml | The CLI's profile for Redis Cloud |
 | .env.cloud.example | The example for .env.cloud, the file with the two Redis Cloud keys the CLI signs in with |
 | .env.example | The example for .env, the file with the connection values the scripts read |

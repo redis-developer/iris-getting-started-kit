@@ -4,7 +4,7 @@
 
 An agent is only as useful as the facts it can reach, and those facts sit in many places: a database, an internal service, a third-party server. [Context Gateway](https://redis.io/context-gateway/) puts them behind one MCP endpoint. Your agent connects once, with one key, and finds the tool it needs for the task in front of it.
 
-The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the Gateway that lets the assistant read the shop's orders, shipments, and products. Context Gateway is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and it works on its own.
+The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the Gateway that lets the assistant read the shop's orders, shipments, and products. Context Gateway is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/). You can use it on its own, as this tutorial does, or together with the others.
 
 The tutorial uses the CLI and Python. Context Gateway also has a TypeScript SDK, works with any MCP client, and you can manage it in the Redis Cloud console. The [Context Gateway documentation](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/) covers each of them, and each section of this tutorial links to the page that goes deeper.
 

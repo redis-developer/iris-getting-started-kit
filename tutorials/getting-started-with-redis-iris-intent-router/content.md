@@ -4,7 +4,7 @@
 
 An agent has to decide where each request goes before it can answer. [Intent Router](https://redis.io/intent-router/) makes that decision from the meaning of the request, with one embedding call and one vector search. No large language model (LLM) reads the request.
 
-The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the Router that the assistant asks first on every turn. Intent Router is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and it works on its own.
+The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the Router that the assistant asks first on every turn. Intent Router is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/). You can use it on its own, as this tutorial does, or together with the others.
 
 The tutorial uses the CLI and Python. Intent Router also has a TypeScript client and an HTTP API, and you can manage a Router in the Redis Cloud console. The [Intent Router documentation](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/) covers each of them, and each section of this tutorial links to the page that goes deeper.
 

@@ -4,7 +4,7 @@
 
 Many of the questions an agent gets are questions your business has already answered, and many of its tasks are tasks your team already knows how to do. [Agent Playbooks](https://redis.io/agent-playbooks/) gives those answers and procedures one home. People review and publish each entry, and your agent receives only what was published.
 
-The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the playbook that holds the shop's approved answers and its procedure for a late parcel. Agent Playbooks is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and it works on its own.
+The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the playbook that holds the shop's approved answers and its procedure for a late parcel. Agent Playbooks is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/). You can use it on its own, as this tutorial does, or together with the others.
 
 This tutorial uses the CLI and Python. The [Agent Playbooks documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-playbooks/) shows the same calls with cURL, and describes the Model Context Protocol (MCP) endpoint that an agent can use in place of the SDK. Each section below links to the documentation page that goes deeper, and [Next steps](#next-steps) lists every page.
 

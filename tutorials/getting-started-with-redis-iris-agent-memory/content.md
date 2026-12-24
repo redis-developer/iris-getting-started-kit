@@ -6,11 +6,11 @@
 
 An agent that forgets its users makes them repeat themselves. A shopper states her shoe size in one chat and is asked for it again in the next. [Agent Memory](https://redis.io/agent-memory/) gives your agent two kinds of memory to prevent that: the conversation in progress (session memory), and what earlier conversations taught it about the user (long-term memory).
 
-The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the store that lets the assistant remember what a shopper told it. Agent Memory is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), and it works on its own.
+The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the store that lets the assistant remember what a shopper told it. Agent Memory is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/). You can use it on its own, as this tutorial does, or together with the others.
 
 This tutorial uses the CLI and Python. The [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/) shows the same calls in TypeScript and with cURL. Each section below links to the documentation page that goes deeper, and [Next steps](#next-steps) lists every page.
 
-You can run every step yourself, or let a coding agent run the steps with you. To use an agent, clone the kit, and open its folder in an agent such as Claude Code, Codex, or Cursor. Then ask the agent for what you need:
+You can run every step yourself, or let a coding agent run the steps with you. To use an agent, clone the [kit](https://github.com/redis-developer/iris-getting-started-kit), and open its folder in an agent such as Claude Code, Codex, or Cursor. Then ask the agent for what you need:
 
 | You want to                           | Ask the agent                                                   |
 | ------------------------------------- | --------------------------------------------------------------- |
@@ -18,7 +18,7 @@ You can run every step yourself, or let a coding agent run the steps with you. T
 | Understand Agent Memory               | What does Agent Memory do, and when should I use it?            |
 | See an example, once the store exists | Show me an Agent Memory example in Python.                      |
 
-The agent asks one question at a time, and it shows each command before it runs. You type your two Redis Cloud keys into a file yourself, so the keys stay out of the chat.
+The agent asks one question at a time, and it shows each command before it runs. You type your two Redis Cloud keys into the kit's `.env.cloud` file yourself, so the keys stay out of the chat.
 
 ## Overview
 

@@ -124,11 +124,11 @@ A language model writes the memories, so the memories you see can be worded diff
 
 Agent Memory writes three kinds of summary, and each one serves a different need:
 
-| Summary                  | What it sums up                             | Where your agent reads it                                      | Use it to                                                    |
-| ------------------------ | ------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------ |
-| Session summary          | The older messages of one session           | In the session, before the recent messages                     | Continue the same conversation                               |
-| Searchable session recap | One whole conversation                      | In long-term memory, as a memory of the type `session_summary` | Recall an earlier conversation in a later one                |
-| Summary View             | A set of long-term memories that you select | In the view's result                                           | Add a standing text, such as a user's profile, to the prompt |
+| Summary                  | What it is                                               | Where your agent reads it                                      | Use it to                                                         |
+| ------------------------ | -------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Session summary          | A summary of the older messages in one session           | In the session, before the recent messages                     | Continue the same conversation                                    |
+| Searchable session recap | A summary of one whole conversation                      | In long-term memory, as a memory of the type `session_summary` | Recall an earlier conversation in a later one                     |
+| Summary View             | A summary of a set of long-term memories that you select | In the view's result                                           | Add a ready-made summary, such as a user's profile, to the prompt |
 
 This tutorial has hands-on steps for session summaries and Summary Views, and it describes recaps.
 

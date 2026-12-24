@@ -111,12 +111,14 @@ Your agent never asks Agent Memory to extract memories. Your agent saves the mes
 
 1. Your agent appends each message to the session. The message is in session memory at once.
 2. On the store's extraction interval, Agent Memory reads the session's new events together with the earlier ones, so a later message can complete an earlier one.
-3. A language model writes each fact worth keeping as one short memory, and gives it a type. Agent Memory compares the new facts with the memories the store already holds, to avoid saving the same fact twice. When a later conversation changes a fact, such as a shopper's shoe size, Agent Memory updates the memory it already holds instead of adding a second one.
+3. A language model writes each fact worth keeping as a separate memory, a sentence or two long, and gives it a type. Agent Memory compares the new facts with the memories the store already holds, to avoid saving the same fact twice. When a later conversation changes a fact, such as a shopper's shoe size, Agent Memory updates the memory it already holds instead of adding a second one.
 4. Agent Memory stores each memory with the session's owner, the session's ID, and a link to the events it came from, and indexes its text for search by meaning.
 
-[Background summarization and extraction](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/#background-summarization-and-extraction) shows the two background jobs in one diagram. You choose the interval as a store setting, and the kit's store extracts memories about once a minute. Until Agent Memory runs the next extraction, a new fact is only in the session. Your agent still has it for the rest of that conversation, because it reads the session on every turn.
+[Background summarization and extraction](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/#background-summarization-and-extraction) shows the two background jobs in one diagram. You choose the interval with `--extraction-cadence` when you create a store. The kit's store extracts memories about once a minute. Until Agent Memory runs the next extraction, a new fact is only in the session. Your agent still has it for the rest of that conversation, because it reads the session on every turn.
 
-A model writes the memories, so their wording differs from one run to the next, and the model doesn't write a memory for every sentence. Redis Cloud provides the model unless you bring your own. To use your own provider's key, see [Configure AI models for Agent Memory](https://redis.io/docs/latest/operate/iris/agent-memory/model-configuration/).
+You control what extraction writes with two store settings. A custom memory type has fields of your own and an extraction prompt that tells the model what to look for, such as a shopper's size for each kind of clothing. Exclusions keep text such as a card number out of long-term memory. [Custom memory types](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#custom-memory-types) and [Exclusions](#exclusions) describe them.
+
+A language model writes the memories, so the memories you see can be worded differently from the ones in this tutorial. The model keeps only what's worth remembering, so some sentences produce no memory. Redis Cloud provides the model unless you bring your own. To use your own provider's key, see [Configure AI models for Agent Memory](https://redis.io/docs/latest/operate/iris/agent-memory/model-configuration/).
 
 ## Summarization
 

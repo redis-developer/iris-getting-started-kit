@@ -74,21 +74,21 @@ A tool's annotations, such as read-only or destructive, describe the tool, and a
 
 ## Core concepts
 
-| Concept            | What it means                                                                                                                                    |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Gateway            | One MCP endpoint for an agent or a team, with its own set of tools                                                                               |
-| Upstream           | A source of tools registered with a Gateway: an MCP server or a Context Surface                                                                  |
-| Context Surface    | An Upstream that generates read-only tools from a data model of records in a Redis database                                                      |
-| Data model         | A JSON file that names your entities, their keys, their fields, the fields to index, and the relationships between entities                      |
-| Namespace          | The prefix that an Upstream's tools carry. The tool `filter_order` of the Upstream with the namespace `shop` is `shop__filter_order`.            |
+| Concept            | What it means                                                                                                                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Gateway            | One MCP endpoint for an agent or a team, with its own set of tools                                                                                                                    |
+| Upstream           | A source of tools registered with a Gateway: an MCP server or a Context Surface                                                                                                       |
+| Context Surface    | An Upstream that generates read-only tools from a data model of records in a Redis database                                                                                           |
+| Data model         | A JSON file that names your entities, their keys, their fields, the fields to index, and the relationships between entities                                                           |
+| Namespace          | The prefix that an Upstream's tools carry. The tool `filter_order` of the Upstream with the namespace `shop` is `shop__filter_order`.                                                 |
 | Tool catalog       | The tool definitions the Gateway stored when you registered or refreshed an Upstream. When your agent discovers tools, the Gateway reads the catalog instead of calling the Upstream. |
-| Tool exposure mode | How your agent finds tools: full mode lists every tool, and search mode lists two tools that find and run the rest                               |
-| Agent key          | The key your agent sends. It carries the `use` grant on one Gateway.                                                                             |
-| Tool policy        | A setting for one tool of one Upstream: how long its results are cached, and how its large results are stored                                    |
-| Handle             | A reference to a large result that the Gateway stored, which your agent reads in pages, counts, or totals                                        |
-| Gateway database   | A second Redis database where a Gateway keeps cached results and stored results. A Gateway needs one for either feature.                         |
-| Refresh            | Discovering an Upstream's tools again, which stores a new catalog                                                                                |
-| Disabled Upstream  | An Upstream whose tools agents don't see. Its registration stays, so you can enable it again.                                                    |
+| Tool exposure mode | How your agent finds tools: full mode lists every tool, and search mode lists two tools that find and run the rest                                                                    |
+| Agent key          | The key your agent sends. It carries the `use` grant on one Gateway.                                                                                                                  |
+| Tool policy        | A setting for one tool of one Upstream: how long its results are cached, and how its large results are stored                                                                         |
+| Handle             | A reference to a large result that the Gateway stored, which your agent reads in pages, counts, or totals                                                                             |
+| Gateway database   | A second Redis database where a Gateway keeps cached results and stored results. A Gateway needs one for either feature.                                                              |
+| Refresh            | Discovering an Upstream's tools again, which stores a new catalog                                                                                                                     |
+| Disabled Upstream  | An Upstream whose tools agents don't see. Its registration stays, so you can enable it again.                                                                                         |
 
 [Context Gateway concepts](https://redis.io/docs/latest/develop/ai/context-engine/context-gateway/concepts/) describes each of these in more detail.
 
@@ -898,11 +898,11 @@ iris context-gateway tools call shop__search_product_by_text --arg query="runnin
 
 One product matches. `match_mode` decides how the words combine:
 
-| `match_mode`    | A record matches when it contains |
-| --------------- | --------------------------------- |
-| `any`           | At least one of the words         |
-| `all`           | Every word                        |
-| `phrase`        | The words together, in order      |
+| `match_mode` | A record matches when it contains |
+| ------------ | --------------------------------- |
+| `any`        | At least one of the words         |
+| `all`        | Every word                        |
+| `phrase`     | The words together, in order      |
 
 The tool matches words rather than meaning, so a search for "running shoes" misses a product described as "trainers for jogging".
 

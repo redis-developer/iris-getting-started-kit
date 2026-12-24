@@ -67,7 +67,7 @@ The sample shop uses the first three. [Choose how to use it](https://redis.io/do
 | Router        | One set of intents, with one embedding model and one minimum score                                                                           | `shop-router`                                                                            |
 | Intent        | A named thing a user may want                                                                                                                | `search_products`, `order_status`, `returns_policy`, `off_topic`                         |
 | Example       | One phrasing of an intent                                                                                                                    | `where is my order`                                                                      |
-| Target        | Where a matched request should go: a type, a reference, and optional arguments. The Router returns it, and your app runs it.                  | `tool: order_status`                                                                     |
+| Target        | Where a matched request should go: a type, a reference, and optional arguments. The Router returns it, and your app runs it.                 | `tool: order_status`                                                                     |
 | Minimum score | The lowest score that counts as a match. You set it on the Router, on one intent, or on one request.                                         | The Router's is 0.70. `off_topic` sets a stricter 0.72.                                  |
 | Description   | A sentence that says when the intent should win. People read it, and a match returns it.                                                     | "The shopper asks where an order or parcel is, when it arrives, or what happened to it." |
 | Metadata      | Labels on an intent, such as an owner or tags                                                                                                | None                                                                                     |
@@ -158,17 +158,17 @@ iris intent-router service create \
     --write-env .env
 ```
 
-| Option                                  | What it sets                                                                                                                         |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `--name`                                | The Router's name                                                                                                                    |
-| `--database-id`                         | The database that holds the intents and their search index                                                                           |
-| `--provider`, `--model`, `--dimensions` | The embedding model that turns examples and requests into vectors                                                                    |
-| `--template`                            | A label that says what the Router is for: `custom`, `model`, `guardrails`, or `agent`. Every template matches the same way.          |
-| `--min-score`                           | The Router's minimum score                                                                                                           |
-| `--url`                                 | The Router's endpoint, which the CLI writes to `.env`                                                                                |
-| `--wait`, `--wait-timeout`              | Returns only when the Router is ready to take intents, and gives up after this many seconds.                                          |
+| Option                                  | What it sets                                                                                                                            |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `--name`                                | The Router's name                                                                                                                       |
+| `--database-id`                         | The database that holds the intents and their search index                                                                              |
+| `--provider`, `--model`, `--dimensions` | The embedding model that turns examples and requests into vectors                                                                       |
+| `--template`                            | A label that says what the Router is for: `custom`, `model`, `guardrails`, or `agent`. Every template matches the same way.             |
+| `--min-score`                           | The Router's minimum score                                                                                                              |
+| `--url`                                 | The Router's endpoint, which the CLI writes to `.env`                                                                                   |
+| `--wait`, `--wait-timeout`              | Returns only when the Router is ready to take intents, and gives up after this many seconds.                                            |
 | `--reuse`                               | Uses the Router that already has this name instead of failing. With it, you can also run the command again after a wait that timed out. |
-| `--write-env`                           | Creates the Router's key, and writes `IRIS_INTENT_ROUTER_URL`, `IRIS_INTENT_ROUTER_ID`, and `IRIS_INTENT_ROUTER_API_KEY` to the file |
+| `--write-env`                           | Creates the Router's key, and writes `IRIS_INTENT_ROUTER_URL`, `IRIS_INTENT_ROUTER_ID`, and `IRIS_INTENT_ROUTER_API_KEY` to the file    |
 
 You can't change the database or the embedding model after you create the Router. A new Router can take a few minutes to become ready, so the script waits for it.
 
@@ -645,13 +645,13 @@ To change an intent only if nobody else changed it first, send the revision you 
 
 ### Choose what to change
 
-| What you see                            | What to change                                                                                          |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| One intent matches too easily           | Raise that intent's minimum score                                                                       |
-| One intent misses real requests         | Add examples that use the missed wording, and lower the intent's minimum score only as a last resort.   |
-| Every intent is too strict or too loose | Change the Router's minimum score                                                                       |
-| An intent matches requests it shouldn't | Read the closest example in the match, then reword or remove that example                               |
-| Two intents match the same requests     | Add examples that tell them apart, or raise their minimum scores                                        |
+| What you see                            | What to change                                                                                        |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| One intent matches too easily           | Raise that intent's minimum score                                                                     |
+| One intent misses real requests         | Add examples that use the missed wording, and lower the intent's minimum score only as a last resort. |
+| Every intent is too strict or too loose | Change the Router's minimum score                                                                     |
+| An intent matches requests it shouldn't | Read the closest example in the match, then reword or remove that example                             |
+| Two intents match the same requests     | Add examples that tell them apart, or raise their minimum scores                                      |
 
 [Control relevance and result count](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/match/#control-relevance-and-result-count) explains how the three minimum scores combine, and [Write good examples](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/manage-intents/#write-good-examples) has four rules for examples.
 
@@ -703,17 +703,17 @@ The last call asks for 51 intents, more than one match can return, so the Router
 
 ### Call failures
 
-| HTTP status | Problem type                       | What it means                                                                             | What to do                                                    |
-| ----------- | ---------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| 400         | `/errors/invalid-data`             | The request is empty or too long, or it asks for more intents than a match can return    | Fix the request                                               |
-| 401         | `/errors/authentication-failed`    | The key is missing, wrong, expired, or revoked                                            | Check the key                                                 |
-| 403         | `/errors/insufficient-permissions` | The key's role doesn't allow the call, such as a `read` key that adds an example          | Use a key with the right role                                 |
-| 404         | `/errors/resource-not-found`       | The intent or the Router doesn't exist                                                    | Check the name                                                |
-| 409         | `/errors/router-not-serving`       | The Router isn't ready to serve yet                                                       | Wait, then try again                                          |
-| 412         | `/errors/revision-conflict`        | The intent changed after you read its revision                                            | Read the intent again, then repeat the change                 |
-| 423         | `/errors/router-suspended`         | The Router is suspended                                                                   | Resume the Router                                             |
-| 424         | `/errors/dependency-unavailable`   | The embedding provider didn't answer                                                      | Try again after a pause                                       |
-| 503         | `/errors/service-unavailable`      | The search index is rebuilding, or the database didn't answer                             | Wait for the time in the `Retry-After` header, then try again |
+| HTTP status | Problem type                       | What it means                                                                         | What to do                                                    |
+| ----------- | ---------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| 400         | `/errors/invalid-data`             | The request is empty or too long, or it asks for more intents than a match can return | Fix the request                                               |
+| 401         | `/errors/authentication-failed`    | The key is missing, wrong, expired, or revoked                                        | Check the key                                                 |
+| 403         | `/errors/insufficient-permissions` | The key's role doesn't allow the call, such as a `read` key that adds an example      | Use a key with the right role                                 |
+| 404         | `/errors/resource-not-found`       | The intent or the Router doesn't exist                                                | Check the name                                                |
+| 409         | `/errors/router-not-serving`       | The Router isn't ready to serve yet                                                   | Wait, then try again                                          |
+| 412         | `/errors/revision-conflict`        | The intent changed after you read its revision                                        | Read the intent again, then repeat the change                 |
+| 423         | `/errors/router-suspended`         | The Router is suspended                                                               | Resume the Router                                             |
+| 424         | `/errors/dependency-unavailable`   | The embedding provider didn't answer                                                  | Try again after a pause                                       |
+| 503         | `/errors/service-unavailable`      | The search index is rebuilding, or the database didn't answer                         | Wait for the time in the `Retry-After` header, then try again |
 
 [Handle request errors](https://redis.io/docs/latest/develop/ai/context-engine/intent-router/limits/#handle-request-errors) has the full list.
 

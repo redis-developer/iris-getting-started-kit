@@ -14,15 +14,15 @@ Get started with Redis Iris. Follow AGENTS.md.
 
 `AGENTS.md` holds the conversation that the agent follows. The agent asks one question at a time, and you make every choice. The first service answers a question about five minutes in, and you can stop there or add the other three:
 
-| Stage                  | What the agent does                                                                 | What you do                                  |
-| ---------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------- |
-| Welcome                | Asks what you want, installs the packages, and reports what's missing                | Choose the sample shop, your own app, or reading first |
-| Redis Cloud keys       | Checks for your two Redis Cloud keys, and shows how to get them when you have none  | Type the two keys into `.env.cloud`          |
-| Database               | Lists your databases, or shows how to create one                                    | Choose one                                   |
-| First result           | Creates Agent Playbooks with six FAQs, and asks it a shopper's question             | Confirm once                                 |
-| Add the other services | Gets the database URL, shows the plan for the other three services, and runs it     | Type the URL into `.env`, and confirm once   |
-| Check                  | Sends one request to each service, and one through all of them                      | Nothing                                      |
-| Explain and show       | Explains a capability, runs an example in the CLI or in Python, or cleans up        | Choose what to see next                      |
+| Stage                  | What the agent does                                                                | What you do                                            |
+| ---------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Welcome                | Asks what you want, installs the packages, and reports what's missing              | Choose the sample shop, your own app, or reading first |
+| Redis Cloud keys       | Checks for your two Redis Cloud keys, and shows how to get them when you have none | Type the two keys into `.env.cloud`                    |
+| Database               | Lists your databases, or shows how to create one                                   | Choose one                                             |
+| First result           | Creates Agent Playbooks with six FAQs, and asks it a shopper's question            | Confirm once                                           |
+| Add the other services | Gets the database URL, shows the plan for the other three services, and runs it    | Type the URL into `.env`, and confirm once             |
+| Check                  | Sends one request to each service, and one through all of them                     | Nothing                                                |
+| Explain and show       | Explains a capability, runs an example in the CLI or in Python, or cleans up       | Choose what to see next                                |
 
 The agent doesn't need to see your keys. `AGENTS.md` tells it to create services only through `scripts/seed/setup.py`, never to open the files that hold your keys, and never to ask you to paste a key into the chat. You type the keys into the two files in your own editor.
 

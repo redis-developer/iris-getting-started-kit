@@ -15,6 +15,7 @@ When the person's first message doesn't say what they want, such as a greeting o
 When the first message already asks to get started with the kit, to set it up, or to try Redis Iris, skip the question and start the guided setup. When the person asks for one specific thing, do that thing, then offer the guided setup.
 
 ## Conversation style
+
 - **Ask one question at a time, and wait for the answer.** Don't send a list of questions.
 - **Offer choices.** Give two to four choices, and say which one you recommend. When your client has a tool that asks the person a question with choices, use it. Otherwise, write a short numbered list.
 - **Show the plan, and ask once.** Before you create something in the person's Redis Cloud account, show the commands of the steps you're about to run, and ask once whether to run them. After a yes, run those steps in order without asking again. Ask again only when a step fails, or before a new plan.
@@ -36,15 +37,15 @@ When the first message already asks to get started with the kit, to set it up, o
 
 The setup has these stages. Go through them in order:
 
-| Stage                  | What you do                                                            | What the person does                         |
-| ---------------------- | ---------------------------------------------------------------------- | -------------------------------------------- |
-| Welcome                | Say what the kit sets up, and prepare the folder                       | Nothing                                      |
-| Redis Cloud keys       | Check for the two keys, and explain how to get them                    | Types the two keys into `.env.cloud`         |
-| Database               | List the account's databases                                           | Chooses one                                  |
-| First result           | Create Agent Playbooks with its FAQs, and ask it a shopper's question  | Confirms once                                |
-| Add the other services | Get the database URL, show the plan for the rest, and run it           | Types the URL into `.env`, and confirms once |
-| Check                  | Run one request against each service, and one through all of them      | Nothing                                      |
-| Explain and show       | Offer to explain a capability, show an example, or clean up            | Chooses what to see next                     |
+| Stage                  | What you do                                                           | What the person does                         |
+| ---------------------- | --------------------------------------------------------------------- | -------------------------------------------- |
+| Welcome                | Say what the kit sets up, and prepare the folder                      | Nothing                                      |
+| Redis Cloud keys       | Check for the two keys, and explain how to get them                   | Types the two keys into `.env.cloud`         |
+| Database               | List the account's databases                                          | Chooses one                                  |
+| First result           | Create Agent Playbooks with its FAQs, and ask it a shopper's question | Confirms once                                |
+| Add the other services | Get the database URL, show the plan for the rest, and run it          | Types the URL into `.env`, and confirms once |
+| Check                  | Run one request against each service, and one through all of them     | Nothing                                      |
+| Explain and show       | Offer to explain a capability, show an example, or clean up           | Chooses what to see next                     |
 
 The person can stop after the first result. You need only the Redis Cloud keys and the database's ID for the first result, so the person visits the Redis Cloud console once before Redis Iris answers a question.
 
@@ -94,11 +95,11 @@ The `iris` CLI signs in to Redis Cloud with two keys: `REDIS_CLOUD_API_KEY` and 
 
 When one is missing, ask the person where they stand:
 
-| The person's answer                  | What you do                                                                                       |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| They have no Redis Cloud account     | Point them to [redis.io/try-free](https://redis.io/try-free/), and wait until they've signed in   |
-| They have an account and no API keys | Give them the steps below                                                                         |
-| They have both keys at hand          | Ask them to type the keys into `.env.cloud`, as the last step below describes                     |
+| The person's answer                  | What you do                                                                                     |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| They have no Redis Cloud account     | Point them to [redis.io/try-free](https://redis.io/try-free/), and wait until they've signed in |
+| They have an account and no API keys | Give them the steps below                                                                       |
+| They have both keys at hand          | Ask them to type the keys into `.env.cloud`, as the last step below describes                   |
 
 These are the steps to get the two keys. Show them as a numbered list:
 
@@ -284,19 +285,19 @@ Ask what the person wants to see next. After each answer, ask again, until the p
 | Show an example                       | Ask which capability, and whether the person wants the CLI or Python. Run the example from its tutorial. |
 | Send a request through every service  | Ask for a shopper's question, or propose one, and run `python scripts/ask.py "<question>"`               |
 | Use a service in the person's own app | Show the tutorial's section on using the capability in an app, and name the `.env` values the app reads  |
-| Clean up                              | Follow [Clean up](#clean-up)                                   |
+| Clean up                              | Follow [Clean up](#clean-up)                                                                             |
 
 ### Explain a capability
 
 Don't explain a capability from memory. Each capability has a short summary in the `agent` folder, written for you. A summary says what the capability does, gives its example in the sample shop and the command to try, explains how to read the output, and lists the values an app reads. Explain a capability from its summary first. Open its tutorial only when the person asks for more detail on a concept, or for an example.
 
-| Capability      | Summary                     | Tutorial file                                                          |
-| --------------- | --------------------------- | ---------------------------------------------------------------------- |
-| All of them     |                             | `tutorials/getting-started-with-redis-iris/content.md`                 |
-| Intent Router   | `agent/intent-router.md`    | `tutorials/getting-started-with-redis-iris-intent-router/content.md`   |
-| Agent Playbooks | `agent/agent-playbooks.md`  | `tutorials/getting-started-with-redis-iris-agent-playbooks/content.md` |
-| Context Gateway | `agent/context-gateway.md`  | `tutorials/getting-started-with-redis-iris-context-gateway/content.md` |
-| Agent Memory    | `agent/agent-memory.md`     | `tutorials/getting-started-with-redis-iris-agent-memory/content.md`    |
+| Capability      | Summary                    | Tutorial file                                                          |
+| --------------- | -------------------------- | ---------------------------------------------------------------------- |
+| All of them     |                            | `tutorials/getting-started-with-redis-iris/content.md`                 |
+| Intent Router   | `agent/intent-router.md`   | `tutorials/getting-started-with-redis-iris-intent-router/content.md`   |
+| Agent Playbooks | `agent/agent-playbooks.md` | `tutorials/getting-started-with-redis-iris-agent-playbooks/content.md` |
+| Context Gateway | `agent/context-gateway.md` | `tutorials/getting-started-with-redis-iris-context-gateway/content.md` |
+| Agent Memory    | `agent/agent-memory.md`    | `tutorials/getting-started-with-redis-iris-agent-memory/content.md`    |
 
 Give the person a short explanation from the summary. Then offer more detail on one concept, from the tutorial, or an example.
 

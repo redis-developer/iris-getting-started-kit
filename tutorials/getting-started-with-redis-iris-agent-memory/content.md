@@ -209,9 +209,9 @@ python -m pip install redis-iris redis
 
 Then connect the CLI to your account:
 
-1. Create a database in the [Redis Cloud console](https://cloud.redis.io/), as [Create a database](https://redis.io/tutorials/getting-started-with-redis-iris/#create-a-database) describes. Agent Memory needs only the database's ID, which you save in step 3, so you can skip the step that copies the database's URL.
+1. Create a database in the [Redis Cloud console](https://cloud.redis.io/), as [Create a database](https://redis.io/tutorials/getting-started-with-redis-iris/#create-a-database) describes. Agent Memory needs only the database's ID, which step 3 writes to `.env`, so you can skip the step that copies the database's URL.
 2. Add your two Redis Cloud API keys to `.env.cloud`, as [Connect the CLI to Redis Cloud](https://redis.io/tutorials/getting-started-with-redis-iris/#connect-the-cli-to-redis-cloud) describes.
-3. List your databases, and save the ID of the one you created:
+3. List your databases, and find the one you created. Then run the second command to write that database's ID to `.env`, with the value from the list's `DATABASE ID` column in place of `<database-id>`:
 
     ```bash
     python scripts/seed/setup.py databases

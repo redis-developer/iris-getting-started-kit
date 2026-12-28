@@ -953,7 +953,7 @@ The summary shortens what the session returns, and the store still learns from e
 <details open>
 <summary>Python</summary>
 
-A recall returns the few memories closest to one question. A Summary View serves a different need: one short text that sums up a set of memories, such as a profile of a shopper that your agent adds to every prompt. You define the view once, with a filter that selects the memories and instructions that say what to write. Agent Memory writes the text when you refresh the view:
+A recall returns the few memories closest to one question. A Summary View serves a different need: one short text that sums up a set of memories, such as a profile of a shopper that your agent adds to every prompt. You define the view once, with a filter that selects the memories and instructions that say what to write. Creating a view saves only that definition. Agent Memory writes the summary when your app refreshes the view: it reads the selected memories, and a model writes the text from them. This snippet creates a view of Maya's memories, refreshes it, waits for the result, and prints it:
 
 ```python
 import time

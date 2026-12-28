@@ -775,7 +775,7 @@ Prefers delivery to a pickup locker on any day. ['delivery', 'pickup']
 []
 ```
 
-Agent Memory rejects an update with an old revision with the status `412`, and your app reads the memory again before it retries. `delete` removes the memories with the IDs you pass, and leaves the owner's sessions and other memories in place.
+Agent Memory rejects an update with an old revision with the status `412`, and your app reads the memory again before it retries. `delete` removes only the long-term memories whose IDs you pass. The owner's sessions and the rest of the owner's long-term memories stay as they are. To delete every session and memory of one owner, use `forget`, as [Forget the sample shopper](#forget-the-sample-shopper) shows.
 
 [Update a memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#update-a-memory) explains the difference between changing some fields and replacing the whole memory, and [Prevent lost updates](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#prevent-lost-updates) covers the revision.
 

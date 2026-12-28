@@ -12,11 +12,12 @@ This tutorial uses the CLI and Python. The [Agent Memory documentation](https://
 
 You can run every step yourself, or let a coding agent run the steps with you. To use an agent, clone the [kit](https://github.com/redis-developer/iris-getting-started-kit), and open its folder in an agent such as Claude Code, Codex, or Cursor. Then ask the agent for what you need:
 
-| You want to                           | Ask the agent                                                   |
-| ------------------------------------- | --------------------------------------------------------------- |
-| Create only Agent Memory              | Set up only Agent Memory for the sample shop. Follow AGENTS.md. |
-| Understand Agent Memory               | What does Agent Memory do, and when should I use it?            |
-| See an example, once the store exists | Show me an Agent Memory example in Python.                      |
+<!-- prettier-ignore -->
+| You want to | Ask the agent |
+| --- | --- |
+| Create only Agent Memory | Set up only Agent Memory for the sample shop. Follow AGENTS.md. |
+| Understand Agent Memory | What does Agent Memory do, and when should I use it? |
+| See an example, once the store exists | Show me an Agent Memory example in Python. |
 
 The agent asks one question at a time, and it shows each command before it runs. You type your two Redis Cloud keys into the kit's `.env.cloud` file yourself, so the keys stay out of the chat.
 
@@ -24,10 +25,11 @@ The agent asks one question at a time, and it shows each command before it runs.
 
 Agent Memory is a memory service for AI agents. You create it as a store, and a store holds two kinds of memory:
 
-| Kind of memory                                | What it holds                                                                                                                                                                       | How your agent reads it                           | How long it lasts                                    |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | ---------------------------------------------------- |
-| Session memory, also called short-term memory | The messages of one conversation, in order                                                                                                                                          | By the conversation's session ID                  | Until the store's short-term time to live (TTL) ends |
-| Long-term memory                              | Facts, preferences, and events worth keeping after a conversation ends, one per record, such as "User wears size 8 running shoes." Each record belongs to an owner, such as a user. | By meaning, with a search of one owner's memories | Until the store's long-term TTL ends                 |
+<!-- prettier-ignore -->
+| Kind of memory | What it holds | How your agent reads it | How long it lasts |
+| --- | --- | --- | --- |
+| Session memory, also called short-term memory | The messages of one conversation, in order | By the conversation's session ID | Until the store's short-term time to live (TTL) ends |
+| Long-term memory | Facts, preferences, and events worth keeping after a conversation ends, one per record, such as "User wears size 8 running shoes." Each record belongs to an owner, such as a user. | By meaning, with a search of one owner's memories | Until the store's long-term TTL ends |
 
 Your agent writes each message of a conversation to session memory. Agent Memory reads those messages in the background and writes the facts worth keeping to long-term memory. Your agent can also write a fact to long-term memory directly.
 
@@ -47,11 +49,12 @@ You inspect a store with the `iris` CLI, or on the store's **Memory Inspector** 
 
 The two kinds of memory work like a person's memory. This comparison follows the [Agent Memory overview](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/#memory-types):
 
-| A person's memory | What it holds                             | In Agent Memory                           |
-| ----------------- | ----------------------------------------- | ----------------------------------------- |
-| Working memory    | What is being discussed now               | Session memory                            |
-| Episodic memory   | What happened in one past conversation    | A long-term memory of the type `episodic` |
-| Semantic memory   | Facts and preferences that hold over time | A long-term memory of the type `semantic` |
+<!-- prettier-ignore -->
+| A person's memory | What it holds | In Agent Memory |
+| --- | --- | --- |
+| Working memory | What is being discussed now | Session memory |
+| Episodic memory | What happened in one past conversation | A long-term memory of the type `episodic` |
+| Semantic memory | Facts and preferences that hold over time | A long-term memory of the type `semantic` |
 
 To watch both kinds of memory change during a conversation before you create anything, try the [Agent Memory interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/). The demo runs in your browser and needs no service.
 
@@ -59,11 +62,12 @@ To watch both kinds of memory change during a conversation before you create any
 
 A shopping assistant talks to the same shopper many times. Teams usually handle what the assistant should remember in one of these ways:
 
-| How the agent remembers today                                                                      | What goes wrong                                                                                                                                                |
-| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The conversation lives in the memory of the app's process                                          | A restart or a second server loses it, and the user starts again                                                                                               |
-| The agent sends the whole conversation to the model on every turn                                  | The prompt grows with each turn, and so do its cost and the time the model takes                                                                               |
-| The agent keeps nothing when a conversation ends                                                   | The user repeats their size, their address, and what they don't want in every new chat                                                                         |
+<!-- prettier-ignore -->
+| How the agent remembers today | What goes wrong |
+| --- | --- |
+| The conversation lives in the memory of the app's process | A restart or a second server loses it, and the user starts again |
+| The agent sends the whole conversation to the model on every turn | The prompt grows with each turn, and so do its cost and the time the model takes |
+| The agent keeps nothing when a conversation ends | The user repeats their size, their address, and what they don't want in every new chat |
 | A team builds its own memory: a vector index, a prompt that extracts facts, and a job that runs it | The team also has to remove duplicates, update a fact that a user later changes, expire old facts, and delete a user's data on request, and then run all of it |
 
 Agent Memory answers each of these problems. Session memory keeps a conversation outside your app's process, and an optional summary keeps a long conversation short. Agent Memory turns what a user says into memories with no extra call from your agent, and it updates a memory when the user later changes that fact. When your agent recalls, Agent Memory returns only the few memories that fit the request. When a user asks to be forgotten, one call from your app deletes every session and memory of that user.
@@ -72,36 +76,38 @@ Agent Memory answers each of these problems. Session memory keeps a conversation
 
 Agent Memory stores memories and returns the ones that fit a request. Your agent still chooses which of the returned memories go into the model's prompt, and it writes the reply. This table shows what each side does at every step:
 
-| Step      | What Agent Memory does                                                                  | What your agent or your team does                                                                                                                                                          |
-| --------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Record    | Stores each message as an event of its session, with its role, its sender, and its time | Your agent sends each message once, when it happens                                                                                                                                        |
-| Resume    | Returns a session's events, with a summary of the older ones when summarization is on   | Your agent reads the session before it calls the model, and chooses what the model sees                                                                                                    |
-| Extract   | Reads new events in the background and writes long-term memories from them              | Your team sets how often extraction runs and what it must leave out, in the store's settings                                                                                               |
-| Recall    | Searches the long-term memories by meaning, within the filters of the request           | Before it calls the model, your agent's code sends the user's message and the user's ID, and puts the result in the prompt. Your app can also give the model a tool that recalls memories. |
-| Write     | Stores a memory that your app sends, and makes it searchable at once                    | Your app chooses the text, the owner, and the memory's ID                                                                                                                                  |
-| Expire    | Deletes a session or a memory when its TTL ends                                         | Your team sets the two TTLs, in the store's settings                                                                                                                                       |
-| Forget    | Deletes every session and every memory of one user                                      | Your app decides when a user is forgotten                                                                                                                                                  |
-| Authorize | Checks the agent key on every request                                                   | Your app sets the owner from the signed-in user, and checks a session's owner before it uses the session                                                                                   |
+<!-- prettier-ignore -->
+| Step | What Agent Memory does | What your agent or your team does |
+| --- | --- | --- |
+| Record | Stores each message as an event of its session, with its role, its sender, and its time | Your agent sends each message once, when it happens |
+| Resume | Returns a session's events, with a summary of the older ones when summarization is on | Your agent reads the session before it calls the model, and chooses what the model sees |
+| Extract | Reads new events in the background and writes long-term memories from them | Your team sets how often extraction runs and what it must leave out, in the store's settings |
+| Recall | Searches the long-term memories by meaning, within the filters of the request | Before it calls the model, your agent's code sends the user's message and the user's ID, and puts the result in the prompt. Your app can also give the model a tool that recalls memories. |
+| Write | Stores a memory that your app sends, and makes it searchable at once | Your app chooses the text, the owner, and the memory's ID |
+| Expire | Deletes a session or a memory when its TTL ends | Your team sets the two TTLs, in the store's settings |
+| Forget | Deletes every session and every memory of one user | Your app decides when a user is forgotten |
+| Authorize | Checks the agent key on every request | Your app sets the owner from the signed-in user, and checks a session's owner before it uses the session |
 
 The last row matters most. An agent key that can read a store can read every user's memories in it. Agent Memory returns one user's memories because your app sends that user's ID as the owner, so your app has to take the ID from the user it signed in. [Use memories in your agent](#use-memories-in-your-agent) shows the pattern.
 
 ## Core concepts
 
-| Concept          | What it means                                                                                                                                                             |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Store            | One Agent Memory service: its sessions, its long-term memories, and its settings                                                                                          |
-| Session          | One conversation. Your app gives it a session ID, and uses a new ID for each new chat.                                                                                    |
-| Event            | One message of a session, with its role, its text, the ID of the actor that sent it, and its time                                                                         |
-| Owner            | The ID of the user, or other entity, that a session or a memory belongs to. In this tutorial, each owner is a shopper. A session's owner is the actor of its first event. |
-| Long-term memory | One fact as a record: its text, its type, its topics, and its owner                                                                                                       |
-| Extraction       | The background job that writes long-term memories from a session's events                                                                                                 |
-| Memory type      | The kind of a memory. `semantic` is a lasting fact or preference, and `episodic` is something that happened in one conversation.                                          |
-| Topics           | Tags on a memory that a search can filter on                                                                                                                              |
-| Recall           | A search of one owner's long-term memories for the ones closest in meaning to a query                                                                                     |
-| Session summary  | A short text that replaces the older messages of a long session, while the most recent messages stay in full                                                              |
-| Summary View     | A summary that Agent Memory writes from a set of long-term memories you select, such as a profile of one user                                                             |
-| TTL              | How long a session or a memory is kept. A store has one TTL for sessions and one for long-term memories.                                                                  |
-| Agent key        | The key your agent sends. It carries the `read` and `write` grants on one store.                                                                                          |
+<!-- prettier-ignore -->
+| Concept | What it means |
+| --- | --- |
+| Store | One Agent Memory service: its sessions, its long-term memories, and its settings |
+| Session | One conversation. Your app gives it a session ID, and uses a new ID for each new chat. |
+| Event | One message of a session, with its role, its text, the ID of the actor that sent it, and its time |
+| Owner | The ID of the user, or other entity, that a session or a memory belongs to. In this tutorial, each owner is a shopper. A session's owner is the actor of its first event. |
+| Long-term memory | One fact as a record: its text, its type, its topics, and its owner |
+| Extraction | The background job that writes long-term memories from a session's events |
+| Memory type | The kind of a memory. `semantic` is a lasting fact or preference, and `episodic` is something that happened in one conversation. |
+| Topics | Tags on a memory that a search can filter on |
+| Recall | A search of one owner's long-term memories for the ones closest in meaning to a query |
+| Session summary | A short text that replaces the older messages of a long session, while the most recent messages stay in full |
+| Summary View | A summary that Agent Memory writes from a set of long-term memories you select, such as a profile of one user |
+| TTL | How long a session or a memory is kept. A store has one TTL for sessions and one for long-term memories. |
+| Agent key | The key your agent sends. It carries the `read` and `write` grants on one store. |
 
 The concepts above use several IDs, and they are separate from the store's ID in `.env`, which the setup writes for you. Your app chooses the IDs that identify people and conversations: the owner's ID, which is the user's ID in your own system, and the session ID of each conversation. Agent Memory never chooses an owner. A session takes its owner from its first message, and an extracted memory takes the owner of its session. Agent Memory generates only record IDs: one for each event your agent saves, such as `evt_d75a...`, and one for each memory it extracts. [Identify users and conversations](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/#identify-users-and-conversations) lists every ID with who sets it.
 
@@ -124,11 +130,12 @@ A language model writes the memories, so the memories you see can be worded diff
 
 Agent Memory writes three kinds of summary, and each one serves a different need:
 
-| Summary                  | What it is                                               | Where your agent reads it                                      | Use it to                                                         |
-| ------------------------ | -------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Session summary          | A summary of the older messages in one session           | In the session, before the recent messages                     | Continue the same conversation                                    |
-| Searchable session recap | A summary of one whole conversation                      | In long-term memory, as a memory of the type `session_summary` | Recall an earlier conversation in a later one                     |
-| Summary View             | A summary of a set of long-term memories that you select | In the view's result, which a separate call returns            | Add a ready-made summary, such as a user's profile, to the prompt |
+<!-- prettier-ignore -->
+| Summary | What it is | Where your agent reads it | Use it to |
+| --- | --- | --- | --- |
+| Session summary | A summary of the older messages in one session | In the session, before the recent messages | Continue the same conversation |
+| Searchable session recap | A summary of one whole conversation | In long-term memory, as a memory of the type `session_summary` | Recall an earlier conversation in a later one |
+| Summary View | A summary of a set of long-term memories that you select | In the view's result, which a separate call returns | Add a ready-made summary, such as a user's profile, to the prompt |
 
 This tutorial has hands-on steps for session summaries and Summary Views, and it describes recaps.
 
@@ -172,14 +179,15 @@ To see an exclusion work, [Test semantic exclusions](https://redis.io/docs/lates
 
 This tutorial uses these features of a store: session memory, session summaries, the extraction of long-term memories, recall and hybrid search of those memories, direct writes of a memory from your app, and Summary Views. A store has more features, and each has its own page in the product documentation:
 
-| Feature                   | What it adds                                                                                                                                      | Product documentation                                                                                                                                                                                                    |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Custom memory types       | Memories with fields of your own, such as a shopper's sizes, colors, and materials to avoid, and a prompt that tells extraction when to write one | [Custom memory types](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#custom-memory-types)                                                                                         |
-| Namespaces                | Groups of sessions and memories for a user, a project, or a team, including shared namespaces whose memories several users can recall             | [Namespaces](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/) and [Namespace routing](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/namespace-routing/) |
-| Searchable session recaps | A long-term memory that sums up a whole conversation, so a later conversation can find it                                                         | [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps)                                                                                                |
-| MemoryETL                 | Memories extracted from documents, with a link from each memory to its source                                                                     | [MemoryETL](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/)                                                                                                                             |
-| Ingestion webhooks        | A call to your own service, which reviews a message or a new memory before the store saves it                                                     | [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/)                                                                                                            |
-| MCP server                | Memory tools for any client that speaks the Model Context Protocol (MCP), such as a coding assistant                                              | [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/)                                                                                                                             |
+<!-- prettier-ignore -->
+| Feature | What it adds | Product documentation |
+| --- | --- | --- |
+| Custom memory types | Memories with fields of your own, such as a shopper's sizes, colors, and materials to avoid, and a prompt that tells extraction when to write one | [Custom memory types](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#custom-memory-types) |
+| Namespaces | Groups of sessions and memories for a user, a project, or a team, including shared namespaces whose memories several users can recall | [Namespaces](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/) and [Namespace routing](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/namespace-routing/) |
+| Searchable session recaps | A long-term memory that sums up a whole conversation, so a later conversation can find it | [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps) |
+| MemoryETL | Memories extracted from documents, with a link from each memory to its source | [MemoryETL](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/) |
+| Ingestion webhooks | A call to your own service, which reviews a message or a new memory before the store saves it | [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/) |
+| MCP server | Memory tools for any client that speaks the Model Context Protocol (MCP), such as a coding assistant | [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/) |
 
 ## Prerequisites
 
@@ -250,22 +258,24 @@ note: IRIS_AGENT_MEMORY_API_KEY written to .env; keys are shown once and never p
 
 If `.env` already holds a store's values, the script says so and creates nothing.
 
-| Option                                              | What it sets                                                                                                                           |
-| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `--name`                                            | The store's name                                                                                                                       |
-| `--database-id`                                     | The database that holds the store's sessions and memories                                                                              |
-| `--summarize`, `--summarize-after`, `--keep-recent` | Turns on automatic summarization: a session that reaches 6 messages keeps its 2 most recent in full and a summary of the rest          |
-| `--extraction-cadence`                              | How often extraction runs: every 60 seconds, so the memories of a conversation appear soon after you save it                           |
-| `--write-env`                                       | Creates the agent's key, and writes `IRIS_AGENT_MEMORY_URL`, `IRIS_AGENT_MEMORY_STORE_ID`, and `IRIS_AGENT_MEMORY_API_KEY` to the file |
+<!-- prettier-ignore -->
+| Option | What it sets |
+| --- | --- |
+| `--name` | The store's name |
+| `--database-id` | The database that holds the store's sessions and memories |
+| `--summarize`, `--summarize-after`, `--keep-recent` | Turns on automatic summarization: a session that reaches 6 messages keeps its 2 most recent in full and a summary of the rest |
+| `--extraction-cadence` | How often extraction runs: every 60 seconds, so the memories of a conversation appear soon after you save it |
+| `--write-env` | Creates the agent's key, and writes `IRIS_AGENT_MEMORY_URL`, `IRIS_AGENT_MEMORY_STORE_ID`, and `IRIS_AGENT_MEMORY_API_KEY` to the file |
 
 The command leaves the store's other settings at their defaults. Each setting has an option of its own:
 
-| Option                               | What it sets                                                                      |
-| ------------------------------------ | --------------------------------------------------------------------------------- |
-| `--short-term-ttl`                   | How long a session is kept                                                        |
-| `--long-term-ttl`                    | How long a long-term memory is kept                                               |
+<!-- prettier-ignore -->
+| Option | What it sets |
+| --- | --- |
+| `--short-term-ttl` | How long a session is kept |
+| `--long-term-ttl` | How long a long-term memory is kept |
 | `--summarize-after`, `--keep-recent` | The two message counts of automatic summarization, when `--summarize` turns it on |
-| `--exclusions-prompt`                | What extraction must keep out of long-term memory                                 |
+| `--exclusions-prompt` | What extraction must keep out of long-term memory |
 
 A store that you create in the Redis Cloud console starts with different settings. [Memory configuration](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/#memory-configuration) describes each setting in the console.
 
@@ -586,14 +596,15 @@ What we know:
 
 `recall` takes these arguments:
 
-| Argument    | What it does                                                                  |
-| ----------- | ----------------------------------------------------------------------------- |
-| `owner`     | Required. The search returns only this owner's memories.                      |
-| `limit`     | The most memories to return                                                   |
+<!-- prettier-ignore -->
+| Argument | What it does |
+| --- | --- |
+| `owner` | Required. The search returns only this owner's memories. |
+| `limit` | The most memories to return |
 | `min_score` | A similarity from 0 to 1. The search leaves out memories that score below it. |
-| `types`     | Returns only memories of these types, such as `semantic`                      |
-| `topics`    | Returns only memories that carry one of these topics                          |
-| `shared`    | Also searches the shared namespaces with these names                          |
+| `types` | Returns only memories of these types, such as `semantic` |
+| `topics` | Returns only memories that carry one of these topics |
+| `shared` | Also searches the shared namespaces with these names |
 
 [Search long-term memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#search-long-term-memory) covers every filter of a search, and [Recall shared memories](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/#recall-shared-memories) covers `shared`.
 
@@ -1228,23 +1239,24 @@ The kit's folder on your computer still holds `.env.cloud` with your two Redis C
 
 Each page of the [Agent Memory documentation](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/) goes deeper into one part of this tutorial:
 
-| Page                                                                                                                  | Read it for                                                                         |
-| --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| [Overview](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/)                             | How session memory, long-term memory, and namespaces relate                         |
-| [Interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/)             | A conversation in your browser that shows what each kind of memory stores, and when |
-| [Quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/quickstart/)                         | The first steps with a travel assistant, in Python, TypeScript, cURL, and the CLI   |
-| [Developer guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/)               | The request cycle, framework hooks, authorization, and error handling               |
-| [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/)                             | Event fields, part of a transcript, retention, summarization, and recaps            |
-| [List and sort sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/list-sessions/) | A list of a user's conversations with filters, sorting, and pages                   |
-| [Long-term memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/)             | Search filters, updates, expiry, custom memory types, and exclusions                |
-| [Summary Views](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/)                   | Grouping, structured output, continuous refresh, and result states                  |
-| [Namespaces](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/)                         | Personal and shared groups of memories, and a hierarchy of them                     |
-| [MemoryETL](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/)                          | Memories extracted from documents, and the sources of a memory                      |
-| [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/)         | A review by your own service before the store saves a change                        |
-| [MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/)                                       | The store's memory tools for an MCP client                                          |
-| [API reference](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/api-reference/)                   | Every request and response of the REST API                                          |
-| [Create an Agent Memory service](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/)              | Every store setting in the Redis Cloud console                                      |
-| [Configure AI models for Agent Memory](https://redis.io/docs/latest/operate/iris/agent-memory/model-configuration/)   | Your own model provider's key, and the models a store uses                          |
+<!-- prettier-ignore -->
+| Page | Read it for |
+| --- | --- |
+| [Overview](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/) | How session memory, long-term memory, and namespaces relate |
+| [Interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/) | A conversation in your browser that shows what each kind of memory stores, and when |
+| [Quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/quickstart/) | The first steps with a travel assistant, in Python, TypeScript, cURL, and the CLI |
+| [Developer guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/) | The request cycle, framework hooks, authorization, and error handling |
+| [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/) | Event fields, part of a transcript, retention, summarization, and recaps |
+| [List and sort sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/list-sessions/) | A list of a user's conversations with filters, sorting, and pages |
+| [Long-term memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/) | Search filters, updates, expiry, custom memory types, and exclusions |
+| [Summary Views](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/) | Grouping, structured output, continuous refresh, and result states |
+| [Namespaces](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/) | Personal and shared groups of memories, and a hierarchy of them |
+| [MemoryETL](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/) | Memories extracted from documents, and the sources of a memory |
+| [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/) | A review by your own service before the store saves a change |
+| [MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/) | The store's memory tools for an MCP client |
+| [API reference](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/api-reference/) | Every request and response of the REST API |
+| [Create an Agent Memory service](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/) | Every store setting in the Redis Cloud console |
+| [Configure AI models for Agent Memory](https://redis.io/docs/latest/operate/iris/agent-memory/model-configuration/) | Your own model provider's key, and the models a store uses |
 
 ### More tutorials
 

@@ -160,15 +160,17 @@ A user can type a card number or a password into a chat. Sensitive-data exclusio
 - **Custom detectors** are regular expressions that you write, for identifiers of your own such as an account number.
 - **Semantic exclusions** are a prompt in plain language that tells the extraction model what not to keep, for anything a pattern can't describe.
 
-A detector either removes the matched text from a memory or drops the memory. Detectors check extracted memories and the memories your app writes directly. The semantic prompt guides extraction only, and it steers a model, so it doesn't guarantee an exclusion.
+A detector either removes the matched text from a memory or drops the memory. Detectors check extracted memories and the memories your app writes directly. The semantic exclusion prompt guides extraction only, and it steers a model, so it doesn't guarantee an exclusion.
 
-Agent Memory applies exclusions to long-term memory. A session keeps its events as your agent sent them, and the extraction model reads them, so keep secrets out of the messages your agent saves. You set the semantic prompt with `--exclusions-prompt` when you create a store, and the detectors in the Redis Cloud console. [Create an Agent Memory service](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/#sensitive-data-exclusions) lists every setting.
+Exclusions cover long-term memory, which is the part that lasts and that later conversations recall. A session is outside their reach. It keeps each message exactly as your agent sent it until the session expires, and the extraction model reads those messages to write memories. So when a user types a card number, the number stays in that session, and exclusions keep it out of the memories that Agent Memory writes from the session. To keep a secret out of the session too, your app removes it from the message before your agent saves the message.
+
+You set the semantic exclusion prompt with `--exclusions-prompt` when you create a store, and the detectors in the Redis Cloud console. [Create an Agent Memory service](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/#sensitive-data-exclusions) lists every setting.
 
 To see an exclusion work, [Test semantic exclusions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#test-semantic-exclusions) saves a message that holds a made-up booking code and checks that the code stays out of the extracted memory. [Direct-write exclusions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#direct-write-exclusions) describes what a detector does to a memory your app writes.
 
 ## More store features
 
-This tutorial uses sessions, summarization, extraction, recall, hybrid search, direct writes, and Summary Views. A store has more features, and each has its own page in the product documentation:
+This tutorial uses these features of a store: session memory, session summaries, the extraction of long-term memories, recall and hybrid search of those memories, direct writes of a memory from your app, and Summary Views. A store has more features, and each has its own page in the product documentation:
 
 | Feature                   | What it adds                                                                                                                                      | Product documentation                                                                                                                                                                                                    |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |

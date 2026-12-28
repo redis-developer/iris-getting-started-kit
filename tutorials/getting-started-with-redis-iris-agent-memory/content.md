@@ -1248,7 +1248,7 @@ Each page of the [Agent Memory documentation](https://redis.io/docs/latest/devel
 
 ### More tutorials
 
-- [Build agent memory with Redis Agent Memory and LangGraph](https://redis.io/tutorials/redis-agent-memory-with-langgraph/)
 - [Getting Started with Redis Iris Context Gateway](https://redis.io/tutorials/getting-started-with-redis-iris-context-gateway/), the capability that gives the assistant tools over the shop's records
 - [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), for the other capabilities and a request that uses them together
 - [AI agent builder](https://redis.io/docs/latest/develop/ai/agent-builder/), which generates a complete conversational agent that uses Agent Memory
+- [Build agent memory with Redis Agent Memory and LangGraph](https://redis.io/tutorials/redis-agent-memory-with-langgraph/)

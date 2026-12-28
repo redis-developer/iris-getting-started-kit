@@ -1183,7 +1183,7 @@ Forgetting a shopper keeps the store. The next steps delete the store, and they 
 
 #### Delete the store
 
-The command deletes the store's settings and its sessions, and it asks you to confirm. A deleted store's long-term memories stay in your database, which is why you forget the sample shopper first:
+A store holds both kinds of memory, but deleting the store removes only one of them. The command deletes the store's settings and its sessions. The store's long-term memories stay in your database, as keys whose names start with `memory:`, and [Delete service](https://redis.io/docs/latest/operate/iris/agent-memory/view-service/#delete-service) in the product documentation says the same. That's why you forget the sample shopper first: the forget deletes Maya's long-term memories, which the store delete would leave behind. The command asks you to confirm:
 
 ```bash
 (set -a; source .env.cloud; source .env; set +a; iris agent-memory service delete "$IRIS_AGENT_MEMORY_STORE_ID")

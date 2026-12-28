@@ -254,11 +254,13 @@ The Router takes a few minutes to apply a change to its own settings, and until 
 
 The Router's sample data is the shop's intents. The step has a CLI section and a Python section that do the same work, so run either one. The CLI section is open.
 
-The `iris` commands and the Python snippets read the Router's values from your shell. Load `.env` once in the terminal you use for the rest of this tutorial, and save each Python snippet to a file in the kit's top folder before you run it:
+The `iris` commands and the Python snippets read the Router's values from your shell, so load `.env` once in the terminal you use for the rest of this tutorial:
 
 ```bash
 set -a; source .env; set +a
 ```
+
+To run a Python snippet from this tutorial, copy it into a new file in the kit's top folder, such as `snippet.py`, and run the file in the same terminal with `python snippet.py`.
 
 ### Load the intents
 

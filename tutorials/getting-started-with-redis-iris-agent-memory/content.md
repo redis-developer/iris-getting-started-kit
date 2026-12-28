@@ -277,11 +277,13 @@ To read a store's settings, load your Redis Cloud keys and run `iris agent-memor
 
 A new store is empty. Its sample data is a short conversation between the shopping assistant and the shop's first customer, Maya Patel, whose customer ID is `cust-001`. She states her shoe size, the colors she likes, her shipping address, and a material she doesn't want.
 
-The `iris` commands and the Python snippets read the store's values from your shell. Load `.env` once in the terminal you use for the rest of this tutorial, and save each Python snippet to a file in the kit's top folder before you run it:
+The `iris` commands and the Python snippets read the store's values from your shell, so load `.env` once in the terminal you use for the rest of this tutorial:
 
 ```bash
 set -a; source .env; set +a
 ```
+
+To run a Python snippet from this tutorial, copy it into a new file in the kit's top folder, such as `snippet.py`, and run the file in the same terminal with `python snippet.py`.
 
 The step has a CLI section and a Python section that do the same work. The CLI section is open. Run only one of them, because each run adds the three messages to the session again. If you already saved this conversation in [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), skip the step.
 

@@ -680,11 +680,13 @@ The script shows the pattern your agent follows. Read the target in your app, ca
 
 Each check tests one service by itself. Use these checks when you created only some of the services, or when a step of `scripts/ask.py` fails.
 
-Each check has a CLI section and a Python section that test the same thing, so run either one. The CLI section is open. Load `.env` into your shell, so the `iris` CLI and the Python snippets read each service's endpoint, ID, and key. Save each Python snippet to a file in the kit's top folder before you run it:
+Each check has a CLI section and a Python section that test the same thing, so run either one. The CLI section is open. Load `.env` into your shell, so the `iris` CLI and the Python snippets read each service's endpoint, ID, and key:
 
 ```bash
 set -a; source .env; set +a
 ```
+
+To run a Python snippet from this tutorial, copy it into a new file in the kit's top folder, such as `snippet.py`, and run the file in the same terminal with `python snippet.py`.
 
 #### Test Intent Router
 

@@ -839,7 +839,7 @@ A hybrid result carries a `hybrid_score` in place of `score`. The two scores are
 <details open>
 <summary>Python</summary>
 
-On the kit's store, Agent Memory summarizes a session when it reaches six messages. Save a second conversation with Maya, on another day, in which she shops for a jacket. It has eight messages:
+This step saves a longer conversation, so that the next step can show a session summary. The first conversation has three messages, and on the kit's store Agent Memory summarizes a session only when it reaches six. The second conversation has eight messages. In it, Maya shops for a jacket on another day:
 
 ```python
 from redis_iris.agent_memory import AgentMemory

@@ -724,7 +724,7 @@ Agent Memory makes the memory searchable at once, and a recall returns it togeth
 <details open>
 <summary>Python</summary>
 
-The CLI's `search` command takes an owner and a limit. The SDK takes the other filters too. The extracted memories in this store carry no topics, so a recall for the topic `delivery` returns only the memory your app wrote:
+The CLI's `search` command takes an owner and a limit. The SDK takes the other filters too, such as a topic. In the previous step, your app gave its memory the topic `delivery`. The memories that Agent Memory extracted from Maya's conversation have no topics. So a recall that you limit to the topic `delivery` returns only the memory your app wrote:
 
 ```python
 from redis_iris.agent_memory import AgentMemory

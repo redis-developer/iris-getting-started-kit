@@ -182,12 +182,12 @@ This tutorial uses these features of a store: session memory, session summaries,
 <!-- prettier-ignore -->
 | Feature | What it adds | Product documentation |
 | --- | --- | --- |
-| Custom memory types | Memories with fields of your own, such as a shopper's sizes, colors, and materials to avoid, and a prompt that tells extraction when to write one | [Custom memory types](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#custom-memory-types) |
-| Namespaces | Groups of sessions and memories for a user, a project, or a team, including shared namespaces whose memories several users can recall | [Namespaces](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/) and [Namespace routing](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/namespace-routing/) |
-| Searchable session recaps | A long-term memory that sums up a whole conversation, so a later conversation can find it | [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps) |
-| MemoryETL | Memories extracted from documents, with a link from each memory to its source | [MemoryETL](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/) |
-| Ingestion webhooks | A call to your own service, which reviews a message or a new memory before the store saves it | [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/) |
-| MCP server | Memory tools for any client that speaks the Model Context Protocol (MCP), such as a coding assistant | [Connect with MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/) |
+| Custom memory types | Memories with fields of your own, such as a shopper's sizes, colors, and materials to avoid, and a prompt that tells extraction when to write one | [<u>Custom memory types</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/#custom-memory-types) |
+| Namespaces | Groups of sessions and memories for a user, a project, or a team, including shared namespaces whose memories several users can recall | [<u>Namespaces</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/) and [<u>Namespace routing</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/namespace-routing/) |
+| Searchable session recaps | A long-term memory that sums up a whole conversation, so a later conversation can find it | [<u>Sessions</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps) |
+| MemoryETL | Memories extracted from documents, with a link from each memory to its source | [<u>MemoryETL</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/) |
+| Ingestion webhooks | A call to your own service, which reviews a message or a new memory before the store saves it | [<u>Ingestion webhooks</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/) |
+| MCP server | Memory tools for any client that speaks the Model Context Protocol (MCP), such as a coding assistant | [<u>Connect with MCP</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/) |
 
 ## Prerequisites
 
@@ -1242,21 +1242,21 @@ Each page of the [Agent Memory documentation](https://redis.io/docs/latest/devel
 <!-- prettier-ignore -->
 | Page | Read it for |
 | --- | --- |
-| [Overview](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/) | How session memory, long-term memory, and namespaces relate |
-| [Interactive demo](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/) | A conversation in your browser that shows what each kind of memory stores, and when |
-| [Quickstart](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/quickstart/) | The first steps with a travel assistant, in Python, TypeScript, cURL, and the CLI |
-| [Developer guide](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/) | The request cycle, framework hooks, authorization, and error handling |
-| [Sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/) | Event fields, part of a transcript, retention, summarization, and recaps |
-| [List and sort sessions](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/list-sessions/) | A list of a user's conversations with filters, sorting, and pages |
-| [Long-term memory](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/) | Search filters, updates, expiry, custom memory types, and exclusions |
-| [Summary Views](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/) | Grouping, structured output, continuous refresh, and result states |
-| [Namespaces](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/) | Personal and shared groups of memories, and a hierarchy of them |
-| [MemoryETL](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/) | Memories extracted from documents, and the sources of a memory |
-| [Ingestion webhooks](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/) | A review by your own service before the store saves a change |
-| [MCP](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/) | The store's memory tools for an MCP client |
-| [API reference](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/api-reference/) | Every request and response of the REST API |
-| [Create an Agent Memory service](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/) | Every store setting in the Redis Cloud console |
-| [Configure AI models for Agent Memory](https://redis.io/docs/latest/operate/iris/agent-memory/model-configuration/) | Your own model provider's key, and the models a store uses |
+| [<u>Overview</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/overview/) | How session memory, long-term memory, and namespaces relate |
+| [<u>Interactive demo</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/interactive-demo/) | A conversation in your browser that shows what each kind of memory stores, and when |
+| [<u>Quickstart</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/quickstart/) | The first steps with a travel assistant, in Python, TypeScript, cURL, and the CLI |
+| [<u>Developer guide</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/developer-guide/) | The request cycle, framework hooks, authorization, and error handling |
+| [<u>Sessions</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/) | Event fields, part of a transcript, retention, summarization, and recaps |
+| [<u>List and sort sessions</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/list-sessions/) | A list of a user's conversations with filters, sorting, and pages |
+| [<u>Long-term memory</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/long-term-memory/) | Search filters, updates, expiry, custom memory types, and exclusions |
+| [<u>Summary Views</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/) | Grouping, structured output, continuous refresh, and result states |
+| [<u>Namespaces</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/namespaces/) | Personal and shared groups of memories, and a hierarchy of them |
+| [<u>MemoryETL</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/memory-etl/) | Memories extracted from documents, and the sources of a memory |
+| [<u>Ingestion webhooks</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/ingestion-webhooks/) | A review by your own service before the store saves a change |
+| [<u>MCP</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/mcp/) | The store's memory tools for an MCP client |
+| [<u>API reference</u>](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/api-reference/) | Every request and response of the REST API |
+| [<u>Create an Agent Memory service</u>](https://redis.io/docs/latest/operate/iris/agent-memory/create-service/) | Every store setting in the Redis Cloud console |
+| [<u>Configure AI models for Agent Memory</u>](https://redis.io/docs/latest/operate/iris/agent-memory/model-configuration/) | Your own model provider's key, and the models a store uses |
 
 ### More tutorials
 

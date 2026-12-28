@@ -1,10 +1,10 @@
 # Getting Started with Redis Iris Agent Memory
 
-> **TL;DR:** Agent Memory is the Redis Iris capability that lets your agent remember its users. Agent Memory keeps each conversation, extracts lasting facts about the user from it in the background, and returns the facts that fit a new request. Agent Memory can also summarize a long conversation automatically, and write a Summary View, such as a profile of one user, from that user's memories. In this tutorial, you create an Agent Memory store for a sample online shop, save a shopper's conversation, and recall what she said in a later conversation. You also read a conversation summary and a Summary View of the shopper. The steps use the `iris` command-line interface (CLI) and Python.
+> **TL;DR:** Agent Memory is the Redis Iris capability that lets your agent remember its users. Agent Memory keeps each conversation, extracts lasting facts about the user from it in the background, and returns the facts that fit a new request. Agent Memory can also summarize a long conversation automatically, and write a Summary View, such as a profile of one user, from that user's memories. In this tutorial, you create an Agent Memory store for a sample online shop, save a shopper's conversation, and recall what the shopper said in a later conversation. You also read a conversation summary and a Summary View of the shopper. The steps use the `iris` command-line interface (CLI) and Python.
 
 > **Sample kit:** This tutorial uses a GitHub repository, the [Redis Iris getting-started kit](https://github.com/redis-developer/iris-getting-started-kit). The kit holds the script that creates the store, the sample conversation, and instructions for coding agents.
 
-An agent that forgets its users makes them repeat themselves. A shopper states her shoe size in one chat and is asked for it again in the next. [Agent Memory](https://redis.io/agent-memory/) gives your agent two kinds of memory to prevent that: the conversation in progress (session memory), and what earlier conversations taught it about the user (long-term memory).
+An agent that forgets its users makes them repeat themselves. A shopper states their shoe size in one chat and is asked for it again in the next. [Agent Memory](https://redis.io/agent-memory/) gives your agent two kinds of memory to prevent that: the conversation in progress (session memory), and what earlier conversations taught it about the user (long-term memory).
 
 The examples use sample ecommerce data: a small online clothing shop with a shopping assistant, an AI agent that answers shoppers' questions about products, orders, and the shop's policies. You create the store that lets the assistant remember what a shopper told it. Agent Memory is one of the six capabilities of [Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/). You can use it on its own, as this tutorial does, or together with the others.
 
@@ -63,7 +63,7 @@ A shopping assistant talks to the same shopper many times. Teams usually handle 
 | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | The conversation lives in the memory of the app's process                                          | A restart or a second server loses it, and the user starts again                                                                                               |
 | The agent sends the whole conversation to the model on every turn                                  | The prompt grows with each turn, and so do its cost and the time the model takes                                                                               |
-| The agent keeps nothing when a conversation ends                                                   | The user repeats her size, her address, and what she doesn't want in every new chat                                                                            |
+| The agent keeps nothing when a conversation ends                                                   | The user repeats their size, their address, and what they don't want in every new chat                                                                         |
 | A team builds its own memory: a vector index, a prompt that extracts facts, and a job that runs it | The team also has to remove duplicates, update a fact that a user later changes, expire old facts, and delete a user's data on request, and then run all of it |
 
 Agent Memory answers each of these problems. Session memory keeps a conversation outside your app's process, and an optional summary keeps a long conversation short. Agent Memory turns what a user says into memories with no extra call from your agent, and it updates a memory when the user later changes that fact. When your agent recalls, Agent Memory returns only the few memories that fit the request. When a user asks to be forgotten, one call from your app deletes every session and memory of that user.
@@ -128,7 +128,7 @@ Agent Memory writes three kinds of summary, and each one serves a different need
 | ------------------------ | -------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------------- |
 | Session summary          | A summary of the older messages in one session           | In the session, before the recent messages                     | Continue the same conversation                                    |
 | Searchable session recap | A summary of one whole conversation                      | In long-term memory, as a memory of the type `session_summary` | Recall an earlier conversation in a later one                     |
-| Summary View             | A summary of a set of long-term memories that you select | In the view's result                                           | Add a ready-made summary, such as a user's profile, to the prompt |
+| Summary View             | A summary of a set of long-term memories that you select | In the view's result, which a separate call returns            | Add a ready-made summary, such as a user's profile, to the prompt |
 
 This tutorial has hands-on steps for session summaries and Summary Views, and it describes recaps.
 
@@ -136,7 +136,7 @@ This tutorial has hands-on steps for session summaries and Summary Views, and it
 
 A long conversation costs more on every turn, because your agent sends its history to the model again. Automatic summarization is a store setting that bounds the history. When a session reaches a number of messages that you set, Agent Memory replaces the older messages with a summary and keeps the most recent ones in full. Reading the session then returns the summary and the recent messages.
 
-A session summary serves the conversation it belongs to, and Agent Memory still writes long-term memories from the conversation's messages. The two work together: the summary keeps the current chat short, and the memories carry its facts into later chats.
+A session summary serves the conversation it belongs to, and Agent Memory still writes long-term memories from the conversation's messages. The two work together: the session summary keeps the current chat short, and the long-term memories carry its facts into later chats.
 
 You turn summarization on when you create a store, with `--summarize`. `--summarize-after` sets the number of messages a session can hold, and `--keep-recent` sets the number that stay in full. The kit's store summarizes a session when it reaches 6 messages, and keeps the 2 most recent in full. Both numbers are low on purpose, so that a short sample conversation shows a summary. [Read a conversation summary](#read-a-conversation-summary) shows the result, and [Configure automatic summarization](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#configure-automatic-summarization) has the details.
 
@@ -144,13 +144,13 @@ You turn summarization on when you create a store, with `--summarize`. `--summar
 
 A session summary stays inside its conversation, so a later conversation can't search for it. A searchable session recap fills that gap. It is a short account of one whole conversation, which Agent Memory saves as a long-term memory of the type `session_summary`. Your agent finds a recap with a search of long-term memory, in the same way as any other memory.
 
-A new store writes no recaps. You turn them on with a store setting, and [Store searchable session recaps](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps) in the product documentation shows the setting and the search.
+Recaps are off by default, so a store writes one only after you turn on its recap setting. [Store searchable session recaps](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/sessions/#store-searchable-session-recaps) in the product documentation shows the setting and the search.
 
 ### Summary Views
 
-A recall returns the few memories closest to one question. A Summary View serves a different need: one summary of a set of long-term memories that you select, such as a profile of a shopper built from all of her memories. Your agent adds that one text to the prompt, instead of adding every matching memory to each request.
+A recall returns the few memories closest to one question. A Summary View serves a different need: one summary of a set of long-term memories that you select, such as a profile of a shopper built from all of that shopper's memories. Your agent adds that one text to the prompt, instead of adding every matching memory to each request.
 
-You define a view once, with a filter that selects its memories and instructions for the summary. Agent Memory writes the result, and can refresh it as the memories change. A view's result isn't a long-term memory, so a recall never returns it, and the memories it came from stay as they are. [Summarize a shopper's memories](#summarize-a-shoppers-memories) creates a view, and [Summary Views](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/) has the details.
+You define a view once, with a filter that selects its memories and instructions for the summary. Agent Memory writes the result, and can refresh it as the memories change. A view's result isn't a long-term memory, so a recall never returns it. Your agent gets the result with a separate call that takes the view's ID, which is `get_summary_view_result` in Python. The memories that the result came from stay as they are. [Summarize a shopper's memories](#summarize-a-shoppers-memories) creates a view, and [Summary Views](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/) has the details.
 
 ## Exclusions
 
@@ -681,7 +681,7 @@ Agent Memory returns the memories of whatever owner the request names. Your app 
 <details open>
 <summary>Python</summary>
 
-Some facts don't come from a conversation. A shopper sets a delivery preference on her account page, and your app already knows what to store. `remember` writes one long-term memory, and Agent Memory runs no extraction for it:
+Some facts don't come from a conversation. A shopper sets a delivery preference on their account page, and your app already knows what to store. `remember` writes one long-term memory, and Agent Memory runs no extraction for it:
 
 ```python
 from redis_iris.agent_memory import AgentMemory
@@ -985,7 +985,7 @@ READY from 7 memories
 Shopper profile: Looking for running shoes in size 8, preferring neutral colors—especially gray and navy—with gray and navy size-8 options shown first. Avoid leather products. Always ship to the shopper’s Austin address. Asked to change the delivery date for order SHOP-100004; order SHOP-100002 arrived with a torn box.
 ```
 
-For the view, Agent Memory read every long-term memory of the owner, the extracted ones and the ones your app wrote, and a model wrote the profile from them. The result is a text for your agent's prompt. The result isn't a memory, so a recall never returns it.
+For the view, Agent Memory read every long-term memory of the owner, the extracted ones and the ones your app wrote, and a model wrote the profile from them. The result is a text for your agent's prompt. The result isn't a memory, so a recall never returns it. Your agent gets it with `get_summary_view_result` and the view's ID, as this snippet does.
 
 A view keeps its definition, so your agent reads the result on every turn and refreshes the view when the memories change. This view refreshes when you ask. A view can also refresh itself as memories arrive, return structured fields in place of text, and keep one result for each owner. [Choose structured output and continuous refresh](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/#choose-structured-output-and-continuous-refresh) and [Filter and group sources](https://redis.io/docs/latest/develop/ai/context-engine/agent-memory/summary-views/#filter-and-group-sources) have the options.
 

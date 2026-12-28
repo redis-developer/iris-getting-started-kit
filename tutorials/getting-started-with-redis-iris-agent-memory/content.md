@@ -192,6 +192,8 @@ This tutorial uses these features of a store: session memory, session summaries,
 
 You need a Redis Cloud database for the store, the sample kit, and the `iris` CLI connected to your Redis Cloud account. If you followed [Getting Started with Redis Iris](https://redis.io/tutorials/getting-started-with-redis-iris/), you have all three, so continue at [Create a store](#create-a-store).
 
+> **Tip:** A coding agent can do the steps from here to [Load the sample data](#load-the-sample-data) for you. Open the kit's folder in your agent, and ask: "Set up only Agent Memory for the sample shop. Follow AGENTS.md." You still create the database and type your two Redis Cloud keys into `.env.cloud` yourself. [Use a coding agent](https://redis.io/tutorials/getting-started-with-redis-iris/#use-a-coding-agent) describes how the agent works.
+
 Otherwise, download the kit and install the CLI:
 
 ```bash
